@@ -20,6 +20,8 @@ const { lang } = Astro.props;
 const entry = await getEntry('home', lang);
 if (!entry) throw new Error(`Missing src/content/home/${lang}.json`);
 const t = withTypography(entry.data, lang);
+// Each sentence of the slogan starts on a new line.
+const sentences = t.hero.heading.split(/(?<=\.) /);
 const title = `${NAME}, ${ROLE}`;
 ---
 
@@ -34,7 +36,7 @@ const title = `${NAME}, ${ROLE}`;
         <div class="wrap hero">
           <div>
             <p class="role">{ROLE}</p>
-            <h1>{t.hero.heading}</h1>
+            <h1>{sentences.map((sentence) => <span>{sentence} </span>)}</h1>
             <p class="intro">{t.hero.intro}</p>
             <a class="button" href="#experience">{t.hero.cta}</a>
           </div>
@@ -65,7 +67,7 @@ const title = `${NAME}, ${ROLE}`;
     <section id="experience">
       <div class="wrap">
         <div class="heading-row">
-          <h2>{t.experience.heading}</h2>
+          <div><h2>{t.experience.heading}</h2><p class="section-note">{t.experience.note}</p></div>
           <a class="button navy" href={CV} download>{t.experience.cv}</a>
         </div>
         <div class="jobs">

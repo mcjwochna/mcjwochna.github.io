@@ -50,6 +50,10 @@ section {
   }
 }
 
+.hero h1 span {
+  display: block;
+}
+
 .role {
   font-size: 1.0625rem;
   font-weight: 650;
@@ -205,6 +209,11 @@ section {
 .side p {
   margin-top: 0.75rem;
   color: var(--soft);
+}
+
+.section-note {
+  color: var(--soft);
+  margin-top: 0.6rem;
 }
 
 .heading-row {
@@ -398,11 +407,6 @@ section {
 
 .references {
   background: var(--surface);
-}
-
-.references .section-note {
-  color: var(--soft);
-  margin-top: 0.6rem;
 }
 
 .references ul {

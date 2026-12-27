@@ -1,5 +1,5 @@
 {
-  "description": "Data Engineer i BI Consultant z Bydgoszczy. Najpierw czytam wymagania, potem buduję platformy danych w Microsoft Fabric i raporty w Power BI.",
+  "description": "Data Engineer i BI Consultant z Bydgoszczy. Najpierw zadaję pytania, potem buduję platformy danych w Microsoft Fabric i raporty w Power BI.",
   "skip": "Przejdź do treści",
   "menu": "Menu",
   "settings": {
@@ -20,8 +20,8 @@
     "contact": "Kontakt"
   },
   "hero": {
-    "heading": "Najpierw czytam wymagania.",
-    "intro": "Potem buduję platformy danych w Microsoft Fabric i raporty w Power BI. Prawo i dziesięć lat zamówień publicznych nauczyły mnie szukać słowa, które można zrozumieć na dwa sposoby.",
+    "heading": "Dane mówią. Ja zadaję pytania.",
+    "intro": "Potem buduję platformy danych w Microsoft Fabric i raporty w Power BI. Prawo i dziesięć lat zamówień publicznych nauczyły mnie pytać, zanim zacznę.",
     "cta": "Moje doświadczenie"
   },
   "request": {
@@ -82,6 +82,7 @@
   },
   "experience": {
     "heading": "Doświadczenie",
+    "note": "Usługi świadczę przez własną firmę IN2DATA. Jednego z obecnych klientów nie wymieniam ze względu na poufność.",
     "cv": "Pobierz CV",
     "jobs": [
       {

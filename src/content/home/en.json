@@ -1,5 +1,5 @@
 {
-  "description": "Data Engineer and BI Consultant from Bydgoszcz, Poland. I read the requirements first, then build data platforms in Microsoft Fabric and reports in Power BI.",
+  "description": "Data Engineer and BI Consultant from Bydgoszcz, Poland. I ask questions first, then build data platforms in Microsoft Fabric and reports in Power BI.",
   "skip": "Skip to content",
   "menu": "Menu",
   "settings": {
@@ -20,8 +20,8 @@
     "contact": "Contact"
   },
   "hero": {
-    "heading": "I read the requirements first.",
-    "intro": "Then I build data platforms in Microsoft Fabric and reports in Power BI. Ten years in public procurement and a law degree taught me to look for the word that can be read in two ways.",
+    "heading": "Data talks. I ask the questions.",
+    "intro": "Then I build data platforms in Microsoft Fabric and reports in Power BI. A law degree and ten years in public procurement taught me to ask before I start.",
     "cta": "My experience"
   },
   "request": {
@@ -82,6 +82,7 @@
   },
   "experience": {
     "heading": "Experience",
+    "note": "I provide my services through my own company, IN2DATA. One current client is not listed for confidentiality reasons.",
     "cv": "Download CV",
     "jobs": [
       {
