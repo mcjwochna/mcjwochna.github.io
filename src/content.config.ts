@@ -31,7 +31,7 @@ const home = defineCollection({
         legend: text,
         /** Unclear phrases are in {braces}, one question for each, in the same order. */
         sentence: text,
-        /** request.css shows one of exactly three questions. */
+        /** The styles in request.css show one of exactly three questions. */
         questions: z.array(text).length(3),
         end: text,
         note: text,

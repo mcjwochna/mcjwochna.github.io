@@ -7,6 +7,8 @@ export default defineConfig({
   integrations: [sitemap({ i18n: { defaultLocale: DEFAULT_LANG, locales: { en: 'en', pl: 'pl' } } })],
   // The highlighter writes inline styles, which the security policy below blocks.
   markdown: { syntaxHighlight: false },
+  // The oldest browsers with :has(), which the sample request needs. Nested CSS is rewritten for them.
+  vite: { build: { cssTarget: ['safari15.4', 'chrome105', 'firefox121'] } },
   security: {
     csp: {
       directives: [

@@ -1,0 +1,434 @@
+/* Page sections, from top to bottom. */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: 0 4rem;
+  align-items: end;
+
+  @media (max-width: 1080px) {
+    grid-template-columns: minmax(0, 1fr) 16.25rem;
+    gap: 0 2rem;
+  }
+
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hero > div {
+  padding: 2.25rem 0 3.75rem;
+  align-self: center;
+
+  @media (max-width: 760px) {
+    padding: 1.5rem 0 1.75rem;
+  }
+}
+
+.hero .portrait {
+  @media (max-width: 760px) {
+    width: min(14.375rem, 64%);
+    margin-inline: auto;
+  }
+}
+
+.role {
+  font-size: 1.0625rem;
+  font-weight: 650;
+  color: var(--sky);
+  margin-bottom: 0.875rem;
+}
+
+.intro {
+  font-size: 1.125rem;
+  line-height: 1.55;
+  max-width: 56ch;
+  margin: 1.25rem 0 1.625rem;
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+}
+
+.portrait path,
+.portrait circle {
+  fill: #c9d6e6;
+}
+
+.portrait text {
+  fill: var(--ink);
+  font:
+    500 1.0625rem Archivo,
+    sans-serif;
+  text-anchor: middle;
+}
+
+.not-found {
+  min-height: 100vh;
+  display: grid;
+  align-items: center;
+}
+
+section {
+  padding: 5.5rem 0;
+
+  @media (max-width: 760px) {
+    padding: 4rem 0;
+  }
+}
+
+.result {
+  padding-top: 7.5rem;
+  padding-bottom: 0;
+
+  @media (max-width: 760px) {
+    padding-top: 4rem;
+  }
+}
+
+.key-result {
+  font-size: clamp(1.4375rem, 2.6vw, 2.25rem);
+  line-height: 1.36;
+  font-weight: 700;
+  max-width: 25em;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 2.5rem;
+  margin-top: 2.75rem;
+
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.facts div {
+  border-top: 0.5rem solid var(--sky);
+  padding-top: 0.875rem;
+}
+
+.facts dt {
+  font-size: clamp(1.625rem, 2.7vw, 2.375rem);
+  font-weight: 760;
+  line-height: 1.2;
+}
+
+.facts dd {
+  color: var(--soft);
+  max-width: 30ch;
+}
+
+.tiles {
+  margin-top: 5.5rem;
+  background: var(--sky);
+
+  @media (max-width: 760px) {
+    margin-top: 4rem;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+
+  @media (max-width: 1080px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.grid > div {
+  background: #fff;
+  padding: 1.625rem 1.75rem 1.875rem;
+}
+
+.grid p {
+  margin-top: 0.5rem;
+}
+
+.grid h2 {
+  @media (max-width: 760px) {
+    padding-bottom: 1.25rem;
+  }
+}
+
+.icon {
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 1.125rem;
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 3;
+}
+
+.icon .icon-fill {
+  fill: var(--sky);
+  stroke: none;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 2.25rem 3rem;
+  align-items: start;
+
+  @media (max-width: 1080px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.side {
+  position: sticky;
+  top: calc(var(--bar) + 2rem);
+
+  @media (max-width: 1080px) {
+    position: static;
+  }
+}
+
+.side .button {
+  margin-top: 1.375rem;
+
+  @media (max-width: 760px) {
+    padding: 0 1rem;
+  }
+}
+
+.side p {
+  margin-top: 0.75rem;
+  color: var(--soft);
+}
+
+.job {
+  padding-bottom: 2.625rem;
+}
+
+.job:last-child {
+  padding-bottom: 0;
+}
+
+.job .when {
+  color: var(--soft);
+}
+
+.job h3 {
+  font-size: clamp(1.25rem, 1.8vw, 1.5625rem);
+}
+
+.job .job-role {
+  font-weight: 650;
+  margin-top: 2px;
+}
+
+.job li {
+  max-width: 70ch;
+  margin-top: 0.5625rem;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.25rem 2rem;
+  margin-top: 2.75rem;
+  counter-reset: s;
+
+  @media (max-width: 1080px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.steps li {
+  counter-increment: s;
+  border-top: 3px solid var(--sky);
+  padding-top: 1rem;
+}
+
+.steps li::before {
+  content: counter(s);
+  display: block;
+  font-stretch: 125%;
+  font-weight: 760;
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--sky);
+}
+
+.steps h3 {
+  margin: 0.5rem 0;
+}
+
+.tool-list {
+  background: #fff;
+}
+
+.tool-list dl div {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+  gap: 4px 2rem;
+  padding: 1rem 0;
+  border-top: 1px solid #cbd5e0;
+
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tool-list dl div:first-child {
+  border-top: 0;
+  padding-top: 4px;
+}
+
+.tool-list dt {
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.tool-list dd {
+  color: var(--soft);
+}
+
+.about .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3.5rem 4.5rem;
+
+  @media (max-width: 1080px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.about .about-text p {
+  font-size: 1.125rem;
+  margin-top: 1.125rem;
+  max-width: 54ch;
+}
+
+.timeline h3 {
+  font-size: 1.3125rem;
+}
+
+.timeline ol {
+  margin-top: 1.375rem;
+  border-left: 3px solid var(--navy);
+  margin-left: 0.375rem;
+}
+
+.timeline li {
+  position: relative;
+  padding: 0 0 1.375rem 1.75rem;
+}
+
+.timeline li:last-child {
+  padding-bottom: 0;
+}
+
+.timeline li::before {
+  content: '';
+  position: absolute;
+  left: -0.5625rem;
+  top: 0.375rem;
+  width: 0.9375rem;
+  height: 0.9375rem;
+  background: var(--sky);
+  border: 3px solid var(--navy);
+}
+
+.timeline b {
+  display: block;
+  font-weight: 700;
+}
+
+.timeline span {
+  color: var(--soft);
+}
+
+.references {
+  background: #fff;
+}
+
+.references .section-note {
+  color: var(--soft);
+  margin-top: 0.6rem;
+}
+
+.references ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem 2.5rem;
+  margin-top: 2.5rem;
+
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.references li {
+  border-top: 0.5rem solid var(--sky);
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.references q {
+  font-size: 1.2rem;
+  line-height: 1.45;
+  font-weight: 650;
+}
+
+.references span {
+  color: var(--soft);
+  margin-top: auto;
+}
+
+.contact .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.75rem 3rem;
+  align-items: end;
+
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contact p {
+  font-size: 1.125rem;
+  max-width: 52ch;
+  margin-top: 0.875rem;
+}
+
+footer {
+  padding: 1.75rem 0;
+  font-size: 0.9375rem;
+}
+
+footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 1.75rem;
+  align-items: center;
+}
+
+footer span:first-child {
+  font-weight: 700;
+}
+
+footer span:nth-child(2) {
+  margin-right: auto;
+  color: var(--soft);
+}

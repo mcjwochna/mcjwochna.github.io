@@ -14,8 +14,9 @@ Personal website in English (`/`) and Polish (`/pl/`). Built with Astro and plai
 
 | What | Where |
 |---|---|
-| Texts | `src/content/home/en.json` and `pl.json`. `**text**` is highlighted. In the sample request, unclear phrases are in `{braces}` |
-| Photo | Save it as `src/assets/portrait.png` (or `.webp`, `.avif`, `.jpg`). It replaces the placeholder |
+| Texts | `src/content/home/en.json` and `pl.json`. `**text**` is highlighted. In the sample request, the three unclear phrases are in `{braces}` |
+| Name, role and links | `src/lib/site.ts` |
+| Photo | Save it as `src/assets/portrait.png` (or `.webp`, `.avif`, `.jpg`). It replaces the placeholder. Without it the site builds locally, but not on GitHub |
 | CV | `public/cv/Maciej_Wochna_CV.pdf`, the version without a phone number |
-| Colours and layout | `src/styles/global.css` |
+| Colours and layout | `src/styles`: `base.css`, `header.css`, `request.css`, `sections.css`. Rules for small screens are inside the element they change |
 | Social media images | `public/og-en.png` and `og-pl.png`, 1200 × 630 px |
