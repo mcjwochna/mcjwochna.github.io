@@ -50,7 +50,6 @@ const home = defineCollection({
     }),
     experience: z.strictObject({
       heading: text,
-      note: text,
       cv: text,
       jobs: z.array(z.strictObject({ when: text, firm: text, role: text, items: z.array(highlighted) })),
     }),

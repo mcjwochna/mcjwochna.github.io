@@ -92,7 +92,6 @@
   },
   "experience": {
     "heading": "Doświadczenie",
-    "note": "Usługi świadczę przez własną firmę IN2DATA. Jednego z obecnych klientów nie wymieniam ze względu na poufność.",
     "cv": "Pobierz CV",
     "jobs": [
       {
@@ -100,7 +99,10 @@
         "firm": "Astral Forest",
         "role": "Data Engineer / BI Consultant",
         "items": [
-          "Buduję rozwiązania w Microsoft Fabric i Power BI: przepływy danych, kontrole jakości danych, modele semantyczne i CI/CD."
+          "Buduję przepływy danych w Microsoft Fabric i usprawniam pobieranie danych z API w Pythonie i PySpark.",
+          "Dodaję kontrole jakości danych i tworzę modele semantyczne, na których działają raporty w Power BI.",
+          "Rozwijam CI/CD w Azure DevOps, żeby zmiany w Fabric i Power BI wdrażać szybko i bezpiecznie.",
+          "Tworzę skille dla agentów AI, które wspierają kodowanie, testy i raportowanie."
         ]
       },
       {
@@ -120,8 +122,7 @@
         "items": [
           "Skróciłem czas odświeżania danych **z 30 do poniżej 8 minut**, uruchamiając notebooki PySpark równolegle.",
           "Zaprojektowałem i wdrożyłem architekturę Medallion w Microsoft Fabric Lakehouse dla danych liczących wiele milionów wierszy.",
-          "Opracowałem w Pythonie mechanizm kontroli jakości danych, który wcześnie wykrywa błędy ładowania.",
-          "Połączyłem oddzielne źródła danych w jedną warstwę raportową za pomocą SQL."
+          "Opracowałem w Pythonie mechanizm kontroli jakości danych, który wcześnie wykrywa błędy ładowania."
         ]
       },
       {

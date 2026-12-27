@@ -103,6 +103,32 @@ test('the settings change the theme and the language, and the theme is remembere
   await expect(html).toHaveAttribute('data-theme', 'dark');
 });
 
+test('changing the language or the theme keeps the place on the page', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const settings = page.locator('.settings');
+  const top = (id: string) => page.locator(id).evaluate((el) => Math.round(el.getBoundingClientRect().top));
+  for (const id of ['#experience', '#process', '#references']) {
+    await page.locator(id).evaluate((el) => {
+      scrollTo({ top: scrollY + el.getBoundingClientRect().top + 100, behavior: 'instant' });
+    });
+    const start = await top(id);
+    await settings.locator('summary').click();
+    for (const choice of ['[data-theme-choice="dark"]', '[data-theme-choice="light"]']) {
+      await settings.locator(choice).click();
+      expect(await top(id), `${id} ${choice}`).toBe(start);
+    }
+    // The settings are still open here and closed again on the new page.
+    for (const lang of ['pl', 'en']) {
+      if (lang === 'en') await settings.locator('summary').click();
+      await settings.locator(`a[lang="${lang}"]`).click();
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      // Sections differ in height between the languages, so a small shift is expected.
+      await expect.poll(async () => Math.abs((await top(id)) - start), `${id} ${lang}`).toBeLessThan(40);
+    }
+  }
+});
+
 test('using the settings by keyboard does not move the page', async ({ page }) => {
   await page.setViewportSize({ width: 1905, height: 945 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
