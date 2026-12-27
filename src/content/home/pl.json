@@ -1,0 +1,237 @@
+{
+  "title": "Maciej Wochna, Data Engineer & BI Consultant",
+  "description": "Data Engineer i BI Consultant z Bydgoszczy. Najpierw czytam wymagania, potem buduję platformy danych w Microsoft Fabric i raporty w Power BI.",
+  "skip": "Przejdź do treści",
+  "menu": "Menu",
+  "photo": "Zdjęcie",
+  "nav": {
+    "expertise": "Kompetencje",
+    "experience": "Doświadczenie",
+    "process": "Jak pracuję",
+    "tools": "Narzędzia",
+    "about": "O mnie",
+    "references": "Rekomendacje",
+    "contact": "Kontakt"
+  },
+  "hero": {
+    "role": "Data Engineer & BI Consultant",
+    "heading": "Najpierw czytam wymagania.",
+    "intro": "Potem buduję platformy danych w Microsoft Fabric i raporty w Power BI. Prawo i dziesięć lat zamówień publicznych nauczyły mnie szukać słowa, które można zrozumieć na dwa sposoby.",
+    "cta": "Zobacz doświadczenie"
+  },
+  "request": {
+    "legend": "O co zapytasz przy takim zleceniu? Wybierz zaznaczony fragment.",
+    "sentence": "Pokaż {miesięczną} {sprzedaż} dla {aktywnych klientów}.",
+    "questions": [
+      "Miesięczną według daty zamówienia czy daty dostawy?",
+      "Sprzedaż przed zwrotami i rabatami czy po nich?",
+      "Aktywnych w ostatnich 3 miesiącach czy w ostatnich 12?"
+    ],
+    "end": "Jedno zdanie, trzy pytania. Zadaję je przed budową, żeby raportu nie trzeba było robić dwa razy.",
+    "note": "Przykład fikcyjny"
+  },
+  "result": "W ONEX GROUP skróciłem czas odświeżania danych **z 30 do poniżej 8 minut**, uruchamiając notebooki PySpark równolegle.",
+  "facts": [
+    {
+      "value": "73%",
+      "label": "krótsze odświeżanie danych w ONEX GROUP"
+    },
+    {
+      "value": "10 lat",
+      "label": "pracy z wymaganiami, umowami i przepisami w zamówieniach publicznych"
+    },
+    {
+      "value": "2 języki",
+      "label": "polski i angielski (C1)"
+    }
+  ],
+  "expertise": {
+    "heading": "Co robię",
+    "groups": [
+      {
+        "icon": "layers",
+        "name": "Platformy danych",
+        "text": "Łączę pliki, bazy i API oraz układam dane w warstwy, w których inni łatwo się odnajdą."
+      },
+      {
+        "icon": "check",
+        "name": "Jakość danych",
+        "text": "Ustalam, dlaczego dwie liczby się nie zgadzają, i dodaję kontrole, żeby ten sam błąd nie wrócił."
+      },
+      {
+        "icon": "chart",
+        "name": "Raportowanie",
+        "text": "Buduję modele i raporty, na podstawie których finanse i biznes podejmują decyzje."
+      },
+      {
+        "icon": "branch",
+        "name": "Wdrożenia",
+        "text": "Trzymam zmiany w kontroli wersji i wdrażam je automatycznie."
+      },
+      {
+        "icon": "chat",
+        "name": "AI w codziennej pracy",
+        "text": "Używam agentów AI do kodu, testów i przeglądów oraz piszę dla nich instrukcje do powtarzalnych zadań. Wynik sprawdza człowiek."
+      }
+    ]
+  },
+  "experience": {
+    "heading": "Doświadczenie",
+    "cv": "Pobierz CV po angielsku (PDF, 1 strona)",
+    "jobs": [
+      {
+        "when": "maj 2026 – obecnie",
+        "firm": "Astral Forest",
+        "role": "Data Engineer / BI Consultant",
+        "items": [
+          "Buduję rozwiązania w Microsoft Fabric i Power BI: **przepływy danych, kontrole jakości danych, modele semantyczne i CI/CD**."
+        ]
+      },
+      {
+        "when": "styczeń 2024 – obecnie",
+        "firm": "JM Innovative Cosmetics",
+        "role": "Business Intelligence Developer / Consultant",
+        "items": [
+          "Zbudowałem w Power BI raporty finansowe z danych ERP, w tym rachunek zysków i strat.",
+          "Zautomatyzowałem ręczne raporty, co **skróciło miesięczny cykl raportowania**.",
+          "Szkolę użytkowników biznesowych i przedstawiam wnioski zarządowi."
+        ]
+      },
+      {
+        "when": "listopad 2024 – kwiecień 2026",
+        "firm": "ONEX GROUP",
+        "role": "Data Engineer / BI Consultant",
+        "items": [
+          "Skróciłem czas odświeżania danych **z 30 do poniżej 8 minut**, uruchamiając notebooki PySpark równolegle.",
+          "Zaprojektowałem i wdrożyłem architekturę Medallion w Microsoft Fabric Lakehouse dla danych liczących wiele milionów wierszy.",
+          "Opracowałem w Pythonie mechanizm kontroli jakości danych, który **wcześnie wykrywa błędy ładowania**.",
+          "Połączyłem oddzielne źródła danych w jedną warstwę raportową za pomocą SQL."
+        ]
+      },
+      {
+        "when": "listopad 2014 – październik 2024",
+        "firm": "Szpital Uniwersytecki nr 2 w Bydgoszczy",
+        "role": "Starszy specjalista ds. zamówień publicznych",
+        "items": [
+          "Prowadziłem zamówienia publiczne na infrastrukturę szpitala i kierowałem przygotowaniem rocznych sprawozdań finansowych.",
+          "Porządkowałem dane o zamówieniach w zestawienia, które pomagały **wybierać dostawców i dzielić budżet**."
+        ]
+      }
+    ]
+  },
+  "process": {
+    "heading": "Jak pracuję",
+    "steps": [
+      {
+        "name": "Czytam i pytam",
+        "text": "Czytam zlecenie i zapisuję każde słowo, które może znaczyć dwie rzeczy. Pytania dostajesz, zanim zacznę."
+      },
+      {
+        "name": "Uzgadniam liczby",
+        "text": "Ustalamy, co oznacza każda liczba i po czym poznamy, że jest poprawna."
+      },
+      {
+        "name": "Buduję i porównuję",
+        "text": "Buduję małymi częściami i porównuję wyniki przed każdą zmianą i po niej."
+      },
+      {
+        "name": "Wdrażam i wyjaśniam",
+        "text": "Wdrażam zmianę, pokazuję użytkownikom, jak czytać raport, i odpowiadam na pytania."
+      }
+    ]
+  },
+  "tools": {
+    "heading": "Narzędzia",
+    "lead": "Czego używam i do czego.",
+    "rows": [
+      {
+        "name": "Microsoft Fabric",
+        "text": "Lakehouse, przepływy danych, notebooki, Delta Lake, Azure Data Factory"
+      },
+      {
+        "name": "Power BI",
+        "text": "Modele semantyczne, raporty finansowe, DAX, Power Query, Excel"
+      },
+      {
+        "name": "Python i PySpark",
+        "text": "Przekształcanie danych, kontrole jakości, testy w pytest"
+      },
+      {
+        "name": "SQL",
+        "text": "Łączenie źródeł, T-SQL, SQL Server, Azure SQL Database"
+      },
+      {
+        "name": "Git i Azure DevOps",
+        "text": "Kontrola wersji, automatyczne wdrożenia, Bitbucket Pipelines, PowerShell"
+      },
+      {
+        "name": "Claude Code",
+        "text": "Agenci AI i skille do kodu, testów i przeglądów, Azure AI Foundry"
+      }
+    ]
+  },
+  "about": {
+    "heading": "Od prawa do danych",
+    "paragraphs": [
+      "Do pracy z danymi trafiłem z prawa i zamówień publicznych. Przez dziesięć lat pracowałem w szpitalu uniwersyteckim z wymaganiami, umowami i przepisami. Jedno niejasne zdanie mogło tam zatrzymać zakup.",
+      "Tak samo zaczynam projekt z danymi: pytam, co ma oznaczać każda liczba, i dopiero potem buduję."
+    ]
+  },
+  "education": {
+    "heading": "Wykształcenie i certyfikaty",
+    "items": [
+      {
+        "when": "Teraz",
+        "name": "Databricks",
+        "text": "W trakcie nauki"
+      },
+      {
+        "when": "listopad 2026",
+        "name": "AI Tech Leaders",
+        "text": "Pięciotygodniowy program tworzenia oprogramowania z pomocą AI"
+      },
+      {
+        "when": "maj 2025",
+        "name": "Azure Data Fundamentals (DP-900)",
+        "text": "Certyfikat Microsoft"
+      },
+      {
+        "when": "kwiecień 2023",
+        "name": "Power BI Data Analyst Associate (PL-300)",
+        "text": "Certyfikat Microsoft"
+      },
+      {
+        "when": "2013",
+        "name": "Magister prawa",
+        "text": "Uniwersytet Mikołaja Kopernika w Toruniu"
+      }
+    ]
+  },
+  "references": {
+    "heading": "Rekomendacje, które sam wymyśliłem",
+    "lead": "Żadna prawdziwa osoba tego nie powiedziała.",
+    "items": [
+      {
+        "quote": "Zapytał mnie, co znaczy „aktywny”. Przez dziewięć lat nikt inny o to nie pytał.",
+        "author": "Komórka F12, raport sprzedaży"
+      },
+      {
+        "quote": "Kiedyś miałem pół godziny dla siebie. Teraz mam niecałe osiem minut.",
+        "author": "Proces odświeżania danych"
+      },
+      {
+        "quote": "Otworzył mnie, przeczytał moją nazwę i zapytał, gdzie jest wersja ostateczna.",
+        "author": "Raport_final_v3.xlsx"
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Przeczytajmy razem Twoje wymagania",
+    "text": "Opisz problem z danymi lub raportami albo rolę, o której chcesz porozmawiać.",
+    "cta": "Napisz na LinkedIn"
+  },
+  "footer": {
+    "place": "Bydgoszcz",
+    "up": "Wróć na górę"
+  }
+}

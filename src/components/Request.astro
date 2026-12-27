@@ -1,0 +1,32 @@
+---
+/** The sample request: choosing an unclear phrase shows the question to ask. Works without JavaScript. */
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  request: CollectionEntry<'home'>['data']['request'];
+}
+const { legend, sentence, questions, end, note } = Astro.props.request;
+// Odd parts are the phrases in braces.
+const parts = sentence.split(/\{(.+?)\}/);
+---
+
+<div class="desk">
+  <div class="wrap">
+    <fieldset class="sheet">
+      <legend>{legend}</legend>
+      <p class="request">
+        {
+          parts.map((part, i) =>
+            i % 2 ? (
+              <label><input type="radio" name="phrase" class={`q${(i - 1) / 2}`} checked={i === 1} />{part}</label>
+            ) : (
+              part
+            ),
+          )
+        }
+      </p>
+      <div class="answers" aria-live="polite">{questions.map((question, i) => <p class={`a${i}`}>{question}</p>)}</div>
+      <p class="end">{end} <span>{note}.</span></p>
+    </fieldset>
+  </div>
+</div>

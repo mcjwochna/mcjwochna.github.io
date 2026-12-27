@@ -1,0 +1,24 @@
+---
+/** Shows src/assets/portrait.* when the file exists, otherwise a placeholder figure. */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { NAME } from '../lib/site';
+
+interface Props {
+  placeholder: string;
+}
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/portrait.{png,webp,avif,jpg}', { eager: true });
+const photo = Object.values(files)[0]?.default;
+---
+
+{
+  photo ? (
+    <Image class="person" src={photo} alt={NAME} width={640} loading="eager" fetchpriority="high" />
+  ) : (
+    <svg class="person" viewBox="0 0 400 460" role="img" aria-label={Astro.props.placeholder}>
+      <circle cx="200" cy="140" r="84" />
+      <path d="M20 460c0-130 70-200 180-200s180 70 180 200z" />
+      <text x="200" y="372">{Astro.props.placeholder}</text>
+    </svg>
+  )
+}

@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { NAME } from '../lib/site';
+---
+
+<Layout lang="en" title={`Page not found – ${NAME}`}>
+  <main class="dark missing">
+    <div class="wrap">
+      <h1>This page does not exist.</h1>
+      <p class="intro" lang="pl">Tej strony nie ma.</p>
+      <div class="act">
+        <a class="btn" href="/">Home page</a>
+        <a class="plain" href="/pl/" hreflang="pl" lang="pl">Strona główna</a>
+      </div>
+    </div>
+  </main>
+</Layout>

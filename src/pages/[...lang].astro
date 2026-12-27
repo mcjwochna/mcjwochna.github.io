@@ -1,0 +1,137 @@
+---
+import { getEntry } from 'astro:content';
+import Header from '../components/Header.astro';
+import Icon from '../components/Icon.astro';
+import Marked from '../components/Marked.astro';
+import Portrait from '../components/Portrait.astro';
+import Request from '../components/Request.astro';
+import Layout from '../layouts/Layout.astro';
+import { CV, GITHUB, LANGS, LINKEDIN, NAME, type Lang } from '../lib/site';
+import { withTypography } from '../lib/typography';
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang: lang === 'en' ? undefined : lang }, props: { lang } }));
+}
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const entry = await getEntry('home', lang);
+if (!entry) throw new Error(`Missing src/content/home/${lang}.json`);
+const t = withTypography(entry.data, lang);
+---
+
+<Layout lang={lang} title={entry.data.title} description={entry.data.description}>
+  <a class="skip" href="#main">{t.skip}</a>
+  <Header lang={lang} t={t} />
+
+  <main id="main" tabindex="-1">
+    <div class="dark">
+      <div class="wrap lead">
+        <div>
+          <p class="role">{t.hero.role}</p>
+          <h1>{t.hero.heading}</h1>
+          <p class="intro">{t.hero.intro}</p>
+          <div class="act">
+            <a class="btn" href="#experience">{t.hero.cta}</a>
+            <a class="plain" href="#contact">{t.nav.contact}</a>
+          </div>
+        </div>
+        <Portrait placeholder={t.photo} />
+      </div>
+    </div>
+    <Request request={t.request} />
+
+    <section class="result">
+      <div class="wrap">
+        <p class="say"><Marked text={t.result} /></p>
+        <dl class="fact">
+          {t.facts.map((fact) => <div><dt>{fact.value}</dt><dd>{fact.label}</dd></div>)}
+        </dl>
+      </div>
+    </section>
+
+    <section id="expertise" class="tiles">
+      <div class="wrap grid">
+        <h2>{t.expertise.heading}</h2>
+        {t.expertise.groups.map((group) => <div><Icon name={group.icon} /><h3>{group.name}</h3><p>{group.text}</p></div>)}
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap split">
+        <div class="side">
+          <h2>{t.experience.heading}</h2>
+          <a class="btn navy" href={CV} download>{t.experience.cv}</a>
+        </div>
+        <div>
+          {
+            t.experience.jobs.map((job) => (
+              <article class="job">
+                <p class="when">{job.when}</p>
+                <h3>{job.firm}</h3>
+                <p class="role2">{job.role}</p>
+                <ul>{job.items.map((item) => <li><Marked text={item} /></li>)}</ul>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="dark">
+      <div class="wrap">
+        <h2>{t.process.heading}</h2>
+        <ol class="steps">{t.process.steps.map((step) => <li><h3>{step.name}</h3><p>{step.text}</p></li>)}</ol>
+      </div>
+    </section>
+
+    <section id="tools" class="kit">
+      <div class="wrap split">
+        <div class="side"><h2>{t.tools.heading}</h2><p>{t.tools.lead}</p></div>
+        <dl>{t.tools.rows.map((row) => <div><dt>{row.name}</dt><dd>{row.text}</dd></div>)}</dl>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="wrap">
+        <div class="txt">
+          <h2>{t.about.heading}</h2>
+          {t.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        <div class="path">
+          <h3>{t.education.heading}</h3>
+          <ol>
+            {t.education.items.map((item) => <li><span>{item.when}</span><b>{item.name}</b><span>{item.text}</span></li>)}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="references" class="refs">
+      <div class="wrap">
+        <h2>{t.references.heading}</h2>
+        <p class="lead2">{t.references.lead}</p>
+        <ul>{t.references.items.map((item) => <li><q>{item.quote}</q><span>{item.author}</span></li>)}</ul>
+      </div>
+    </section>
+
+    <section id="contact" class="contact dark">
+      <div class="wrap">
+        <div><h2>{t.contact.heading}</h2><p>{t.contact.text}</p></div>
+        <a class="btn" href={LINKEDIN}>{t.contact.cta}</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>{NAME}</span>
+      <span>{t.footer.place}</span>
+      <a class="plain" href={LINKEDIN}>LinkedIn</a>
+      <a class="plain" href={GITHUB}>GitHub</a>
+      <a class="plain" href={CV}>CV</a>
+      <a class="plain" href="#top">{t.footer.up}</a>
+    </div>
+  </footer>
+</Layout>

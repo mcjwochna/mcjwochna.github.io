@@ -1,0 +1,84 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { homePath, LANGS, NAME, type Lang } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+  t: CollectionEntry<'home'>['data'];
+}
+const { lang, t } = Astro.props;
+const { contact, ...sections } = t.nav;
+const links = Object.entries(sections);
+---
+
+<header class="dark bar">
+  <div class="wrap top">
+    <a class="name" href="#top">{NAME}</a>
+    <nav>{links.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}</nav>
+    <div class="lang">
+      {
+        LANGS.map((code) =>
+          code === lang ? (
+            <span aria-current="true">{code.toUpperCase()}</span>
+          ) : (
+            <a href={homePath(code)} hreflang={code} lang={code}>{code.toUpperCase()}</a>
+          ),
+        )
+      }
+    </div>
+    <a class="go" href="#contact">{contact}</a>
+    <details class="menu">
+      <summary>{t.menu}</summary>
+      <div>
+        {links.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+        <a href="#contact">{contact}</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.menu')!;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.top nav a, .top .go, .menu a')];
+  const sections = [...document.querySelectorAll<HTMLElement>('section[id]')];
+
+  // A clicked item stays marked until the reader scrolls on their own.
+  let picked = '';
+
+  function sectionInView(): string | undefined {
+    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    if (atEnd) return sections.at(-1)?.id;
+    const readingLine = innerHeight * 0.35;
+    return sections.filter((section) => section.getBoundingClientRect().top <= readingLine).at(-1)?.id;
+  }
+
+  function markCurrent() {
+    const current = picked || sectionInView();
+    for (const link of links) {
+      if (link.hash === `#${current}`) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
+  for (const link of links) {
+    link.addEventListener('click', () => {
+      picked = link.hash.slice(1);
+      menu.open = false;
+      markCurrent();
+    });
+  }
+  for (const type of ['wheel', 'touchmove', 'keydown', 'pointerdown']) {
+    addEventListener(type, () => (picked = ''), { passive: true });
+  }
+  menu.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary')?.focus();
+  });
+  document.addEventListener('click', (event) => {
+    if (!menu.contains(event.target as Node)) menu.open = false;
+  });
+  addEventListener('scroll', markCurrent, { passive: true });
+  addEventListener('resize', markCurrent);
+  markCurrent();
+</script>

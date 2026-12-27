@@ -1,0 +1,64 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const text = z.string().min(1);
+const named = z.strictObject({ name: text, text });
+
+/** One file per language. A missing or misspelled field stops the build. */
+const home = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/home' }),
+  schema: z.strictObject({
+    title: text,
+    description: text,
+    skip: text,
+    menu: text,
+    photo: text,
+    nav: z.strictObject({
+      expertise: text,
+      experience: text,
+      process: text,
+      tools: text,
+      about: text,
+      references: text,
+      contact: text,
+    }),
+    hero: z.strictObject({ role: text, heading: text, intro: text, cta: text }),
+    request: z
+      .strictObject({
+        legend: text,
+        /** Unclear phrases are in {braces}, one question for each, in the same order. */
+        sentence: text,
+        questions: z.array(text),
+        end: text,
+        note: text,
+      })
+      .refine((r) => r.sentence.match(/\{.+?\}/g)?.length === r.questions.length, {
+        message: 'The sentence needs exactly one {phrase} for each question',
+      }),
+    result: text,
+    facts: z.array(z.strictObject({ value: text, label: text })),
+    expertise: z.strictObject({
+      heading: text,
+      groups: z.array(named.extend({ icon: z.enum(['layers', 'check', 'chart', 'branch', 'chat']) })),
+    }),
+    experience: z.strictObject({
+      heading: text,
+      cv: text,
+      jobs: z.array(z.strictObject({ when: text, firm: text, role: text, items: z.array(text) })),
+    }),
+    process: z.strictObject({ heading: text, steps: z.array(named) }),
+    tools: z.strictObject({ heading: text, lead: text, rows: z.array(named) }),
+    about: z.strictObject({ heading: text, paragraphs: z.array(text) }),
+    education: z.strictObject({ heading: text, items: z.array(named.extend({ when: text })) }),
+    references: z.strictObject({
+      heading: text,
+      lead: text,
+      items: z.array(z.strictObject({ quote: text, author: text })),
+    }),
+    contact: z.strictObject({ heading: text, text, cta: text }),
+    footer: z.strictObject({ place: text, up: text }),
+  }),
+});
+
+export const collections = { home };

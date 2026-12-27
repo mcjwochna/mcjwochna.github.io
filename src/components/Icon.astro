@@ -1,0 +1,16 @@
+---
+/** `fill` is the light blue shape, `line` is the navy outline above it. */
+const ICONS = {
+  layers: { fill: 'M4 26h32v10H4z', line: 'M4 4h32v10H4zM4 15h32v10H4zM4 26h32v10H4z' },
+  check: { fill: 'M4 4h32v32H4z', line: 'M4 4h32v32H4zM12 20l6 7 11-14' },
+  chart: { fill: 'M27 4h9v32h-9z', line: 'M4 22h9v14H4zM15.5 13h9v23h-9zM27 4h9v32h-9z' },
+  branch: { fill: 'M25 4h11v11H25z', line: 'M4 4h11v11H4zM4 25h11v11H4zM25 4h11v11H25zM9.5 15v10M30.5 15v5h-21' },
+  chat: { fill: 'M4 5h32v22H4z', line: 'M4 5h32v22H18l-8 9v-9H4zM12 13h16M12 19h10' },
+};
+interface Props {
+  name: keyof typeof ICONS;
+}
+const { fill, line } = ICONS[Astro.props.name];
+---
+
+<svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><path class="f" d={fill}></path><path d={line}></path></svg>

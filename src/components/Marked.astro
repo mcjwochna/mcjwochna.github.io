@@ -1,0 +1,9 @@
+---
+/** Text with **highlighted** fragments. */
+interface Props {
+  text: string;
+}
+const parts = Astro.props.text.split('**');
+---
+
+{parts.map((part, i) => (i % 2 ? <mark>{part}</mark> : part))}
