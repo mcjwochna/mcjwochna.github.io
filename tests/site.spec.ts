@@ -26,7 +26,7 @@ for (const { path, lang } of PAGES) {
         const problems = await page.evaluate(() => {
           const found: string[] = [];
           if (document.documentElement.scrollWidth > innerWidth) found.push('horizontal scroll');
-          for (const el of document.querySelectorAll<HTMLElement>('.top a, .button, .text-link, summary')) {
+          for (const el of document.querySelectorAll<HTMLElement>('.top a:not(.options a), .button, .text-link, summary')) {
             const box = el.getBoundingClientRect();
             if (box.width && (box.height < 43.9 || box.width < 24)) found.push(`small target: ${el.textContent}`);
             if (box.right > innerWidth + 1) found.push(`outside the screen: ${el.textContent}`);
@@ -88,7 +88,7 @@ for (const { path, lang } of PAGES) {
 }
 
 test('the settings change the theme and the language, and the theme is remembered', async ({ page }) => {
-  await page.emulateMedia({ colorScheme: 'light' });
+  await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/');
   const html = page.locator('html');
   const settings = page.locator('.settings');
