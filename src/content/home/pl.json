@@ -11,12 +11,9 @@
   },
   "photo": "Zdjęcie",
   "nav": {
-    "expertise": "Kompetencje",
     "experience": "Doświadczenie",
     "process": "Jak pracuję",
-    "tools": "Narzędzia",
     "about": "O mnie",
-    "references": "Rekomendacje",
     "contact": "Kontakt"
   },
   "hero": {
@@ -35,7 +32,10 @@
     "end": "Jedno zdanie, trzy pytania. Zadaję je przed budową, żeby raportu nie trzeba było robić dwa razy.",
     "note": "Przykład fikcyjny"
   },
-  "result": "W ONEX GROUP skróciłem czas odświeżania danych **z 30 do poniżej 8 minut**, uruchamiając notebooki PySpark równolegle.",
+  "result": {
+    "value": "30 → <8 min",
+    "text": "W ONEX GROUP skróciłem czas odświeżania danych, uruchamiając notebooki PySpark równolegle."
+  },
   "facts": [
     {
       "value": "4 firmy",
@@ -90,7 +90,7 @@
         "firm": "Astral Forest",
         "role": "Data Engineer / BI Consultant",
         "items": [
-          "Buduję rozwiązania w Microsoft Fabric i Power BI: **przepływy danych, kontrole jakości danych, modele semantyczne i CI/CD**."
+          "Buduję rozwiązania w Microsoft Fabric i Power BI: przepływy danych, kontrole jakości danych, modele semantyczne i CI/CD."
         ]
       },
       {
@@ -99,7 +99,7 @@
         "role": "Business Intelligence Developer / Consultant",
         "items": [
           "Zbudowałem w Power BI raporty finansowe z danych ERP, w tym rachunek zysków i strat.",
-          "Zautomatyzowałem ręczne raporty, co **skróciło miesięczny cykl raportowania**.",
+          "Zautomatyzowałem ręczne raporty, co skróciło miesięczny cykl raportowania.",
           "Szkolę użytkowników biznesowych i przedstawiam wnioski zarządowi."
         ]
       },
@@ -110,7 +110,7 @@
         "items": [
           "Skróciłem czas odświeżania danych **z 30 do poniżej 8 minut**, uruchamiając notebooki PySpark równolegle.",
           "Zaprojektowałem i wdrożyłem architekturę Medallion w Microsoft Fabric Lakehouse dla danych liczących wiele milionów wierszy.",
-          "Opracowałem w Pythonie mechanizm kontroli jakości danych, który **wcześnie wykrywa błędy ładowania**.",
+          "Opracowałem w Pythonie mechanizm kontroli jakości danych, który wcześnie wykrywa błędy ładowania.",
           "Połączyłem oddzielne źródła danych w jedną warstwę raportową za pomocą SQL."
         ]
       },
@@ -120,7 +120,7 @@
         "role": "Starszy specjalista ds. zamówień publicznych",
         "items": [
           "Prowadziłem zamówienia publiczne na infrastrukturę szpitala i kierowałem przygotowaniem rocznych sprawozdań finansowych.",
-          "Porządkowałem dane o zamówieniach w zestawienia, które pomagały **wybierać dostawców i dzielić budżet**."
+          "Porządkowałem dane o zamówieniach w zestawienia, które pomagały wybierać dostawców i dzielić budżet."
         ]
       }
     ]
@@ -179,27 +179,17 @@
   "about": {
     "heading": "Od prawa do danych",
     "paragraphs": [
-      "Do pracy z danymi trafiłem z prawa i zamówień publicznych. Przez dziesięć lat pracowałem w szpitalu uniwersyteckim z wymaganiami, umowami i przepisami. Jedno niejasne zdanie mogło tam zatrzymać zakup.",
-      "Tak samo zaczynam projekt z danymi: pytam, co ma oznaczać każda liczba, i dopiero potem buduję."
+      "Do pracy z danymi trafiłem z prawa i zamówień publicznych. Przez dziesięć lat pracowałem w Szpitalu Uniwersyteckim z dokumentacją, specyfikacjami i umowami. Jedno niejasne sformułowanie mogło tam mieć wpływ na cały proces.",
+      "Tak samo pracuję z danymi: pytam i sprawdzam. Dopiero kiedy zidentyfikuję realny problem, buduję adekwatne rozwiązanie."
     ]
   },
   "education": {
     "heading": "Wykształcenie i certyfikaty",
     "items": [
       {
-        "when": "Teraz",
-        "name": "Databricks",
-        "text": "W trakcie nauki"
-      },
-      {
-        "when": "listopad 2026",
-        "name": "AI Tech Leaders",
-        "text": "Pięciotygodniowy program tworzenia oprogramowania z pomocą AI"
-      },
-      {
-        "when": "maj 2025",
-        "name": "Azure Data Fundamentals (DP-900)",
-        "text": "Certyfikat Microsoft"
+        "when": "2013",
+        "name": "Magister prawa",
+        "text": "Uniwersytet Mikołaja Kopernika w Toruniu"
       },
       {
         "when": "kwiecień 2023",
@@ -207,9 +197,19 @@
         "text": "Certyfikat Microsoft"
       },
       {
-        "when": "2013",
-        "name": "Magister prawa",
-        "text": "Uniwersytet Mikołaja Kopernika w Toruniu"
+        "when": "maj 2025",
+        "name": "Azure Data Fundamentals (DP-900)",
+        "text": "Certyfikat Microsoft"
+      },
+      {
+        "when": "listopad 2026",
+        "name": "AI Tech Leaders",
+        "text": "Pięciotygodniowy program tworzenia oprogramowania z pomocą AI"
+      },
+      {
+        "when": "Teraz",
+        "name": "Databricks",
+        "text": "W trakcie nauki"
       }
     ]
   },

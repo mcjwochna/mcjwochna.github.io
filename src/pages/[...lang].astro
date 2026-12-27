@@ -48,7 +48,7 @@ const title = `${NAME}, ${ROLE}`;
 
     <section class="result">
       <div class="wrap">
-        <p class="key-result"><Marked text={t.result} /></p>
+        <p class="key-result"><b>{t.result.value}</b><span>{t.result.text}</span></p>
         <dl class="facts">
           {t.facts.map((fact) => <div><dt>{fact.value}</dt><dd>{fact.label}</dd></div>)}
         </dl>
@@ -57,8 +57,8 @@ const title = `${NAME}, ${ROLE}`;
 
     <section id="expertise" class="tiles">
       <div class="wrap">
-        <h2>{t.expertise.heading}</h2>
         <div class="grid">
+          <h2>{t.expertise.heading}</h2>
           {t.expertise.groups.map((group) => <div><Icon name={group.icon} /><h3>{group.name}</h3><p>{group.text}</p></div>)}
         </div>
       </div>

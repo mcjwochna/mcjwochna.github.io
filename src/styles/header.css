@@ -52,7 +52,7 @@
   display: flex;
   gap: 1.25rem;
 
-  @media (max-width: 1180px) {
+  @media (max-width: 760px) {
     display: none;
   }
 }
@@ -63,12 +63,11 @@
   justify-content: center;
 }
 
-.top nav a:hover,
-.top .contact-link:hover {
+.top nav a:hover {
   box-shadow: inset 0 -3px var(--sky);
 }
 
-.top a[aria-current] {
+.top nav a[aria-current] {
   box-shadow: inset 0 -3px var(--sky);
   font-weight: 650;
 }
@@ -76,7 +75,7 @@
 .menu {
   display: none;
 
-  @media (max-width: 1180px) {
+  @media (max-width: 760px) {
     display: block;
   }
 }
@@ -180,18 +179,28 @@
 .top .options > [aria-pressed='true'] {
   background: var(--accent);
   color: var(--on-accent);
-  box-shadow: none;
   font-weight: 650;
 }
 
 .menu a[aria-current] {
-  box-shadow: none;
   text-decoration: underline;
   text-decoration-thickness: 3px;
 }
 
+/* The clear border keeps a 44px target around a lower button. */
 .top .contact-link {
-  @media (max-width: 1180px) {
-    display: none;
+  padding: 0 1rem;
+  border: solid transparent;
+  border-width: 0.25rem 0;
+  background: var(--sky) padding-box;
+  color: var(--navy);
+  font-weight: 700;
+
+  @media (max-width: 760px) {
+    padding: 0 0.75rem;
   }
+}
+
+.top .contact-link:hover {
+  background-color: #fff;
 }

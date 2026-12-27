@@ -18,12 +18,9 @@ const home = defineCollection({
     settings: z.strictObject({ label: text, language: text, theme: text, light: text, dark: text }),
     photo: text,
     nav: z.strictObject({
-      expertise: text,
       experience: text,
       process: text,
-      tools: text,
       about: text,
-      references: text,
       contact: text,
     }),
     hero: z.strictObject({ heading: text, intro: text, cta: text }),
@@ -40,7 +37,7 @@ const home = defineCollection({
       .refine((r) => r.sentence.match(/\{.+?\}/g)?.length === r.questions.length, {
         message: 'The sentence needs exactly one {phrase} for each question',
       }),
-    result: highlighted,
+    result: z.strictObject({ value: text, text }),
     facts: z.array(z.strictObject({ value: text, label: text })),
     expertise: z.strictObject({
       heading: text,

@@ -21,7 +21,6 @@ const links = Object.entries(sections);
       <summary>{t.menu}</summary>
       <div>
         {links.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
-        <a href="#contact">{contact}</a>
       </div>
     </details>
     <Settings lang={lang} settings={t.settings} />
@@ -30,7 +29,7 @@ const links = Object.entries(sections);
 
 <script>
   const dropdowns = document.querySelectorAll<HTMLDetailsElement>('.dropdown');
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('.top nav a, .top .contact-link, .menu a')];
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.top nav a, .contact-link, .menu a')];
   const sections = [...document.querySelectorAll<HTMLElement>('section[id]')];
 
   // A clicked item stays marked until the reader scrolls on their own.

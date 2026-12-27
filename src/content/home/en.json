@@ -11,12 +11,9 @@
   },
   "photo": "Photo",
   "nav": {
-    "expertise": "Expertise",
     "experience": "Experience",
     "process": "How I work",
-    "tools": "Tools",
     "about": "About",
-    "references": "References",
     "contact": "Contact"
   },
   "hero": {
@@ -35,7 +32,10 @@
     "end": "One sentence, three questions. I ask them before I build, so the report does not have to be built twice.",
     "note": "Fictional example"
   },
-  "result": "At ONEX GROUP, I cut data refresh time **from 30 to under 8 minutes** by running PySpark notebooks in parallel.",
+  "result": {
+    "value": "30 → <8 min",
+    "text": "At ONEX GROUP, I cut data refresh time by running PySpark notebooks in parallel."
+  },
   "facts": [
     {
       "value": "4 companies",
@@ -90,7 +90,7 @@
         "firm": "Astral Forest",
         "role": "Data Engineer / BI Consultant",
         "items": [
-          "Build Microsoft Fabric and Power BI solutions: **data pipelines, data quality checks, semantic models and CI/CD**."
+          "Build Microsoft Fabric and Power BI solutions: data pipelines, data quality checks, semantic models and CI/CD."
         ]
       },
       {
@@ -99,7 +99,7 @@
         "role": "Business Intelligence Developer / Consultant",
         "items": [
           "Built Power BI financial reporting, including P&L statements, from ERP data.",
-          "Automated manual reports, which **shortened the monthly reporting cycle**.",
+          "Automated manual reports, which shortened the monthly reporting cycle.",
           "Train business users and present findings to executives."
         ]
       },
@@ -110,7 +110,7 @@
         "items": [
           "Cut data refresh time **from 30 to under 8 minutes** by running PySpark notebooks in parallel.",
           "Designed and implemented a Medallion architecture in Microsoft Fabric Lakehouse for multi-million-row data.",
-          "Developed a data quality framework in Python that **detects ingestion errors early**.",
+          "Developed a data quality framework in Python that detects ingestion errors early.",
           "Combined separate data sources into one reporting layer with SQL."
         ]
       },
@@ -120,7 +120,7 @@
         "role": "Senior Public Procurement Specialist",
         "items": [
           "Managed public procurement for hospital infrastructure and led the preparation of annual financial reports.",
-          "Turned unstructured procurement data into datasets for **vendor selection and budget allocation**."
+          "Turned unstructured procurement data into datasets for vendor selection and budget allocation."
         ]
       }
     ]
@@ -179,27 +179,17 @@
   "about": {
     "heading": "From law to data",
     "paragraphs": [
-      "I came to data from law and public procurement. For ten years I worked with requirements, contracts and regulations at a university hospital, where an unclear sentence could stop a purchase.",
-      "I start a data project the same way: I ask what each number should mean, and only then build."
+      "I came to data from law and public procurement. For ten years I worked at a University Hospital with documentation, specifications and contracts. One unclear phrase there could affect the whole process.",
+      "I work with data the same way: I ask and I check. Only when I have identified the real problem do I build the right solution."
     ]
   },
   "education": {
     "heading": "Education and certificates",
     "items": [
       {
-        "when": "Now",
-        "name": "Databricks",
-        "text": "Learning"
-      },
-      {
-        "when": "Nov 2026",
-        "name": "AI Tech Leaders",
-        "text": "Five-week programme in AI-assisted software development"
-      },
-      {
-        "when": "May 2025",
-        "name": "Azure Data Fundamentals (DP-900)",
-        "text": "Microsoft certification"
+        "when": "2013",
+        "name": "Master of Laws",
+        "text": "Nicolaus Copernicus University in Toruń"
       },
       {
         "when": "Apr 2023",
@@ -207,9 +197,19 @@
         "text": "Microsoft certification"
       },
       {
-        "when": "2013",
-        "name": "Master of Laws",
-        "text": "Nicolaus Copernicus University in Toruń"
+        "when": "May 2025",
+        "name": "Azure Data Fundamentals (DP-900)",
+        "text": "Microsoft certification"
+      },
+      {
+        "when": "Nov 2026",
+        "name": "AI Tech Leaders",
+        "text": "Five-week programme in AI-assisted software development"
+      },
+      {
+        "when": "Now",
+        "name": "Databricks",
+        "text": "Learning"
       }
     ]
   },

@@ -77,9 +77,9 @@ for (const { path, lang } of PAGES) {
       await page.goto(path);
       const menu = page.locator('.menu');
       await menu.locator('summary').click();
-      await menu.locator('a[href="#tools"]').click();
+      await menu.locator('a[href="#about"]').click();
       await expect(menu).not.toHaveAttribute('open');
-      await expect(page.locator('#tools h2')).toBeInViewport();
+      await expect(page.locator('#about h2')).toBeInViewport();
       await menu.locator('summary').click();
       await page.keyboard.press('Escape');
       await expect(menu).not.toHaveAttribute('open');
@@ -127,21 +127,20 @@ test('the CV downloads as a PDF', async ({ page }) => {
   expect((await download).suggestedFilename()).toBe('Maciej_Wochna_CV.pdf');
 });
 
-test('each section fills a laptop screen', async ({ page }) => {
+test('only the first screen fills a laptop screen', async ({ page }) => {
   await page.setViewportSize({ width: 1905, height: 945 });
   for (const { path } of PAGES) {
     await page.goto(path);
-    const heights = await page.locator('.first-screen, section:not(.contact)').evaluateAll((all) =>
-      all.map((el) => Math.round(el.getBoundingClientRect().height)),
-    );
-    const screen = 945 - (await page.locator('.bar').evaluate((el) => el.getBoundingClientRect().height));
-    for (const height of heights) expect(Math.abs(height - screen), `${path}: ${heights}`).toBeLessThanOrEqual(2);
+    const height = (selector: string) => page.locator(selector).evaluate((el) => el.getBoundingClientRect().height);
+    const screen = 945 - (await height('.bar'));
+    expect(Math.abs((await height('.first-screen')) - screen), path).toBeLessThanOrEqual(2);
+    expect(await height('#process'), path).toBeLessThan(screen);
   }
 });
 
 test('the menu marks the section being read', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  await page.locator('#tools').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
-  await expect(page.locator('.top nav a[aria-current]')).toHaveAttribute('href', '#tools');
+  await page.locator('#about').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+  await expect(page.locator('.top nav a[aria-current]')).toHaveAttribute('href', '#about');
 });

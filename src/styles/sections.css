@@ -1,8 +1,7 @@
 /* Page sections, from top to bottom. */
 
-/* On a computer each section fills the screen below the menu. A longer one grows. */
-.first-screen,
-section {
+/* On a computer the first screen fills the space below the menu. Sections are as high as their content. */
+.first-screen {
   @media (min-width: 1081px) {
     min-height: calc(100vh - var(--bar) + 1px);
   }
@@ -68,14 +67,16 @@ section {
   margin: 1.25rem 0 1.625rem;
 }
 
+/* A highlighter block behind the person. The photo needs a transparent background. */
 .portrait {
   display: block;
   width: 100%;
+  background: linear-gradient(var(--sky), var(--sky)) bottom / 100% 62% no-repeat;
 }
 
 .portrait path,
 .portrait circle {
-  fill: #c9d6e6;
+  fill: #f3f5f8;
 }
 
 .portrait text {
@@ -95,15 +96,31 @@ section {
 section {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-content: center;
-  padding: 4rem 0;
+  padding: 6rem 0;
+
+  @media (max-width: 760px) {
+    padding: 4rem 0;
+  }
 }
 
 .key-result {
-  font-size: clamp(1.4375rem, 2.6vw, 2.25rem);
-  line-height: 1.36;
-  font-weight: 700;
-  max-width: 25em;
+  display: grid;
+  grid-template-columns: auto minmax(0, 24rem);
+  gap: 1rem 4rem;
+  align-items: center;
+  font-size: 1.25rem;
+  line-height: 1.5;
+
+  @media (max-width: 1080px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.key-result b {
+  font-size: clamp(2.5rem, 8vw, 7rem);
+  line-height: 1.05;
+  font-weight: 780;
+  white-space: nowrap;
 }
 
 .facts {
@@ -134,37 +151,31 @@ section {
 }
 
 .tiles {
-  background: var(--tint);
+  background: var(--surface);
 }
 
-/* Three tiles, then two wider ones, so no cell stays empty. */
+/* The heading takes the first cell, so five tiles fill two rows of three. */
 .grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 4px;
-  margin-top: 2.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
 
   @media (max-width: 760px) {
     grid-template-columns: 1fr;
   }
 }
 
-.grid > div {
-  background: var(--surface);
-  padding: 1.625rem 1.75rem 1.875rem;
-  grid-column: span 2;
+.grid h2 {
+  padding: 1.625rem 0;
 
   @media (max-width: 760px) {
-    grid-column: auto;
+    padding: 0 0 0.75rem;
   }
 }
 
-.grid > div:nth-child(n + 4) {
-  grid-column: span 3;
-
-  @media (max-width: 760px) {
-    grid-column: auto;
-  }
+.grid > div {
+  background: var(--paper);
+  padding: 1.625rem 1.75rem 1.875rem;
 }
 
 .grid p {
@@ -225,32 +236,56 @@ section {
 }
 
 .jobs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.25rem 4rem;
   margin-top: 2.25rem;
+}
 
-  @media (max-width: 1080px) {
-    grid-template-columns: 1fr;
+/* One row per job: dates, company with role, work done. Stacked on small screens. */
+.job {
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--line);
+
+  @media (min-width: 1081px) {
+    display: grid;
+    grid-template-columns: 15rem 20rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 2.5rem;
   }
 }
 
+.job:last-child {
+  padding-bottom: 0;
+}
+
 .job .when {
+  grid-area: 1 / 1 / span 2;
+  line-height: 1.9rem;
   color: var(--soft);
 }
 
 .job h3 {
+  grid-column: 2;
   font-size: clamp(1.25rem, 1.8vw, 1.5625rem);
 }
 
 .job .job-role {
+  grid-column: 2;
   font-weight: 650;
   margin-top: 2px;
+}
+
+.job ul {
+  grid-area: 1 / 3 / span 2;
 }
 
 .job li {
   max-width: 70ch;
   margin-top: 0.5625rem;
+}
+
+.job li:first-child {
+  @media (min-width: 1081px) {
+    margin-top: 0.1875rem;
+  }
 }
 
 .steps {
@@ -437,13 +472,6 @@ section {
 .references span {
   color: var(--soft);
   margin-top: auto;
-}
-
-/* The last screen also holds the footer, which is 6.25rem high. */
-.contact {
-  @media (min-width: 1081px) {
-    min-height: calc(100vh - var(--bar) - 6.25rem + 1px);
-  }
 }
 
 .contact .wrap {

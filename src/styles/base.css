@@ -119,7 +119,7 @@ h2,
 h3,
 .name,
 .request,
-.key-result,
+.key-result b,
 .facts dt {
   font-stretch: 125%;
   letter-spacing: -0.025em;
