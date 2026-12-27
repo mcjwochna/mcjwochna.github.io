@@ -3,6 +3,9 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const text = z.string().min(1);
+const highlighted = text.refine((value) => value.split('**').length % 2 === 1, {
+  message: 'Each highlight needs ** on both sides',
+});
 const named = z.strictObject({ name: text, text });
 
 /** One file per language. A missing or misspelled field stops the build. */
@@ -29,14 +32,15 @@ const home = defineCollection({
         legend: text,
         /** Unclear phrases are in {braces}, one question for each, in the same order. */
         sentence: text,
-        questions: z.array(text),
+        /** request.css shows one of exactly three questions. */
+        questions: z.array(text).length(3),
         end: text,
         note: text,
       })
       .refine((r) => r.sentence.match(/\{.+?\}/g)?.length === r.questions.length, {
         message: 'The sentence needs exactly one {phrase} for each question',
       }),
-    result: text,
+    result: highlighted,
     facts: z.array(z.strictObject({ value: text, label: text })),
     expertise: z.strictObject({
       heading: text,
@@ -45,7 +49,7 @@ const home = defineCollection({
     experience: z.strictObject({
       heading: text,
       cv: text,
-      jobs: z.array(z.strictObject({ when: text, firm: text, role: text, items: z.array(text) })),
+      jobs: z.array(z.strictObject({ when: text, firm: text, role: text, items: z.array(highlighted) })),
     }),
     process: z.strictObject({ heading: text, steps: z.array(named) }),
     tools: z.strictObject({ heading: text, lead: text, rows: z.array(named) }),

@@ -1,5 +1,5 @@
 ---
-/** Shows src/assets/portrait.* when the file exists, otherwise a placeholder figure. */
+/** Shows src/assets/portrait.*. Without the file: a placeholder locally, an error on GitHub, so it is never published. */
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import { NAME } from '../lib/site';
@@ -9,6 +9,7 @@ interface Props {
 }
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/portrait.{png,webp,avif,jpg}', { eager: true });
 const photo = Object.values(files)[0]?.default;
+if (!photo && process.env.CI) throw new Error('Add src/assets/portrait.png before publishing');
 ---
 
 {
