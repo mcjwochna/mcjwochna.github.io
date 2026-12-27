@@ -22,7 +22,7 @@
   "hero": {
     "heading": "Najpierw czytam wymagania.",
     "intro": "Potem buduję platformy danych w Microsoft Fabric i raporty w Power BI. Prawo i dziesięć lat zamówień publicznych nauczyły mnie szukać słowa, które można zrozumieć na dwa sposoby.",
-    "cta": "Zobacz doświadczenie"
+    "cta": "Moje doświadczenie"
   },
   "request": {
     "legend": "O co zapytasz przy takim zleceniu? Wybierz zaznaczony fragment.",
@@ -129,7 +129,7 @@
     "steps": [
       {
         "name": "Ustalam realną potrzebę",
-        "text": "Słucham, jaki problem chcesz rozwiązać i do czego posłuży wynik. Czasem potrzeba jest inna, niż wynika ze zlecenia."
+        "text": "Słucham, jaki problem chcesz rozwiązać, i podpowiadam, jak to zrobić najlepiej. Czasem potrzeba jest inna, niż może się wydawać."
       },
       {
         "name": "Sprawdzam i dopytuję",
@@ -213,8 +213,8 @@
     ]
   },
   "references": {
-    "heading": "Rekomendacje, które sam wymyśliłem",
-    "lead": "Żadna prawdziwa osoba tego nie powiedziała.",
+    "heading": "Rekomendacje*",
+    "lead": "*Gdyby dane mogły mówić",
     "items": [
       {
         "quote": "Zapytał mnie, co znaczy „aktywny”. Przez dziewięć lat nikt inny o to nie pytał.",

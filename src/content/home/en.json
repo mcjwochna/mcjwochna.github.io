@@ -22,7 +22,7 @@
   "hero": {
     "heading": "I read the requirements first.",
     "intro": "Then I build data platforms in Microsoft Fabric and reports in Power BI. Ten years in public procurement and a law degree taught me to look for the word that can be read in two ways.",
-    "cta": "See my experience"
+    "cta": "My experience"
   },
   "request": {
     "legend": "What would you ask about this request? Select a highlighted phrase.",
@@ -129,7 +129,7 @@
     "steps": [
       {
         "name": "Find the real need",
-        "text": "I listen to the problem you want to solve and what the result is for. Sometimes the real need differs from the request."
+        "text": "I listen to the problem you want to solve and suggest the best way to do it. Sometimes the real need is different from what it seems."
       },
       {
         "name": "Check and ask",
@@ -213,8 +213,8 @@
     ]
   },
   "references": {
-    "heading": "References I made up",
-    "lead": "No real person said any of this.",
+    "heading": "References*",
+    "lead": "*If data could talk",
     "items": [
       {
         "quote": "He asked me what “active” means. In nine years, nobody else had.",
