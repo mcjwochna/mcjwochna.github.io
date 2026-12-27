@@ -24,7 +24,29 @@
   --paper: #f3f5f8;
   --ink: #0b1b2e;
   --soft: #45566a;
+  --surface: #fff;
+  --line: #cbd5e0;
+  /* Light blue areas with text on them. */
+  --tint: var(--sky);
+  /* Lines, outlines and filled controls outside the navy sections. */
+  --accent: var(--navy);
+  --on-accent: #fff;
   --bar: 4rem;
+  color-scheme: light;
+}
+
+/* public/theme.js sets the attribute. Navy sections look the same in both themes. */
+[data-theme='dark'] {
+  --mark: #1d4470;
+  --paper: #0b1624;
+  --ink: #e8eef6;
+  --soft: #a9b8c9;
+  --surface: #14263a;
+  --line: #2f4359;
+  --tint: #234b7a;
+  --accent: var(--sky);
+  --on-accent: var(--navy);
+  color-scheme: dark;
 }
 
 * {
@@ -32,7 +54,8 @@
 }
 
 html {
-  scroll-padding-top: var(--bar);
+  /* 1px under the bar, so rounding never shows a line of the previous section. */
+  scroll-padding-top: calc(var(--bar) - 1px);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -130,7 +153,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--navy);
+  outline: 3px solid var(--accent);
   outline-offset: 4px;
 }
 
@@ -153,7 +176,7 @@ mark {
 }
 
 .wrap {
-  width: min(72.5rem, 100% - 5rem);
+  width: min(80rem, 100% - 5rem);
   margin-inline: auto;
 
   @media (max-width: 760px) {
@@ -169,7 +192,7 @@ mark {
 .skip:focus {
   left: 1rem;
   top: 1rem;
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
   padding: 0.75rem;
   z-index: 6;
@@ -191,12 +214,13 @@ mark {
 }
 
 .button.navy {
-  background: var(--navy);
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .button.navy:hover {
   background: var(--ink);
+  color: var(--paper);
 }
 
 .text-link {

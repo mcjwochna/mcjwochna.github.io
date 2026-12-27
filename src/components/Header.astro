@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { homePath, LANGS, NAME, type Lang } from '../lib/site';
+import { NAME, type Lang } from '../lib/site';
+import Settings from './Settings.astro';
 
 interface Props {
   lang: Lang;
@@ -15,30 +16,20 @@ const links = Object.entries(sections);
   <div class="wrap top">
     <a class="name" href="#top">{NAME}</a>
     <nav>{links.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}</nav>
-    <div class="lang">
-      {
-        LANGS.map((code) =>
-          code === lang ? (
-            <span aria-current="true">{code.toUpperCase()}</span>
-          ) : (
-            <a href={homePath(code)} hreflang={code} lang={code}>{code.toUpperCase()}</a>
-          ),
-        )
-      }
-    </div>
     <a class="contact-link" href="#contact">{contact}</a>
-    <details class="menu">
+    <details class="dropdown menu">
       <summary>{t.menu}</summary>
       <div>
         {links.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
         <a href="#contact">{contact}</a>
       </div>
     </details>
+    <Settings lang={lang} settings={t.settings} />
   </div>
 </header>
 
 <script>
-  const menu = document.querySelector<HTMLDetailsElement>('.menu')!;
+  const dropdowns = document.querySelectorAll<HTMLDetailsElement>('.dropdown');
   const links = [...document.querySelectorAll<HTMLAnchorElement>('.top nav a, .top .contact-link, .menu a')];
   const sections = [...document.querySelectorAll<HTMLElement>('section[id]')];
 
@@ -63,21 +54,23 @@ const links = Object.entries(sections);
   for (const link of links) {
     link.addEventListener('click', () => {
       picked = link.hash.slice(1);
-      menu.open = false;
+      for (const dropdown of dropdowns) dropdown.open = false;
       markCurrent();
     });
   }
   for (const type of ['wheel', 'touchmove', 'keydown', 'pointerdown']) {
     addEventListener(type, () => (picked = ''), { passive: true });
   }
-  menu.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || !menu.open) return;
-    menu.open = false;
-    menu.querySelector('summary')?.focus();
-  });
-  document.addEventListener('click', (event) => {
-    if (!menu.contains(event.target as Node)) menu.open = false;
-  });
+  for (const dropdown of dropdowns) {
+    dropdown.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !dropdown.open) return;
+      dropdown.open = false;
+      dropdown.querySelector('summary')?.focus();
+    });
+    document.addEventListener('click', (event) => {
+      if (!dropdown.contains(event.target as Node)) dropdown.open = false;
+    });
+  }
   addEventListener('scroll', markCurrent, { passive: true });
   addEventListener('resize', markCurrent);
   markCurrent();

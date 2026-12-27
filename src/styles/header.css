@@ -21,8 +21,7 @@
   }
 }
 
-.top a,
-.lang span {
+.top a {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
@@ -74,46 +73,108 @@
   font-weight: 650;
 }
 
-.lang {
-  display: flex;
-}
-
-.lang > * {
-  justify-content: center;
-  min-width: 2.75rem;
-}
-
-.lang span {
-  font-weight: 750;
-}
-
 .menu {
   display: none;
-  position: relative;
 
   @media (max-width: 1180px) {
     display: block;
   }
 }
 
-.menu summary {
+/* The menu on small screens and the settings: a button that opens a panel. */
+.dropdown {
+  position: relative;
+}
+
+.dropdown summary {
   display: flex;
   align-items: center;
+  justify-content: center;
   min-height: 2.75rem;
   min-width: 3rem;
   font-weight: 700;
   cursor: pointer;
 }
 
-.menu div {
+.dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.dropdown > div {
   position: absolute;
   right: 0;
   top: 3.375rem;
   display: grid;
   min-width: 14.375rem;
   padding: 0.625rem 1.5rem;
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 25%);
+}
+
+.dropdown > div :focus-visible {
+  outline-color: var(--accent);
+}
+
+.settings summary {
+  margin-right: -0.75rem;
+}
+
+.settings summary:hover,
+.settings[open] summary {
+  color: var(--sky);
+}
+
+.settings svg {
+  width: 1.625rem;
+  height: 1.625rem;
+  fill: currentColor;
+}
+
+.settings > div {
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.settings p {
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+
+.settings p:nth-of-type(2) {
+  margin-top: 0.75rem;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-top: 0.25rem;
+}
+
+.top .options > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  background: var(--mark);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9688rem;
+  cursor: pointer;
+}
+
+.top .options > :hover {
+  background: var(--tint);
+}
+
+.top .options > [aria-current],
+.top .options > [aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+  font-weight: 650;
 }
 
 .menu a[aria-current] {

@@ -2,6 +2,13 @@
   "description": "Data Engineer and BI Consultant from Bydgoszcz, Poland. I read the requirements first, then build data platforms in Microsoft Fabric and reports in Power BI.",
   "skip": "Skip to content",
   "menu": "Menu",
+  "settings": {
+    "label": "Language and theme",
+    "language": "Language",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark"
+  },
   "photo": "Photo",
   "nav": {
     "expertise": "Expertise",
@@ -31,8 +38,8 @@
   "result": "At ONEX GROUP, I cut data refresh time **from 30 to under 8 minutes** by running PySpark notebooks in parallel.",
   "facts": [
     {
-      "value": "73%",
-      "label": "shorter data refresh at ONEX GROUP"
+      "value": "3 companies",
+      "label": "for which I have built data solutions and reports"
     },
     {
       "value": "10 years",
@@ -75,7 +82,7 @@
   },
   "experience": {
     "heading": "Experience",
-    "cv": "Download CV (PDF, 1 page)",
+    "cv": "Download CV",
     "jobs": [
       {
         "when": "May 2026 – present",
@@ -121,20 +128,20 @@
     "heading": "How I work",
     "steps": [
       {
-        "name": "Read and ask",
-        "text": "I read the request and write down every word that can mean two things. You get my questions before I start."
+        "name": "Find the real need",
+        "text": "I listen to the problem you want to solve and what the result is for. Sometimes the real need differs from the request."
       },
       {
-        "name": "Agree on the numbers",
-        "text": "We agree what each number means and how we will know that it is right."
+        "name": "Check and ask",
+        "text": "I read the documentation and check the data. I am not afraid to ask, and I leave nothing to chance."
       },
       {
-        "name": "Build and compare",
-        "text": "I build in small parts and compare the results before and after each change."
+        "name": "Split the work into parts",
+        "text": "Each part has a clear goal and a result you can see. I choose the simplest solution that meets the need."
       },
       {
-        "name": "Release and explain",
-        "text": "I release the change, show users how to read the report and answer their questions."
+        "name": "Show and explain",
+        "text": "I show what already works and where the numbers come from. At every stage you understand what you see and how I work."
       }
     ]
   },

@@ -15,6 +15,7 @@ const home = defineCollection({
     description: text,
     skip: text,
     menu: text,
+    settings: z.strictObject({ label: text, language: text, theme: text, light: text, dark: text }),
     photo: text,
     nav: z.strictObject({
       expertise: text,

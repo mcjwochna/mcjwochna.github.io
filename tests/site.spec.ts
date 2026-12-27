@@ -42,8 +42,11 @@ for (const { path, lang } of PAGES) {
       await page.goto(path);
       for (const width of [390, 1440]) {
         await page.setViewportSize({ width, height: 900 });
-        const { violations } = await new AxeBuilder({ page }).analyze();
-        expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
+        for (const theme of ['light', 'dark']) {
+          await page.locator('html').evaluate((el, value) => (el.dataset.theme = value), theme);
+          const { violations } = await new AxeBuilder({ page }).analyze();
+          expect(violations.map((v) => `${theme}, ${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`)).toEqual([]);
+        }
       }
     });
 
@@ -84,11 +87,39 @@ for (const { path, lang } of PAGES) {
   });
 }
 
+test('the settings change the theme and the language, and the theme is remembered', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  const html = page.locator('html');
+  const settings = page.locator('.settings');
+  await expect(html).toHaveAttribute('data-theme', 'light');
+  await settings.locator('summary').click();
+  await settings.getByRole('button', { name: 'Dark' }).click();
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  const { violations } = await new AxeBuilder({ page }).include('.settings').analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+  await settings.getByRole('link', { name: 'Polski' }).click();
+  await expect(html).toHaveAttribute('lang', 'pl');
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+});
+
 test('the CV downloads as a PDF', async ({ page }) => {
   await page.goto('/');
   const download = page.waitForEvent('download');
   await page.locator('a[download]').click();
   expect((await download).suggestedFilename()).toBe('Maciej_Wochna_CV.pdf');
+});
+
+test('each section fills a laptop screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1905, height: 945 });
+  for (const { path } of PAGES) {
+    await page.goto(path);
+    const heights = await page.locator('.first-screen, section:not(.contact)').evaluateAll((all) =>
+      all.map((el) => Math.round(el.getBoundingClientRect().height)),
+    );
+    const screen = 945 - (await page.locator('.bar').evaluate((el) => el.getBoundingClientRect().height));
+    for (const height of heights) expect(Math.abs(height - screen), `${path}: ${heights}`).toBeLessThanOrEqual(2);
+  }
 });
 
 test('the menu marks the section being read', async ({ page }) => {

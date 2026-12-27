@@ -2,6 +2,13 @@
   "description": "Data Engineer i BI Consultant z Bydgoszczy. Najpierw czytam wymagania, potem buduję platformy danych w Microsoft Fabric i raporty w Power BI.",
   "skip": "Przejdź do treści",
   "menu": "Menu",
+  "settings": {
+    "label": "Język i motyw",
+    "language": "Język",
+    "theme": "Motyw",
+    "light": "Jasny",
+    "dark": "Ciemny"
+  },
   "photo": "Zdjęcie",
   "nav": {
     "expertise": "Kompetencje",
@@ -31,8 +38,8 @@
   "result": "W ONEX GROUP skróciłem czas odświeżania danych **z 30 do poniżej 8 minut**, uruchamiając notebooki PySpark równolegle.",
   "facts": [
     {
-      "value": "73%",
-      "label": "krótsze odświeżanie danych w ONEX GROUP"
+      "value": "3 firmy",
+      "label": "dla których buduję lub budowałem rozwiązania z danymi i raporty"
     },
     {
       "value": "10 lat",
@@ -75,7 +82,7 @@
   },
   "experience": {
     "heading": "Doświadczenie",
-    "cv": "Pobierz CV po angielsku (PDF, 1 strona)",
+    "cv": "Pobierz CV",
     "jobs": [
       {
         "when": "maj 2026 – obecnie",
@@ -121,20 +128,20 @@
     "heading": "Jak pracuję",
     "steps": [
       {
-        "name": "Czytam i pytam",
-        "text": "Czytam zlecenie i zapisuję każde słowo, które może znaczyć dwie rzeczy. Pytania dostajesz, zanim zacznę."
+        "name": "Ustalam realną potrzebę",
+        "text": "Słucham, jaki problem chcesz rozwiązać i do czego posłuży wynik. Czasem potrzeba jest inna, niż wynika ze zlecenia."
       },
       {
-        "name": "Uzgadniam liczby",
-        "text": "Ustalamy, co oznacza każda liczba i po czym poznamy, że jest poprawna."
+        "name": "Sprawdzam i dopytuję",
+        "text": "Czytam dokumentację i sprawdzam dane. Nie wstydzę się pytać i niczego nie zostawiam przypadkowi."
       },
       {
-        "name": "Buduję i porównuję",
-        "text": "Buduję małymi częściami i porównuję wyniki przed każdą zmianą i po niej."
+        "name": "Dzielę pracę na części",
+        "text": "Każda część ma jasny cel i wynik, który możesz zobaczyć. Wybieram najprostsze rozwiązanie, które spełnia potrzebę."
       },
       {
-        "name": "Wdrażam i wyjaśniam",
-        "text": "Wdrażam zmianę, pokazuję użytkownikom, jak czytać raport, i odpowiadam na pytania."
+        "name": "Pokazuję i wyjaśniam",
+        "text": "Pokazuję, co już działa i skąd biorą się liczby. Na każdym etapie rozumiesz, co widzisz i jak pracuję."
       }
     ]
   },

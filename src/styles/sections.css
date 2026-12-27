@@ -1,5 +1,23 @@
 /* Page sections, from top to bottom. */
 
+/* On a computer each section fills the screen below the menu. A longer one grows. */
+.first-screen,
+section {
+  @media (min-width: 1081px) {
+    min-height: calc(100vh - var(--bar) + 1px);
+  }
+}
+
+.first-screen {
+  display: flex;
+  flex-direction: column;
+}
+
+.first-screen > .dark {
+  flex: 1;
+  display: grid;
+}
+
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 20rem;
@@ -57,7 +75,7 @@
 }
 
 .portrait text {
-  fill: var(--ink);
+  fill: var(--navy);
   font:
     500 1.0625rem Archivo,
     sans-serif;
@@ -71,20 +89,10 @@
 }
 
 section {
-  padding: 5.5rem 0;
-
-  @media (max-width: 760px) {
-    padding: 4rem 0;
-  }
-}
-
-.result {
-  padding-top: 7.5rem;
-  padding-bottom: 0;
-
-  @media (max-width: 760px) {
-    padding-top: 4rem;
-  }
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  padding: 4rem 0;
 }
 
 .key-result {
@@ -122,22 +130,15 @@ section {
 }
 
 .tiles {
-  margin-top: 5.5rem;
-  background: var(--sky);
-
-  @media (max-width: 760px) {
-    margin-top: 4rem;
-  }
+  background: var(--tint);
 }
 
+/* Three tiles, then two wider ones, so no cell stays empty. */
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 4px;
-
-  @media (max-width: 1080px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  margin-top: 2.25rem;
 
   @media (max-width: 760px) {
     grid-template-columns: 1fr;
@@ -145,18 +146,25 @@ section {
 }
 
 .grid > div {
-  background: #fff;
+  background: var(--surface);
   padding: 1.625rem 1.75rem 1.875rem;
+  grid-column: span 2;
+
+  @media (max-width: 760px) {
+    grid-column: auto;
+  }
+}
+
+.grid > div:nth-child(n + 4) {
+  grid-column: span 3;
+
+  @media (max-width: 760px) {
+    grid-column: auto;
+  }
 }
 
 .grid p {
   margin-top: 0.5rem;
-}
-
-.grid h2 {
-  @media (max-width: 760px) {
-    padding-bottom: 1.25rem;
-  }
 }
 
 .icon {
@@ -165,12 +173,12 @@ section {
   height: 2.5rem;
   margin-bottom: 1.125rem;
   fill: none;
-  stroke: var(--navy);
+  stroke: var(--accent);
   stroke-width: 3;
 }
 
 .icon .icon-fill {
-  fill: var(--sky);
+  fill: var(--tint);
   stroke: none;
 }
 
@@ -194,25 +202,28 @@ section {
   }
 }
 
-.side .button {
-  margin-top: 1.375rem;
-
-  @media (max-width: 760px) {
-    padding: 0 1rem;
-  }
-}
-
 .side p {
   margin-top: 0.75rem;
   color: var(--soft);
 }
 
-.job {
-  padding-bottom: 2.625rem;
+.heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
 }
 
-.job:last-child {
-  padding-bottom: 0;
+.jobs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem 4rem;
+  margin-top: 2.25rem;
+
+  @media (max-width: 1080px) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .job .when {
@@ -269,8 +280,12 @@ section {
   margin: 0.5rem 0;
 }
 
+.steps p {
+  font-size: 1.0625rem;
+}
+
 .tool-list {
-  background: #fff;
+  background: var(--surface);
 }
 
 .tool-list dl div {
@@ -278,7 +293,7 @@ section {
   grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
   gap: 4px 2rem;
   padding: 1rem 0;
-  border-top: 1px solid #cbd5e0;
+  border-top: 1px solid var(--line);
 
   @media (max-width: 760px) {
     grid-template-columns: 1fr;
@@ -301,14 +316,22 @@ section {
   color: var(--soft);
 }
 
-.about .wrap {
+.about .about-text {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 3.5rem 4.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 4rem;
 
   @media (max-width: 1080px) {
     grid-template-columns: 1fr;
   }
+}
+
+.about h2 {
+  grid-column: 1/-1;
+}
+
+.timeline {
+  margin-top: 4rem;
 }
 
 .about .about-text p {
@@ -323,13 +346,25 @@ section {
 
 .timeline ol {
   margin-top: 1.375rem;
-  border-left: 3px solid var(--navy);
+  border-left: 3px solid var(--accent);
   margin-left: 0.375rem;
+
+  @media (min-width: 1081px) {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-left: 0;
+    border-top: 3px solid var(--accent);
+    margin: 1.875rem 0 0;
+  }
 }
 
 .timeline li {
   position: relative;
   padding: 0 0 1.375rem 1.75rem;
+
+  @media (min-width: 1081px) {
+    padding: 1.25rem 1.5rem 0 0;
+  }
 }
 
 .timeline li:last-child {
@@ -344,7 +379,12 @@ section {
   width: 0.9375rem;
   height: 0.9375rem;
   background: var(--sky);
-  border: 3px solid var(--navy);
+  border: 3px solid var(--accent);
+
+  @media (min-width: 1081px) {
+    left: 0;
+    top: -0.5625rem;
+  }
 }
 
 .timeline b {
@@ -357,7 +397,7 @@ section {
 }
 
 .references {
-  background: #fff;
+  background: var(--surface);
 }
 
 .references .section-note {
@@ -385,7 +425,7 @@ section {
 }
 
 .references q {
-  font-size: 1.2rem;
+  font-size: 1.375rem;
   line-height: 1.45;
   font-weight: 650;
 }
@@ -393,6 +433,13 @@ section {
 .references span {
   color: var(--soft);
   margin-top: auto;
+}
+
+/* The last screen also holds the footer, which is 6.25rem high. */
+.contact {
+  @media (min-width: 1081px) {
+    min-height: calc(100vh - var(--bar) - 6.25rem + 1px);
+  }
 }
 
 .contact .wrap {
