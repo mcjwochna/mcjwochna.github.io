@@ -12,7 +12,6 @@ const named = z.strictObject({ name: text, text });
 const home = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/home' }),
   schema: z.strictObject({
-    title: text,
     description: text,
     skip: text,
     menu: text,
@@ -26,7 +25,7 @@ const home = defineCollection({
       references: text,
       contact: text,
     }),
-    hero: z.strictObject({ role: text, heading: text, intro: text, cta: text }),
+    hero: z.strictObject({ heading: text, intro: text, cta: text }),
     request: z
       .strictObject({
         legend: text,

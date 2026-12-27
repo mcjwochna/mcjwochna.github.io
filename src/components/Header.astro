@@ -26,7 +26,7 @@ const links = Object.entries(sections);
         )
       }
     </div>
-    <a class="go" href="#contact">{contact}</a>
+    <a class="contact-link" href="#contact">{contact}</a>
     <details class="menu">
       <summary>{t.menu}</summary>
       <div>
@@ -39,7 +39,7 @@ const links = Object.entries(sections);
 
 <script>
   const menu = document.querySelector<HTMLDetailsElement>('.menu')!;
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('.top nav a, .top .go, .menu a')];
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.top nav a, .top .contact-link, .menu a')];
   const sections = [...document.querySelectorAll<HTMLElement>('section[id]')];
 
   // A clicked item stays marked until the reader scrolls on their own.

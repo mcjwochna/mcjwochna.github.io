@@ -1,5 +1,4 @@
 {
-  "title": "Maciej Wochna, Data Engineer & BI Consultant",
   "description": "Data Engineer and BI Consultant from Bydgoszcz, Poland. I read the requirements first, then build data platforms in Microsoft Fabric and reports in Power BI.",
   "skip": "Skip to content",
   "menu": "Menu",
@@ -14,7 +13,6 @@
     "contact": "Contact"
   },
   "hero": {
-    "role": "Data Engineer & BI Consultant",
     "heading": "I read the requirements first.",
     "intro": "Then I build data platforms in Microsoft Fabric and reports in Power BI. Ten years in public procurement and a law degree taught me to look for the word that can be read in two ways.",
     "cta": "See my experience"

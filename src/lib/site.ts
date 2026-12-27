@@ -1,9 +1,14 @@
 export const LANGS = ['en', 'pl'] as const;
 export type Lang = (typeof LANGS)[number];
+export const DEFAULT_LANG: Lang = 'en';
 
+export const SITE_URL = 'https://maciejwochna.pl';
 export const NAME = 'Maciej Wochna';
+export const ROLE = 'Data Engineer & BI Consultant';
 export const LINKEDIN = 'https://www.linkedin.com/in/wochnamaciej/';
 export const GITHUB = 'https://github.com/mcjwochna';
 export const CV = '/cv/Maciej_Wochna_CV.pdf';
 
-export const homePath = (lang: Lang) => (lang === 'en' ? '/' : `/${lang}/`);
+/** The default language is at the root, the others in their own folder. */
+export const homePath = (lang: Lang) => (lang === DEFAULT_LANG ? '/' : `/${lang}/`);
+export const absoluteUrl = (path: string) => new URL(path, SITE_URL).href;

@@ -1,26 +1,13 @@
 ---
 import '../styles/global.css';
 import archivo from '../assets/fonts/archivo-latin-wdth-normal.woff2?url';
-import { GITHUB, homePath, LANGS, LINKEDIN, NAME, type Lang } from '../lib/site';
+import type { Lang } from '../lib/site';
 
 interface Props {
   lang: Lang;
   title: string;
-  /** Pages without a description are hidden from search engines. */
-  description?: string;
 }
-const { lang, title, description } = Astro.props;
-const absolute = (path: string) => new URL(path, Astro.site).href;
-const url = absolute(homePath(lang));
-
-const person = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: NAME,
-  jobTitle: 'Data Engineer & BI Consultant',
-  url: absolute('/'),
-  sameAs: [LINKEDIN, GITHUB],
-};
+const { lang, title } = Astro.props;
 ---
 
 <!doctype html>
@@ -33,28 +20,7 @@ const person = {
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
-    {
-      description ? (
-        <Fragment>
-          <meta name="description" content={description} />
-          <link rel="canonical" href={url} />
-          {LANGS.map((code) => <link rel="alternate" hreflang={code} href={absolute(homePath(code))} />)}
-          <link rel="alternate" hreflang="x-default" href={absolute('/')} />
-          <meta property="og:type" content="website" />
-          <meta property="og:url" content={url} />
-          <meta property="og:title" content={title} />
-          <meta property="og:description" content={description} />
-          <meta property="og:locale" content={lang === 'pl' ? 'pl_PL' : 'en_GB'} />
-          <meta property="og:image" content={absolute(`/og-${lang}.png`)} />
-          <meta property="og:image:width" content="1200" />
-          <meta property="og:image:height" content="630" />
-          <meta name="twitter:card" content="summary_large_image" />
-          <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
-        </Fragment>
-      ) : (
-        <meta name="robots" content="noindex" />
-      )
-    }
+    <slot name="head" />
   </head>
   <body id="top">
     <slot />

@@ -1,9 +1,10 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { DEFAULT_LANG, SITE_URL } from './src/lib/site.ts';
 
 export default defineConfig({
-  site: 'https://maciejwochna.pl',
-  integrations: [sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', pl: 'pl' } } })],
+  site: SITE_URL,
+  integrations: [sitemap({ i18n: { defaultLocale: DEFAULT_LANG, locales: { en: 'en', pl: 'pl' } } })],
   // The highlighter writes inline styles, which the security policy below blocks.
   markdown: { syntaxHighlight: false },
   security: {

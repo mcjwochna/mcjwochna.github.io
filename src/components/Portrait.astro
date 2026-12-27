@@ -14,9 +14,9 @@ if (!photo && process.env.CI) throw new Error('Add src/assets/portrait.png befor
 
 {
   photo ? (
-    <Image class="person" src={photo} alt={NAME} width={640} loading="eager" fetchpriority="high" />
+    <Image class="portrait" src={photo} alt={NAME} width={640} loading="eager" fetchpriority="high" />
   ) : (
-    <svg class="person" viewBox="0 0 400 460" role="img" aria-label={Astro.props.placeholder}>
+    <svg class="portrait" viewBox="0 0 400 460" role="img" aria-label={Astro.props.placeholder}>
       <circle cx="200" cy="140" r="84" />
       <path d="M20 460c0-130 70-200 180-200s180 70 180 200z" />
       <text x="200" y="372">{Astro.props.placeholder}</text>

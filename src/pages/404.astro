@@ -4,13 +4,14 @@ import { NAME } from '../lib/site';
 ---
 
 <Layout lang="en" title={`Page not found – ${NAME}`}>
-  <main class="dark missing">
+  <meta slot="head" name="robots" content="noindex" />
+  <main class="dark not-found">
     <div class="wrap">
       <h1>This page does not exist.</h1>
       <p class="intro" lang="pl">Tej strony nie ma.</p>
-      <div class="act">
-        <a class="btn" href="/">Home page</a>
-        <a class="plain" href="/pl/" hreflang="pl" lang="pl">Strona główna</a>
+      <div class="actions">
+        <a class="button" href="/">Home page</a>
+        <a class="text-link" href="/pl/" hreflang="pl" lang="pl">Strona główna</a>
       </div>
     </div>
   </main>

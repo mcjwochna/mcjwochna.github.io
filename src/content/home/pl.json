@@ -1,5 +1,4 @@
 {
-  "title": "Maciej Wochna, Data Engineer & BI Consultant",
   "description": "Data Engineer i BI Consultant z Bydgoszczy. Najpierw czytam wymagania, potem buduję platformy danych w Microsoft Fabric i raporty w Power BI.",
   "skip": "Przejdź do treści",
   "menu": "Menu",
@@ -14,7 +13,6 @@
     "contact": "Kontakt"
   },
   "hero": {
-    "role": "Data Engineer & BI Consultant",
     "heading": "Najpierw czytam wymagania.",
     "intro": "Potem buduję platformy danych w Microsoft Fabric i raporty w Power BI. Prawo i dziesięć lat zamówień publicznych nauczyły mnie szukać słowa, które można zrozumieć na dwa sposoby.",
     "cta": "Zobacz doświadczenie"
