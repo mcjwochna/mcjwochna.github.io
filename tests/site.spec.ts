@@ -26,7 +26,7 @@ for (const { path, lang } of PAGES) {
         const problems = await page.evaluate(() => {
           const found: string[] = [];
           if (document.documentElement.scrollWidth > innerWidth) found.push('horizontal scroll');
-          for (const el of document.querySelectorAll<HTMLElement>('.top a:not(.options a), .button, .text-link, summary')) {
+          for (const el of document.querySelectorAll<HTMLElement>('.top a:not(.options a), .button, .copy, .text-link, summary')) {
             const box = el.getBoundingClientRect();
             if (box.width && (box.height < 43.9 || box.width < 24)) found.push(`small target: ${el.textContent}`);
             if (box.right > innerWidth + 1) found.push(`outside the screen: ${el.textContent}`);
@@ -125,6 +125,19 @@ test('the CV downloads as a PDF', async ({ page }) => {
   const download = page.waitForEvent('download');
   await page.locator('a[download]').click();
   expect((await download).suggestedFilename()).toBe('Maciej_Wochna_CV.pdf');
+});
+
+test('the e-mail address can be copied', async ({ page, context, browserName }) => {
+  if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/');
+  const copy = page.locator('.copy');
+  await copy.click();
+  await expect(copy).toHaveText('Copied');
+  if (browserName === 'chromium') {
+    const address = await page.locator('.email a').textContent();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(address);
+  }
+  await expect(copy).toHaveText('Copy');
 });
 
 test('only the first screen fills a laptop screen', async ({ page }) => {

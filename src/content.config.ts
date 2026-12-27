@@ -37,7 +37,12 @@ const home = defineCollection({
       .refine((r) => r.sentence.match(/\{.+?\}/g)?.length === r.questions.length, {
         message: 'The sentence needs exactly one {phrase} for each question',
       }),
-    result: z.strictObject({ value: text, text }),
+    result: z.strictObject({
+      value: text,
+      text,
+      /** Before and after. The bar lengths are in sections.css. */
+      bars: z.array(z.strictObject({ label: text, value: text })).length(2),
+    }),
     facts: z.array(z.strictObject({ value: text, label: text })),
     expertise: z.strictObject({
       heading: text,
@@ -58,7 +63,7 @@ const home = defineCollection({
       lead: text,
       items: z.array(z.strictObject({ quote: text, author: text })),
     }),
-    contact: z.strictObject({ heading: text, text, cta: text }),
+    contact: z.strictObject({ availability: text, heading: text, text, cta: text, copy: text, copied: text }),
     footer: z.strictObject({ place: text, up: text }),
   }),
 });

@@ -1,0 +1,28 @@
+---
+/** Copies a text to the clipboard. Hidden without JavaScript, because it would do nothing. */
+interface Props {
+  value: string;
+  label: string;
+  done: string;
+}
+const { value, label, done } = Astro.props;
+---
+
+<button type="button" class="copy" data-value={value} data-done={done} aria-live="polite" hidden>{label}</button>
+
+<script>
+  const MESSAGE_MS = 2000;
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.copy')) {
+    const label = button.textContent;
+    const { value = '', done = '' } = button.dataset;
+    let timer = 0;
+    button.hidden = !navigator.clipboard;
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(value);
+      button.textContent = done;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => (button.textContent = label), MESSAGE_MS);
+    });
+  }
+</script>

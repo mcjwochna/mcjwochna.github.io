@@ -34,7 +34,17 @@
   },
   "result": {
     "value": "30 → <8 min",
-    "text": "W ONEX GROUP skróciłem czas odświeżania danych, uruchamiając notebooki PySpark równolegle."
+    "text": "W ONEX GROUP skróciłem czas odświeżania danych, uruchamiając notebooki PySpark równolegle.",
+    "bars": [
+      {
+        "label": "Przed",
+        "value": "30 min"
+      },
+      {
+        "label": "Po",
+        "value": "poniżej 8 min"
+      }
+    ]
   },
   "facts": [
     {
@@ -180,7 +190,8 @@
     "heading": "Od prawa do danych",
     "paragraphs": [
       "Do pracy z danymi trafiłem z prawa i zamówień publicznych. Przez dziesięć lat pracowałem w Szpitalu Uniwersyteckim z dokumentacją, specyfikacjami i umowami. Jedno niejasne sformułowanie mogło tam mieć wpływ na cały proces.",
-      "Tak samo pracuję z danymi: pytam i sprawdzam. Dopiero kiedy zidentyfikuję realny problem, buduję adekwatne rozwiązanie."
+      "Tak samo pracuję z danymi: pytam i sprawdzam. Dopiero kiedy zidentyfikuję realny problem, buduję adekwatne rozwiązanie.",
+      "Po pracy rozwiązuję sudoku, śledzę rozwój AI i zdobywam wiedzę z różnych dziedzin."
     ]
   },
   "education": {
@@ -232,9 +243,12 @@
     ]
   },
   "contact": {
+    "availability": "Otwarty na nowe wyzwania",
     "heading": "Przeczytajmy razem Twoje wymagania",
     "text": "Opisz problem z danymi lub raportami albo rolę, o której chcesz porozmawiać.",
-    "cta": "Napisz na LinkedIn"
+    "cta": "Napisz na LinkedIn",
+    "copy": "Kopiuj",
+    "copied": "Skopiowano"
   },
   "footer": {
     "place": "Bydgoszcz",

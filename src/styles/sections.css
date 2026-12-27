@@ -123,6 +123,46 @@ section {
   white-space: nowrap;
 }
 
+/* Refresh time before and after, drawn to scale. The space on the right is for the value. */
+.bars {
+  --full: calc(100% - 4.5rem);
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.bars div {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.bars dt {
+  color: var(--soft);
+}
+
+.bars dd {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bars dd::before {
+  content: '';
+  flex: none;
+  width: var(--full);
+  height: 1.75rem;
+  background: var(--line);
+}
+
+.bars div:last-child dd::before {
+  width: calc(var(--full) * 8 / 30);
+  background: var(--accent);
+}
+
 .facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -374,6 +414,13 @@ section {
   grid-column: 1/-1;
 }
 
+/* The first paragraph fills the left column, the shorter ones share the right one. */
+.about .about-text p:first-of-type {
+  @media (min-width: 1081px) {
+    grid-row: 2 / span 2;
+  }
+}
+
 .timeline {
   margin-top: 4rem;
 }
@@ -489,6 +536,38 @@ section {
   font-size: 1.125rem;
   max-width: 52ch;
   margin-top: 0.875rem;
+}
+
+.contact .availability {
+  margin: 0 0 0.875rem;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  color: var(--sky);
+}
+
+.email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+
+.copy {
+  min-width: 6.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--sky);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.copy:hover {
+  background: var(--sky);
+  color: var(--navy);
 }
 
 footer {

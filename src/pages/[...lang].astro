@@ -1,5 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
+import CopyButton from '../components/CopyButton.astro';
 import Header from '../components/Header.astro';
 import Icon from '../components/Icon.astro';
 import Marked from '../components/Marked.astro';
@@ -49,6 +50,9 @@ const title = `${NAME}, ${ROLE}`;
     <section class="result">
       <div class="wrap">
         <p class="key-result"><b>{t.result.value}</b><span>{t.result.text}</span></p>
+        <dl class="bars">
+          {t.result.bars.map((bar) => <div><dt>{bar.label}</dt><dd>{bar.value}</dd></div>)}
+        </dl>
         <dl class="facts">
           {t.facts.map((fact) => <div><dt>{fact.value}</dt><dd>{fact.label}</dd></div>)}
         </dl>
@@ -124,10 +128,17 @@ const title = `${NAME}, ${ROLE}`;
 
     <section id="contact" class="contact dark">
       <div class="wrap">
-        <div><h2>{t.contact.heading}</h2><p>{t.contact.text}</p></div>
+        <div>
+          <p class="availability">{t.contact.availability}</p>
+          <h2>{t.contact.heading}</h2>
+          <p>{t.contact.text}</p>
+        </div>
         <div class="actions">
           <a class="button" href={LINKEDIN}>{t.contact.cta}</a>
-          <a class="text-link" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <div class="email">
+            <a class="text-link" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <CopyButton value={EMAIL} label={t.contact.copy} done={t.contact.copied} />
+          </div>
         </div>
       </div>
     </section>
