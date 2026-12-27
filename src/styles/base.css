@@ -31,7 +31,7 @@
   /* Lines, outlines and filled controls outside the navy sections. */
   --accent: var(--navy);
   --on-accent: #fff;
-  --bar: 4rem;
+  --bar: 3.25rem;
   color-scheme: light;
 }
 
@@ -54,9 +54,14 @@
 }
 
 html {
-  /* 1px under the bar, so rounding never shows a line of the previous section. */
-  scroll-padding-top: calc(var(--bar) - 1px);
   -webkit-text-size-adjust: 100%;
+}
+
+/* Links stop below the bar, 1px under it, so rounding never shows a line of the previous section.
+   Scroll padding on html would also move the page when something in the bar gets focus. */
+main,
+main * {
+  scroll-margin-top: calc(var(--bar) - 1px);
 }
 
 @media (prefers-reduced-motion: no-preference) {

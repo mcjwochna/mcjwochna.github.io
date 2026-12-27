@@ -6,6 +6,7 @@ export const DEFAULT_LANG: Lang = 'en';
 export const SITE_URL = 'https://maciejwochna.pl';
 export const NAME = 'Maciej Wochna';
 export const ROLE = 'Data Engineer & BI Consultant';
+export const EMAIL = 'maciej.wochna@gmail.com';
 export const LINKEDIN = 'https://www.linkedin.com/in/wochnamaciej/';
 export const GITHUB = 'https://github.com/mcjwochna';
 export const CV = '/cv/Maciej_Wochna_CV.pdf';

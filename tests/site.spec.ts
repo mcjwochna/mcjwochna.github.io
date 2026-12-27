@@ -103,6 +103,23 @@ test('the settings change the theme and the language, and the theme is remembere
   await expect(html).toHaveAttribute('data-theme', 'dark');
 });
 
+test('using the settings by keyboard does not move the page', async ({ page }) => {
+  await page.setViewportSize({ width: 1905, height: 945 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/#process');
+  const top = () => page.locator('#process').evaluate((el) => Math.round(el.getBoundingClientRect().top));
+  await expect.poll(top).toBeLessThan(70);
+  const start = await top();
+  await page.locator('.settings summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.settings')).toHaveAttribute('open');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.settings')).not.toHaveAttribute('open');
+  // Two frames, so a wrong scroll has time to happen.
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+  expect(await top()).toBe(start);
+});
+
 test('the CV downloads as a PDF', async ({ page }) => {
   await page.goto('/');
   const download = page.waitForEvent('download');

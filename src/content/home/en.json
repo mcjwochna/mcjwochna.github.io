@@ -38,7 +38,7 @@
   "result": "At ONEX GROUP, I cut data refresh time **from 30 to under 8 minutes** by running PySpark notebooks in parallel.",
   "facts": [
     {
-      "value": "3 companies",
+      "value": "4 companies",
       "label": "for which I have built data solutions and reports"
     },
     {

@@ -38,7 +38,7 @@
   "result": "W ONEX GROUP skróciłem czas odświeżania danych **z 30 do poniżej 8 minut**, uruchamiając notebooki PySpark równolegle.",
   "facts": [
     {
-      "value": "3 firmy",
+      "value": "4 firmy",
       "label": "dla których buduję lub budowałem rozwiązania z danymi i raporty"
     },
     {
