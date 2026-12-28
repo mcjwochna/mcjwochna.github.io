@@ -68,6 +68,19 @@ for (const { path, lang } of [...HOME_PAGES, ...PROJECT_PAGES]) {
       }
     });
 
+    test('no line ends with a short word', async ({ page }) => {
+      await page.goto(path);
+      const words = lang === 'pl' ? 'a|i|o|u|w|z|co|do|na|od|po|pod|za' : 'a|an|and|at|by|for|in|of|on|or|the|to|I';
+      // A normal space after a short word allows a line break there. A non-breaking one does not.
+      const breaks = await page.locator('main').evaluate((main, list) => {
+        const found = new RegExp(`(?<![\\p{L}\\p{N}'’-])(${list})[ \\n]+\\S+`, 'giu');
+        return [...main.querySelectorAll('p, li, dd, dt, h1, h2, h3, q, figcaption')]
+          .filter((el) => !el.querySelector('p, li'))
+          .flatMap((el) => el.textContent!.match(found) ?? []);
+      }, words);
+      expect(breaks).toEqual([]);
+    });
+
     test('has its own address, in both languages and in the sitemap', async ({ page, request }) => {
       await page.goto(path);
       const address = (value: string) => `https://maciejwochna.pl${value}`;
@@ -236,6 +249,14 @@ test('a swipe up on the images scrolls the page and does not move the slider', a
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(start + 50);
   await expect(slider).toHaveValue(value);
   await context.close();
+});
+
+test('longer texts are justified only on a computer', async ({ page }) => {
+  await page.goto('/pl/');
+  for (const [width, align] of [[1440, 'justify'], [390, 'start']] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(page.locator('.about-text p').first()).toHaveCSS('text-align', align);
+  }
 });
 
 test('the settings change the theme and the language, and the theme is remembered', async ({ page }) => {

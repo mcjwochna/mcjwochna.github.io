@@ -12,8 +12,9 @@ const parts = sentence.split(/\{(.+?)\}/);
 
 <div class="desk">
   <div class="wrap">
-    <fieldset class="sheet">
-      <legend>{legend}</legend>
+    {/* Not a fieldset: Safari on iPhone starts its background in the middle of the legend. */}
+    <div class="sheet" role="radiogroup" aria-labelledby="request-legend">
+      <p id="request-legend" class="legend">{legend}</p>
       <p class="request">
         {
           parts.map((part, i) =>
@@ -27,6 +28,6 @@ const parts = sentence.split(/\{(.+?)\}/);
       </p>
       <div class="answers" aria-live="polite">{questions.map((question, i) => <p class={`question-${i + 1}`}>{question}</p>)}</div>
       <p class="end">{end} <span>{note}.</span></p>
-    </fieldset>
+    </div>
   </div>
 </div>

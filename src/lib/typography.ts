@@ -3,10 +3,17 @@ import type { Lang } from './site';
 const NBSP = '\u00a0';
 const NB_HYPHEN = '\u2011';
 
+/** Short words that never end a line. They stay with the next word. */
+const SHORT_WORDS: Record<Lang, string> = {
+  en: 'a an the and or but if as at by for from in into of on to with i',
+  pl: 'a i o u w z ale ani bez co czy dla do ds. gdy lub na nad nie nr od oraz po pod przed przez przy to we za ze że',
+};
+const shortWords = (lang: Lang) =>
+  new RegExp(`(?<![\\p{L}\\p{N}'’-])(${SHORT_WORDS[lang].replaceAll('.', '\\.').replaceAll(' ', '|')}) `, 'giu');
+
 function preventBadBreaks(text: string, lang: Lang): string {
   const withNames = text.replace(/\b(PL|DP)-(\d{3})/g, `$1${NB_HYPHEN}$2`).replaceAll('Power BI', `Power${NBSP}BI`);
-  // Polish typography: a one-letter word stays with the next word.
-  return lang === 'pl' ? withNames.replace(/(?<![\p{L}\p{N}])([aiouwz]) /giu, `$1${NBSP}`) : withNames;
+  return withNames.replace(shortWords(lang), `$1${NBSP}`);
 }
 
 /** Applies the line break rules to every text of a content entry. */
