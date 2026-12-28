@@ -28,6 +28,10 @@
     "alt": "Lista notebooków w kodzie i postęp pięciu ładowań",
     "caption": "Lista notebooków w kodzie i postęp pięciu ładowań. Ilustracja, dane przykładowe."
   },
+  "results": {
+    "alt": "Wykres słupkowy. 4 tabele: 79,8 sekundy po kolei, 40,6 sekundy równolegle. 12 tabel: 221,7 sekundy po kolei, 100,3 sekundy równolegle.",
+    "caption": "Im więcej tabel, tym większa oszczędność: 12 tabel ładuje się w 100 sekund zamiast 222. Wyniki moich testów w Microsoft Fabric, 28 grudnia 2026. Dane syntetyczne, mediana z trzech przebiegów. Grafika, nie zrzut ekranu."
+  },
   "tools": [
     {
       "name": "Notebooki Microsoft Fabric",

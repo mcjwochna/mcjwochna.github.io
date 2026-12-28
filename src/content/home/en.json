@@ -105,6 +105,7 @@
       "problem": "The problem",
       "solution": "The solution",
       "action": "In action",
+      "results": "Test results",
       "tools": "The tools",
       "next": "What comes next",
       "nextLead": "These are ideas. They are not built yet.",
