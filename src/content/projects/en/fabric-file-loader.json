@@ -46,7 +46,7 @@
   },
   "results": {
     "alt": "Table with three runs. Run 1: three files loaded, one damaged file failed. Run 2: all three files skipped. Run 3: only the changed file loaded, two files skipped.",
-    "caption": "After a change in one file, only that file loads again. The largest file has 1 million rows and loads in about 5 seconds. Results of my tests in Microsoft Fabric, 28 December 2026. Synthetic data. Chart, not a screenshot."
+    "caption": "After a change in one file, only that file loads again. The largest file has 1 million rows and loads in about 5 seconds. Results of my tests in Microsoft Fabric, 28 December 2026. Synthetic data."
   },
   "tools": [
     {

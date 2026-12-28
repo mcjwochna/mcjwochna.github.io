@@ -30,7 +30,7 @@
   },
   "results": {
     "alt": "Bar chart. 4 tables: 79.8 seconds one by one, 40.6 seconds in parallel. 12 tables: 221.7 seconds one by one, 100.3 seconds in parallel.",
-    "caption": "The more tables, the more time saved: 12 tables load in 100 seconds instead of 222. Results of my tests in Microsoft Fabric, 28 December 2026. Synthetic data, median of three runs. Chart, not a screenshot."
+    "caption": "The more tables, the more time saved: 12 tables load in 100 seconds instead of 222. Results of my tests in Microsoft Fabric, 28 December 2026. Synthetic data, median of three runs."
   },
   "tools": [
     {

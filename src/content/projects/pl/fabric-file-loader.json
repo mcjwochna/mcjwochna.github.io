@@ -46,7 +46,7 @@
   },
   "results": {
     "alt": "Tabela z trzema przebiegami. Przebieg 1: trzy pliki załadowane, jeden uszkodzony odrzucony. Przebieg 2: wszystkie trzy pliki pominięte. Przebieg 3: załadowany tylko zmieniony plik, dwa pominięte.",
-    "caption": "Po zmianie jednego pliku ładuje się ponownie tylko ten plik. Największy ma 1 mln wierszy i ładuje się w około 5 sekund. Wyniki moich testów w Microsoft Fabric, 28 grudnia 2026. Dane syntetyczne. Grafika, nie zrzut ekranu."
+    "caption": "Po zmianie jednego pliku ładuje się ponownie tylko ten plik. Największy ma 1 mln wierszy i ładuje się w około 5 sekund. Wyniki moich testów w Microsoft Fabric, 28 grudnia 2026. Dane syntetyczne."
   },
   "tools": [
     {
