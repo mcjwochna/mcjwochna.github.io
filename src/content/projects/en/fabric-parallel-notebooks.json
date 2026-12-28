@@ -76,6 +76,10 @@
     {
       "name": "Status:",
       "text": "the demo loads five tables with fictional data. I ran it in Microsoft Fabric (trial capacity) on 28 December 2026. The five demo tables loaded in about 59 seconds in parallel and 92 seconds one by one (median of three runs each), with identical content. The tables are very small, so other data will give a different result."
+    },
+    {
+      "name": "More and larger tables:",
+      "text": "on the same day I loaded synthetic tables of 500,000 rows each. Twelve independent tables took 222 seconds one by one and 100 seconds in parallel, four at a time: 55% less. With four tables the time was 49% shorter. More tables increased the gain, larger tables did not. These are medians of three runs on one trial capacity."
     }
   ]
 }

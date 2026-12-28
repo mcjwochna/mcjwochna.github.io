@@ -76,6 +76,10 @@
     {
       "name": "Status:",
       "text": "demo ładuje pięć tabel z fikcyjnymi danymi. Uruchomiłem je w Microsoft Fabric (wersja próbna) 28 grudnia 2026. Pięć tabel demo ładowało się równolegle około 59 sekund, a po kolei 92 sekundy (mediana z trzech przebiegów), z identyczną zawartością. Tabele są bardzo małe, więc na innych danych wynik będzie inny."
+    },
+    {
+      "name": "Więcej tabel i większe tabele:",
+      "text": "tego samego dnia ładowałem syntetyczne tabele po 500 tys. wierszy. Dwanaście niezależnych tabel ładowało się po kolei 222 sekundy, a równolegle, po cztery naraz, 100 sekund: o 55% krócej. Przy czterech tabelach czas był krótszy o 49%. Zysk rośnie z liczbą tabel, a nie z ich wielkością. To mediany z trzech przebiegów w jednym środowisku próbnym."
     }
   ]
 }

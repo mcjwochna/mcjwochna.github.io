@@ -104,6 +104,10 @@
     {
       "name": "Status:",
       "text": "all 17 tests pass on a laptop (Python 3.11). I also ran it in Microsoft Fabric (trial capacity) on 28 December 2026: good files were loaded, bad files were logged with the reason, and unchanged files were skipped."
+    },
+    {
+      "name": "Larger files:",
+      "text": "a synthetic CSV file with 1 million rows (43 MB) loaded in about 5 seconds, and an Excel file with 100,000 rows in about 6 seconds. Without changes, the loader skipped each of them in less than half a second. Row counts and totals matched the source files."
     }
   ]
 }

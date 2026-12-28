@@ -104,6 +104,10 @@
     {
       "name": "Status:",
       "text": "wszystkie 17 testów przechodzi na laptopie (Python 3.11). Uruchomiłem go też w Microsoft Fabric (wersja próbna) 28 grudnia 2026: dobre pliki zostały załadowane, błędne trafiły do dziennika z przyczyną, a niezmienione zostały pominięte."
+    },
+    {
+      "name": "Większe pliki:",
+      "text": "syntetyczny plik CSV z 1 mln wierszy (43 MB) załadował się w około 5 sekund, a plik Excel ze 100 tys. wierszy w około 6 sekund. Bez zmian loader pomijał każdy z nich w mniej niż pół sekundy. Liczby wierszy i sumy zgadzały się z plikami źródłowymi."
     }
   ]
 }
