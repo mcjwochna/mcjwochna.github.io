@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import Coded from '../../../components/Coded.astro';
+import Comparison from '../../../components/Comparison.astro';
+import Footer from '../../../components/Footer.astro';
+import Header from '../../../components/Header.astro';
+import Points from '../../../components/Points.astro';
+import Seo from '../../../components/Seo.astro';
+import Layout from '../../../layouts/Layout.astro';
+import { getHomeTexts, getProjectTexts } from '../../../lib/content';
+import { PROJECT_NAMES, projectPath, PROJECTS, type ProjectName } from '../../../lib/projects';
+import { GITHUB, homePath, LANGS, langParam, NAME, type Lang } from '../../../lib/site';
+import { withTypography } from '../../../lib/typography';
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) =>
+    PROJECT_NAMES.map((name) => ({ params: { lang: langParam(lang), project: name }, props: { lang, name } })),
+  );
+}
+interface Props {
+  lang: Lang;
+  name: ProjectName;
+}
+const { lang, name } = Astro.props;
+const texts = await getProjectTexts(lang, name);
+const project = withTypography(texts, lang);
+const t = withTypography(await getHomeTexts(lang), lang);
+const labels = t.projects.page;
+const images = PROJECTS[name];
+const path = (code: Lang) => projectPath(code, name);
+// Large images are as wide as the text column, on phones as wide as the screen.
+const widths = [480, 800, 1280, 1600, 2560];
+const sizes = '(max-width: 760px) 100vw, (min-width: 1600px) 1408px, (min-width: 1360px) 1280px, calc(100vw - 80px)';
+---
+
+<Layout lang={lang} title={`${texts.title} – ${NAME}`}>
+  <Seo slot="head" lang={lang} title={texts.title} description={texts.summary} path={path} />
+  <a class="skip" href="#main">{t.skip}</a>
+  <Header lang={lang} t={t} path={path} />
+
+  <main id="main" class="project-page" tabindex="-1">
+    <div class="dark project-head">
+      <div class="wrap">
+        <a class="text-link" href={`${homePath(lang)}#projects`}>← {t.nav.projects}</a>
+        <h1>{project.title}</h1>
+        <p>{project.summary}</p>
+        <ul class="tags">{project.stack.map((tool) => <li>{tool}</li>)}</ul>
+        <a class="button" href={`${GITHUB}/${name}`}>{labels.code}</a>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <h2>{labels.comparison}</h2>
+        <figure>
+          <Comparison before={images.before} after={images.after} alt={project.comparison.alt} {labels} {widths} {sizes} />
+          <figcaption>{project.comparison.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="tiles">
+      <div class="wrap columns">
+        <div>
+          <h2>{labels.problem}</h2>
+          {project.problem.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        <div>
+          <h2>{labels.solution}</h2>
+          {project.solution.paragraphs.map((paragraph) => <p><Coded text={paragraph} /></p>)}
+          {project.solution.points.length > 0 && <ul class="points"><Points items={project.solution.points} /></ul>}
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>{labels.action}</h2>
+        <figure>
+          <Image src={images.inAction} alt={project.action.alt} {widths} {sizes} />
+          <figcaption>{project.action.caption}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="tool-list">
+      <div class="wrap split">
+        <div class="side"><h2>{labels.tools}</h2></div>
+        <dl>{project.tools.map((tool) => <div><dt><Coded text={tool.name} /></dt><dd>{tool.text}</dd></div>)}</dl>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap columns">
+        <div>
+          <h2>{labels.next}</h2>
+          <p>{labels.nextLead}</p>
+          <ol class="points"><Points items={project.next} /></ol>
+        </div>
+        <details class="technical">
+          <summary>{labels.technical}</summary>
+          <ul><Points items={project.technical} /></ul>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <Footer footer={t.footer} />
+</Layout>

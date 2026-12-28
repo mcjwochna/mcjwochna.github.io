@@ -2,13 +2,17 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 const WIDTHS = [320, 360, 390, 768, 1024, 1181, 1440, 1600, 1905, 2560];
-const PAGES = [
+const PROJECTS = ['fabric-parallel-notebooks', 'fabric-file-loader'];
+const HOME_PAGES = [
   { path: '/', lang: 'en' },
   { path: '/pl/', lang: 'pl' },
 ];
+const PROJECT_PAGES = HOME_PAGES.flatMap(({ path, lang }) =>
+  PROJECTS.map((project) => ({ path: `${path}projects/${project}/`, lang, home: path, project })),
+);
 
-for (const { path, lang } of PAGES) {
-  test.describe(lang, () => {
+for (const { path, lang } of [...HOME_PAGES, ...PROJECT_PAGES]) {
+  test.describe(path, () => {
     test('has the right language, one h1 and no console errors', async ({ page }) => {
       const errors: string[] = [];
       page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
@@ -50,6 +54,35 @@ for (const { path, lang } of PAGES) {
       }
     });
 
+    test('has working internal links', async ({ page, request }) => {
+      await page.goto(path);
+      const hrefs = await page.locator('a[href]').evaluateAll((all) => all.map((a) => a.getAttribute('href')!));
+      for (const href of new Set(hrefs)) {
+        if (href.startsWith('#')) await expect(page.locator(href)).toHaveCount(1);
+        else if (href.startsWith('/')) {
+          const response = await request.get(href);
+          expect(response.status(), href).toBe(200);
+          const id = href.split('#')[1];
+          if (id) expect(await response.text(), href).toContain(`id="${id}"`);
+        }
+      }
+    });
+
+    test('has its own address, in both languages and in the sitemap', async ({ page, request }) => {
+      await page.goto(path);
+      const address = (value: string) => `https://maciejwochna.pl${value}`;
+      const english = path.replace(/^\/pl/, '');
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', address(path));
+      for (const [code, value] of [['en', english], ['pl', `/pl${english}`], ['x-default', english]]) {
+        await expect(page.locator(`link[hreflang="${code}"]`)).toHaveAttribute('href', address(value));
+      }
+      expect(await (await request.get('/sitemap-0.xml')).text()).toContain(`<loc>${address(path)}</loc>`);
+    });
+  });
+}
+
+for (const { path, lang } of HOME_PAGES) {
+  test.describe(`home page ${lang}`, () => {
     test('shows the question for the selected phrase, also by keyboard', async ({ page }) => {
       await page.goto(path);
       const answers = page.locator('.answers p');
@@ -63,13 +96,30 @@ for (const { path, lang } of PAGES) {
       await expect(answers.nth(2)).toBeVisible();
     });
 
-    test('has working internal links', async ({ page, request }) => {
+    test('projects are first in the menu, and the main button and the rows lead to them', async ({ page }) => {
       await page.goto(path);
-      const hrefs = await page.locator('a[href]').evaluateAll((all) => all.map((a) => a.getAttribute('href')!));
-      for (const href of new Set(hrefs)) {
-        if (href.startsWith('#')) await expect(page.locator(href)).toHaveCount(1);
-        else if (href.startsWith('/')) expect((await request.get(href)).status(), href).toBe(200);
+      for (const menu of ['.top nav', '.menu']) {
+        await expect(page.locator(`${menu} a`).first()).toHaveAttribute('href', '#projects');
       }
+      await expect(page.locator('.hero .button')).toHaveAttribute('href', '#projects');
+      const rows = page.locator('.project');
+      await expect(rows).toHaveCount(PROJECTS.length);
+      for (const [i, project] of PROJECTS.entries()) {
+        await expect(rows.nth(i)).toHaveAttribute('href', `${path}projects/${project}/`);
+      }
+    });
+
+    test('project images alternate sides, and on small screens they are above the text', async ({ page }) => {
+      await page.goto(path);
+      const boxes = (i: number) =>
+        page.locator('.project').nth(i).evaluate((row) => {
+          const [image, text] = [...row.children].map((el) => el.getBoundingClientRect());
+          return { leftOfText: image.left < text.left, aboveText: image.bottom <= text.top + 1 };
+        });
+      await page.setViewportSize({ width: 1440, height: 900 });
+      expect([(await boxes(0)).leftOfText, (await boxes(1)).leftOfText]).toEqual([true, false]);
+      await page.setViewportSize({ width: 390, height: 844 });
+      expect([(await boxes(0)).aboveText, (await boxes(1)).aboveText]).toEqual([true, true]);
     });
 
     test('small screens: the menu opens, leads to a section and closes', async ({ page }) => {
@@ -86,6 +136,107 @@ for (const { path, lang } of PAGES) {
     });
   });
 }
+
+for (const { path, lang, home, project } of PROJECT_PAGES) {
+  test.describe(`project page ${path}`, () => {
+    test('has its own title and description', async ({ page }) => {
+      await page.goto(path);
+      const heading = (await page.locator('h1').textContent())!.replaceAll('\u00a0', ' ');
+      await expect(page).toHaveTitle(`${heading} – Maciej Wochna`);
+      const summary = (await page.locator('.project-head p').textContent())!.replaceAll('\u00a0', ' ');
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', summary);
+      await expect(page.locator('.project-head .button')).toHaveAttribute('href', `https://github.com/mcjwochna/${project}`);
+    });
+
+    test('the menu leads to the home page in the same language', async ({ page }) => {
+      await page.goto(path);
+      await page.locator('.top nav a').first().click();
+      await expect(page).toHaveURL(`${home}#projects`);
+      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      await expect(page.locator('#projects h2')).toBeInViewport();
+    });
+
+    test('a new language opens the same project', async ({ page }) => {
+      await page.goto(path);
+      const other = HOME_PAGES.find((candidate) => candidate.lang !== lang)!;
+      await page.locator('.settings summary').click();
+      await page.locator(`.settings a[lang="${other.lang}"]`).click();
+      await expect(page).toHaveURL(`${other.path}projects/${project}/`);
+      await expect(page.locator('html')).toHaveAttribute('lang', other.lang);
+    });
+
+    test('the slider works by mouse and keyboard, and the line stays under the pointer', async ({ page }) => {
+      await page.goto(path);
+      const comparison = page.locator('.comparison');
+      const slider = comparison.locator('input');
+      const lineAt = () =>
+        comparison.evaluate((el) => {
+          const box = el.getBoundingClientRect();
+          const line = el.querySelector('i')!.getBoundingClientRect();
+          return ((line.left + line.width / 2 - box.left) / box.width) * 100;
+        });
+      await expect(slider).toHaveValue('32');
+      expect(await lineAt()).toBeCloseTo(32, 0);
+
+      await comparison.scrollIntoViewIfNeeded();
+      const box = (await comparison.boundingBox())!;
+      const middle = box.y + box.height / 2;
+      await page.mouse.move(box.x + box.width * 0.32, middle);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width * 0.7, middle, { steps: 5 });
+      await page.mouse.up();
+      expect(Math.abs((await lineAt()) - 70)).toBeLessThan(2);
+
+      const before = Number(await slider.inputValue());
+      await slider.focus();
+      await page.keyboard.press('ArrowLeft');
+      await expect(slider).toHaveValue(String(before - 1));
+      expect(await lineAt()).toBeCloseTo(before - 1, 0);
+      await page.keyboard.press('Home');
+      expect(await lineAt()).toBeCloseTo(0, 0);
+      await expect(slider).toHaveCSS('touch-action', 'pan-y');
+    });
+
+    test('the technical part opens and has no accessibility violations', async ({ page }) => {
+      await page.goto(path);
+      const technical = page.locator('.technical');
+      await expect(technical.locator('ul')).toBeHidden();
+      await technical.locator('summary').click();
+      await expect(technical.locator('ul')).toBeVisible();
+      const { violations } = await new AxeBuilder({ page }).include('.technical').analyze();
+      expect(violations.map((v) => v.id)).toEqual([]);
+    });
+  });
+}
+
+test('a swipe up on the images scrolls the page and does not move the slider', async ({ browser, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Only Chromium can simulate a real swipe');
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const page = await context.newPage();
+  await page.goto(PROJECT_PAGES[0].path);
+  const comparison = page.locator('.comparison');
+  const slider = comparison.locator('input');
+  await comparison.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const box = (await comparison.boundingBox())!;
+  const middle = box.y + box.height / 2;
+  const cdp = await context.newCDPSession(page);
+  const swipe = async (x: number, y: number, dx: number, dy: number) => {
+    const touch = (type: 'touchStart' | 'touchMove', part: number) =>
+      cdp.send('Input.dispatchTouchEvent', { type, touchPoints: [{ x: x + dx * part, y: y + dy * part }] });
+    await touch('touchStart', 0);
+    for (let step = 1; step <= 10; step++) await touch('touchMove', step / 10);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  };
+
+  await swipe(box.width * 0.32, middle, box.width * 0.4, 0);
+  await expect.poll(async () => Number(await slider.inputValue())).toBeGreaterThan(65);
+  const value = await slider.inputValue();
+  const start = await page.evaluate(() => scrollY);
+  await swipe(box.width * 0.4, middle, 0, -200);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(start + 50);
+  await expect(slider).toHaveValue(value);
+  await context.close();
+});
 
 test('the settings change the theme and the language, and the theme is remembered', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
@@ -108,7 +259,7 @@ test('changing the language or the theme keeps the place on the page', async ({ 
   await page.goto('/');
   const settings = page.locator('.settings');
   const top = (id: string) => page.locator(id).evaluate((el) => Math.round(el.getBoundingClientRect().top));
-  for (const id of ['#experience', '#process', '#references']) {
+  for (const id of ['#projects', '#experience', '#process', '#references']) {
     await page.locator(id).evaluate((el) => {
       scrollTo({ top: scrollY + el.getBoundingClientRect().top + 100, behavior: 'instant' });
     });
@@ -168,7 +319,7 @@ test('the e-mail address can be copied', async ({ page, context, browserName }) 
 
 test('only the first screen fills a laptop screen', async ({ page }) => {
   await page.setViewportSize({ width: 1905, height: 945 });
-  for (const { path } of PAGES) {
+  for (const { path } of HOME_PAGES) {
     await page.goto(path);
     const height = (selector: string) => page.locator(selector).evaluate((el) => el.getBoundingClientRect().height);
     const screen = 945 - (await height('.bar'));

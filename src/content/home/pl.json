@@ -11,6 +11,7 @@
   },
   "photo": "Zdjęcie",
   "nav": {
+    "projects": "Projekty",
     "experience": "Doświadczenie",
     "process": "Jak pracuję",
     "about": "O mnie",
@@ -19,7 +20,7 @@
   "hero": {
     "heading": "Dane mówią. Ja zadaję pytania.",
     "intro": "Potem buduję platformy danych w Microsoft Fabric i raporty w Power BI. Prawo i dziesięć lat zamówień publicznych nauczyły mnie pytać, zanim zacznę.",
-    "cta": "Moje doświadczenie"
+    "cta": "Zobacz projekty"
   },
   "request": {
     "legend": "O co zapytasz przy takim zleceniu? Wybierz zaznaczony fragment.",
@@ -89,6 +90,26 @@
         "text": "Używam agentów AI do kodu, testów i przeglądów oraz piszę dla nich instrukcje do powtarzalnych zadań. Wynik sprawdza człowiek."
       }
     ]
+  },
+  "projects": {
+    "heading": "Projekty",
+    "lead": "Dwa własne narzędzia open source do Microsoft Fabric. Dane są fikcyjne.",
+    "view": "Zobacz projekt",
+    "note": "Ilustracje, dane przykładowe.",
+    "page": {
+      "code": "Zobacz kod na GitHubie",
+      "comparison": "Przed i po",
+      "before": "Przed",
+      "after": "Po",
+      "slider": "Porównaj przed i po",
+      "problem": "Problem",
+      "solution": "Rozwiązanie",
+      "action": "W działaniu",
+      "tools": "Narzędzia",
+      "next": "Co dalej",
+      "nextLead": "To pomysły. Jeszcze nie powstały.",
+      "technical": "Dla osób technicznych"
+    }
   },
   "experience": {
     "heading": "Doświadczenie",

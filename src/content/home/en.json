@@ -11,6 +11,7 @@
   },
   "photo": "Photo",
   "nav": {
+    "projects": "Projects",
     "experience": "Experience",
     "process": "How I work",
     "about": "About",
@@ -19,7 +20,7 @@
   "hero": {
     "heading": "Data talks. I ask the questions.",
     "intro": "Then I build data platforms in Microsoft Fabric and reports in Power BI. A law degree and ten years in public procurement taught me to ask before I start.",
-    "cta": "My experience"
+    "cta": "See my projects"
   },
   "request": {
     "legend": "What would you ask about this request? Select a highlighted phrase.",
@@ -89,6 +90,26 @@
         "text": "I use AI agents for code, tests and reviews, and write reusable instructions for repeated tasks. A person checks the result."
       }
     ]
+  },
+  "projects": {
+    "heading": "Projects",
+    "lead": "Two open-source tools I built for Microsoft Fabric. The data is fictional.",
+    "view": "View project",
+    "note": "Illustrations, example data.",
+    "page": {
+      "code": "Read the code on GitHub",
+      "comparison": "Before and after",
+      "before": "Before",
+      "after": "After",
+      "slider": "Compare before and after",
+      "problem": "The problem",
+      "solution": "The solution",
+      "action": "In action",
+      "tools": "The tools",
+      "next": "What comes next",
+      "nextLead": "These are ideas. They are not built yet.",
+      "technical": "For technical readers"
+    }
   },
   "experience": {
     "heading": "Experience",

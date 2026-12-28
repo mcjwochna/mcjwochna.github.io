@@ -1,29 +1,31 @@
 ---
-/** Search engine and social media data for a home page. */
-import { absoluteUrl, DEFAULT_LANG, GITHUB, homePath, LANGS, LINKEDIN, NAME, ROLE, type Lang } from '../lib/site';
+/** Search engine and social media data. */
+import { absoluteUrl, DEFAULT_LANG, GITHUB, LANGS, LINKEDIN, NAME, ROLE, type Lang } from '../lib/site';
 
 interface Props {
   lang: Lang;
   title: string;
   description: string;
+  /** Address of this page in each language. */
+  path: (lang: Lang) => string;
 }
-const { lang, title, description } = Astro.props;
-const url = absoluteUrl(homePath(lang));
-const defaultUrl = absoluteUrl(homePath(DEFAULT_LANG));
+const { lang, title, description, path } = Astro.props;
+const url = absoluteUrl(path(lang));
+const defaultUrl = absoluteUrl(path(DEFAULT_LANG));
 
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: NAME,
   jobTitle: ROLE,
-  url: defaultUrl,
+  url: absoluteUrl('/'),
   sameAs: [LINKEDIN, GITHUB],
 };
 ---
 
 <meta name="description" content={description} />
 <link rel="canonical" href={url} />
-{LANGS.map((code) => <link rel="alternate" hreflang={code} href={absoluteUrl(homePath(code))} />)}
+{LANGS.map((code) => <link rel="alternate" hreflang={code} href={absoluteUrl(path(code))} />)}
 <link rel="alternate" hreflang="x-default" href={defaultUrl} />
 <meta property="og:type" content="website" />
 <meta property="og:url" content={url} />

@@ -13,4 +13,6 @@ export const CV = '/cv/Maciej_Wochna_CV.pdf';
 
 /** The default language is at the root, the others in their own folder. */
 export const homePath = (lang: Lang) => (lang === DEFAULT_LANG ? '/' : `/${lang}/`);
+/** The same rule for the [...lang] part of a page address. */
+export const langParam = (lang: Lang) => (lang === DEFAULT_LANG ? undefined : lang);
 export const absoluteUrl = (path: string) => new URL(path, SITE_URL).href;

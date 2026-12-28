@@ -1,0 +1,32 @@
+---
+/** One project on the home page. The whole row is a link. */
+import { Image } from 'astro:assets';
+import { getProjectTexts } from '../lib/content';
+import { projectPath, PROJECTS, type ProjectName } from '../lib/projects';
+import type { Lang } from '../lib/site';
+import { withTypography } from '../lib/typography';
+
+interface Props {
+  lang: Lang;
+  name: ProjectName;
+  view: string;
+}
+const { lang, name, view } = Astro.props;
+const project = withTypography(await getProjectTexts(lang, name), lang);
+const SHOWN_TOOLS = 3;
+---
+
+<a class="project" href={projectPath(lang, name)}>
+  <Image
+    src={PROJECTS[name].cover}
+    alt={project.cover}
+    widths={[400, 800, 1280, 1600]}
+    sizes="(max-width: 760px) calc(100vw - 40px), (min-width: 1600px) 704px, (min-width: 1360px) 640px, calc(50vw - 40px)"
+  />
+  <div class="project-text">
+    <h3>{project.title}</h3>
+    <p>{project.summary}</p>
+    <ul class="tags">{project.stack.slice(0, SHOWN_TOOLS).map((tool) => <li>{tool}</li>)}</ul>
+    <p class="view">{view}</p>
+  </div>
+</a>

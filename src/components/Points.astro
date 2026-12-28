@@ -1,0 +1,16 @@
+---
+/** List items: a bold name and an optional explanation. */
+import Coded from './Coded.astro';
+
+interface Props {
+  items: { name: string; text?: string }[];
+}
+---
+
+{
+  Astro.props.items.map(({ name, text }) => (
+    <li>
+      <b>{name}</b> {text && <Coded text={text} />}
+    </li>
+  ))
+}

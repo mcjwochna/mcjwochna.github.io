@@ -1,0 +1,109 @@
+{
+  "title": "Wrzucasz plik, dostajesz tabelę",
+  "summary": "Jeden notebook zamienia pliki CSV i Excel z folderu w czyste tabele i zapisuje, co stało się z każdym plikiem.",
+  "cover": "Pliki trafiają do jednego folderu i stają się tabelami",
+  "stack": [
+    "Microsoft Fabric",
+    "Python",
+    "pandas",
+    "Delta Lake",
+    "pytest"
+  ],
+  "comparison": {
+    "alt": "Przed: cztery pliki i cztery osobne procesy. Po: jeden folder, jeden notebook i dziennik.",
+    "caption": "Przed: cztery pliki i cztery osobne procesy. Po: jeden folder, jeden notebook i dziennik. Przykład poglądowy, nazwy plików są fikcyjne. Ilustracja, dane przykładowe."
+  },
+  "problem": [
+    "Ma je każda firma: cennik w Excelu, budżet z działu finansów, listę sklepów, którą jedna osoba prowadzi ręcznie.",
+    "Te pliki są małe, ale zależą od nich raporty. Osobny pipeline dla każdego pliku to za dużo pracy. Ręczne wgranie nie zostawia śladu. Po miesiącu nikt nie wie, którą wersję załadowano i kiedy."
+  ],
+  "solution": {
+    "paragraphs": [
+      "Wkładasz plik do jednego folderu i uruchamiasz jeden notebook. Każdy plik staje się osobną tabelą. Z `Order Items.csv` powstaje `order_items`.",
+      "Notebook robi też to, o czym ludzie zapominają:"
+    ],
+    "points": [
+      {
+        "name": "Pomija pliki, które się nie zmieniły."
+      },
+      {
+        "name": "Prowadzi dziennik.",
+        "text": "Przy każdym pliku widać: załadowany, pominięty albo błąd, razem z przyczyną."
+      },
+      {
+        "name": "Jeden zły plik nie zatrzymuje reszty.",
+        "text": "Dobre pliki ładują się do końca. Potem uruchomienie pokazuje błąd z nazwami złych plików."
+      },
+      {
+        "name": "Chroni wartości.",
+        "text": "Kod pocztowy `01067` nie traci zera."
+      }
+    ]
+  },
+  "action": {
+    "alt": "Dziennik ładowania: dwa pliki załadowane, trzy z błędem",
+    "caption": "Dziennik ładowania: dwa pliki załadowane, trzy z błędem. Ilustracja, dane przykładowe."
+  },
+  "tools": [
+    {
+      "name": "Notebook Python w Microsoft Fabric",
+      "text": "Uruchamia kod bez klastra Spark"
+    },
+    {
+      "name": "pandas i openpyxl",
+      "text": "Czytają pliki CSV i Excel"
+    },
+    {
+      "name": "deltalake (delta-rs) i PyArrow",
+      "text": "Zapisują tabele Delta w Lakehouse"
+    },
+    {
+      "name": "Suma kontrolna SHA-256",
+      "text": "Działa jak odcisk palca pliku. Pokazuje, czy treść się zmieniła"
+    },
+    {
+      "name": "pytest",
+      "text": "Uruchamia 17 automatycznych testów na laptopie"
+    }
+  ],
+  "next": [
+    {
+      "name": "Samodzielny start.",
+      "text": "Notebook uruchamia się, gdy w folderze pojawi się nowy plik."
+    },
+    {
+      "name": "Kontrola układu pliku.",
+      "text": "Właściciel dostaje ostrzeżenie, gdy brakuje kolumny albo doszła nowa."
+    },
+    {
+      "name": "Dopisywanie nowych wierszy.",
+      "text": "Dziś każdy zmieniony plik zastępuje całą tabelę."
+    },
+    {
+      "name": "Więcej źródeł.",
+      "text": "Obsługa wielu arkuszy w jednym pliku i plików w podfolderach."
+    },
+    {
+      "name": "Powiadomienie.",
+      "text": "Właściciel pliku dowiaduje się, co poprawić."
+    }
+  ],
+  "technical": [
+    {
+      "name": "Dlaczego Python, a nie PySpark?",
+      "text": "Pliki są małe i mieszczą się w pamięci. Notebook Python w Fabric działa na jednym węźle, więc klaster Spark nie jest potrzebny."
+    },
+    {
+      "name": "Koszt tej decyzji:",
+      "text": "loader zawsze zastępuje całą tabelę. To proste i przewidywalne, ale nie pasuje do dużych plików ani do danych, które trzeba dopisywać."
+    },
+    {
+      "name": "Ważne przed użyciem:",
+      "text": "loader zastąpi każdą tabelę o tej samej nazwie co plik. Użyj dla niego osobnego Lakehouse."
+    },
+    {
+      "name": "Status:",
+      "text": "wszystkie 17 testów przechodzi na laptopie (Python 3.11). Uruchomiłem go też w Microsoft Fabric (wersja próbna) 28 grudnia 2026: dobre pliki zostały załadowane, błędne trafiły do dziennika z przyczyną, a niezmienione zostały pominięte."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "title": "Dwanaście kroków w pipeline zamienia się w jeden",
+  "summary": "Jeden krótki notebook uruchamia wiele ładowań tabel naraz i pilnuje kolejności tam, gdzie ma ona znaczenie.",
+  "cover": "Cztery tabele ładują się obok siebie, a tabela sprzedaży czeka na wszystkie",
+  "stack": [
+    "Microsoft Fabric",
+    "PySpark",
+    "Spark SQL",
+    "Delta Lake"
+  ],
+  "comparison": {
+    "alt": "Przed: dwanaście kroków w jednym łańcuchu. Po: jeden krok.",
+    "caption": "Przed: dwanaście kroków w jednym łańcuchu. Po: jeden krok. Przykład poglądowy: demo w repozytorium ładuje pięć tabel. Ilustracja, dane przykładowe."
+  },
+  "problem": [
+    "Wyobraź sobie sklep z jedną czynną kasą. Dwanaście osób stoi w jednej kolejce, a każda ma tylko jeden produkt.",
+    "Tak działa wiele przepływów danych. Małe tabele, na przykład klienci, produkty i waluty, ładują się jedna po drugiej. Każda czeka na poprzednią, nawet gdy nic ich nie łączy. Każda nowa tabela to też kolejny krok w pipeline."
+  ],
+  "solution": {
+    "paragraphs": [
+      "Zamiast długiego łańcucha jest jedna lista. Każda linia mówi trzy rzeczy: którą tabelę załadować, ile może to trwać i co musi skończyć się wcześniej.",
+      "Fabric czyta listę i uruchamia kilka ładowań naraz. Tabela sprzedaży czeka, bo potrzebuje pozostałych. Nowa tabela to jedna nowa linia. Nie trzeba przerysowywać pipeline'u.",
+      "Projekt ma dwa notebooki. Pierwszy zawiera listę i uruchamia pracę. Drugi ładuje tabelę, której nazwę dostanie."
+    ],
+    "points": []
+  },
+  "action": {
+    "alt": "Lista notebooków w kodzie i postęp pięciu ładowań",
+    "caption": "Lista notebooków w kodzie i postęp pięciu ładowań. Ilustracja, dane przykładowe."
+  },
+  "tools": [
+    {
+      "name": "Notebooki Microsoft Fabric",
+      "text": "Uruchamiają kod"
+    },
+    {
+      "name": "`notebookutils.notebook.runMultiple`",
+      "text": "Uruchamia wiele notebooków naraz i pilnuje kolejności. Jest wbudowane w Fabric"
+    },
+    {
+      "name": "PySpark i Spark SQL",
+      "text": "Tworzą dane demonstracyjne"
+    },
+    {
+      "name": "Tabele Delta w Lakehouse",
+      "text": "Przechowują wynik"
+    }
+  ],
+  "next": [
+    {
+      "name": "Historia uruchomień.",
+      "text": "Zapisywać wynik każdego ładowania w tabeli."
+    },
+    {
+      "name": "Lista w tabeli.",
+      "text": "Nowe ładowanie nie wymaga wtedy zmiany kodu."
+    },
+    {
+      "name": "Powiadomienie.",
+      "text": "Zespół dowiaduje się, które ładowanie się nie udało i dlaczego."
+    }
+  ],
+  "technical": [
+    {
+      "name": "Dlaczego nie równoległe kroki w pipeline?",
+      "text": "To też działa. Wybrałem listę w kodzie, bo kolejność, limity czasu i ponowienia są w jednym miejscu. Wszystkie ładowania dzielą też jedną sesję Spark."
+    },
+    {
+      "name": "Koszt tej decyzji:",
+      "text": "wspólna moc obliczeniowa ma granicę. Gdy jedno ładowanie zajmuje całą sesję, więcej równoległych ładowań może spowolnić pracę. Demo uruchamia cztery naraz."
+    },
+    {
+      "name": "Bezpieczne ponowienie:",
+      "text": "każde ładowanie w demo zastępuje całą tabelę, więc druga próba nie tworzy duplikatów."
+    },
+    {
+      "name": "Status:",
+      "text": "demo ładuje pięć tabel z fikcyjnymi danymi. Uruchomiłem je w Microsoft Fabric (wersja próbna) 28 grudnia 2026. Pięć tabel demo ładowało się równolegle około 59 sekund, a po kolei 92 sekundy (mediana z trzech przebiegów), z identyczną zawartością. Tabele są bardzo małe, więc na innych danych wynik będzie inny."
+    }
+  ]
+}

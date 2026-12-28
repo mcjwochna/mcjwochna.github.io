@@ -1,0 +1,41 @@
+---
+/** Two images of the same size, one above the other. The slider decides how much of the upper one is visible. */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  before: ImageMetadata;
+  after: ImageMetadata;
+  alt: string;
+  labels: { before: string; after: string; slider: string };
+  widths: number[];
+  sizes: string;
+}
+const { before, after, alt, labels, widths, sizes } = Astro.props;
+/** At 32% the line does not cross any text in the images. The same value is in projects.css. */
+const START = 32; // percent
+---
+
+<div class="comparison">
+  <Image src={after} alt="" {widths} {sizes} loading="eager" />
+  <Image class="before" src={before} {alt} {widths} {sizes} loading="eager" />
+  <b>{labels.before}</b>
+  <b class="after">{labels.after}</b>
+  <i></i>
+  <input type="range" min="0" max="100" value={START} autocomplete="off" aria-label={labels.slider} />
+</div>
+
+<script>
+  for (const slider of document.querySelectorAll<HTMLInputElement>('.comparison input')) {
+    const showPosition = () => slider.parentElement!.style.setProperty('--position', `${slider.value}%`);
+    slider.addEventListener('input', showPosition);
+
+    // A finger that scrolls the page also touches the slider. The browser cancels the touch, so the old value comes back.
+    let valueBefore = slider.value;
+    slider.addEventListener('pointerdown', () => (valueBefore = slider.value));
+    slider.addEventListener('pointercancel', () => {
+      slider.value = valueBefore;
+      showPosition();
+    });
+  }
+</script>

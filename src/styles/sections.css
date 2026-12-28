@@ -71,6 +71,7 @@
 .portrait {
   display: block;
   width: 100%;
+  height: auto;
   background: linear-gradient(var(--sky), var(--sky)) bottom / 100% 62% no-repeat;
 }
 

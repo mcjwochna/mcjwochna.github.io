@@ -1,0 +1,109 @@
+{
+  "title": "Drop a file, get a table",
+  "summary": "One notebook turns the CSV and Excel files in a folder into clean tables and records what happened to each file.",
+  "cover": "Files go into one folder and become tables",
+  "stack": [
+    "Microsoft Fabric",
+    "Python",
+    "pandas",
+    "Delta Lake",
+    "pytest"
+  ],
+  "comparison": {
+    "alt": "Before: four files and four separate pipelines. After: one folder, one notebook and a log.",
+    "caption": "Before: four files and four separate pipelines. After: one folder, one notebook and a log. Illustrative example, the file names are fictional. Illustration, example data."
+  },
+  "problem": [
+    "Every company has them: a price list in Excel, a budget from finance, a list of stores that one person maintains by hand.",
+    "These files are small, but reports depend on them. A separate pipeline for each file is too much work. A manual upload leaves no trace. A month later, nobody can say which version was loaded and when."
+  ],
+  "solution": {
+    "paragraphs": [
+      "You put the file in one folder and run one notebook. Each file becomes its own table. `Order Items.csv` becomes `order_items`.",
+      "The notebook also does the work that people forget:"
+    ],
+    "points": [
+      {
+        "name": "It skips files that did not change."
+      },
+      {
+        "name": "It keeps a log.",
+        "text": "For each file you see: loaded, skipped or failed, with the reason."
+      },
+      {
+        "name": "One bad file does not stop the others.",
+        "text": "The good files load first. Then the run shows an error that names the bad ones."
+      },
+      {
+        "name": "It protects the values.",
+        "text": "A postal code such as `01067` keeps its zero."
+      }
+    ]
+  },
+  "action": {
+    "alt": "The load log: two files loaded, three failed",
+    "caption": "The load log: two files loaded, three failed. Illustration, example data."
+  },
+  "tools": [
+    {
+      "name": "Microsoft Fabric Python notebook",
+      "text": "Runs the code without a Spark cluster"
+    },
+    {
+      "name": "pandas and openpyxl",
+      "text": "Read CSV and Excel files"
+    },
+    {
+      "name": "deltalake (delta-rs) and PyArrow",
+      "text": "Write Delta tables to the Lakehouse"
+    },
+    {
+      "name": "SHA-256 checksum",
+      "text": "Works as a fingerprint of the file. Shows if the content changed"
+    },
+    {
+      "name": "pytest",
+      "text": "Runs 17 automatic tests on a laptop"
+    }
+  ],
+  "next": [
+    {
+      "name": "Start by itself.",
+      "text": "Run the notebook when a new file arrives in the folder."
+    },
+    {
+      "name": "Check the shape of a file.",
+      "text": "Warn the owner when a column is missing or new."
+    },
+    {
+      "name": "Add new rows to a table.",
+      "text": "Today each changed file replaces its whole table."
+    },
+    {
+      "name": "Read more.",
+      "text": "Support more sheets in one workbook and files in subfolders."
+    },
+    {
+      "name": "Send an alert.",
+      "text": "Tell the file owner what to correct."
+    }
+  ],
+  "technical": [
+    {
+      "name": "Why Python and not PySpark?",
+      "text": "The files are small and fit in memory. A Python notebook in Fabric runs on a single node, so a Spark cluster is not necessary."
+    },
+    {
+      "name": "The trade-off:",
+      "text": "the loader always replaces the whole table. This is simple and predictable, but it does not suit large files or data that you must append."
+    },
+    {
+      "name": "Know this before you use it:",
+      "text": "the loader replaces any table that has the same name as a file. Use a separate Lakehouse for it."
+    },
+    {
+      "name": "Status:",
+      "text": "all 17 tests pass on a laptop (Python 3.11). I also ran it in Microsoft Fabric (trial capacity) on 28 December 2026: good files were loaded, bad files were logged with the reason, and unchanged files were skipped."
+    }
+  ]
+}

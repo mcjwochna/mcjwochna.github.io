@@ -1,13 +1,14 @@
 ---
 /** Language and theme behind one icon at the end of the menu bar. */
 import type { CollectionEntry } from 'astro:content';
-import { homePath, LANG_NAMES, LANGS, type Lang } from '../lib/site';
+import { LANG_NAMES, LANGS, type Lang } from '../lib/site';
 
 interface Props {
   lang: Lang;
   settings: CollectionEntry<'home'>['data']['settings'];
+  path: (lang: Lang) => string;
 }
-const { lang, settings } = Astro.props;
+const { lang, settings, path } = Astro.props;
 ---
 
 <details class="dropdown settings">
@@ -23,7 +24,7 @@ const { lang, settings } = Astro.props;
     <div class="options">
       {
         LANGS.map((code) => (
-          <a href={homePath(code)} hreflang={code} lang={code} aria-current={code === lang ? 'page' : undefined}>
+          <a href={path(code)} hreflang={code} lang={code} aria-current={code === lang ? 'page' : undefined}>
             {LANG_NAMES[code]}
           </a>
         ))

@@ -1,29 +1,33 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { NAME, type Lang } from '../lib/site';
+import { homePath, NAME, type Lang } from '../lib/site';
 import Settings from './Settings.astro';
 
 interface Props {
   lang: Lang;
   t: CollectionEntry<'home'>['data'];
+  /** Address of this page in each language. */
+  path: (lang: Lang) => string;
 }
-const { lang, t } = Astro.props;
+const { lang, t, path } = Astro.props;
+// The menu leads to sections of the home page, also from other pages.
+const home = path === homePath ? '' : homePath(lang);
 const { contact, ...sections } = t.nav;
 const links = Object.entries(sections);
 ---
 
 <header class="dark bar">
   <div class="wrap top">
-    <a class="name" href="#top">{NAME}</a>
-    <nav>{links.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}</nav>
-    <a class="contact-link" href="#contact">{contact}</a>
+    <a class="name" href={home || '#top'}>{NAME}</a>
+    <nav>{links.map(([id, label]) => <a href={`${home}#${id}`}>{label}</a>)}</nav>
+    <a class="contact-link" href={`${home}#contact`}>{contact}</a>
     <details class="dropdown menu">
       <summary>{t.menu}</summary>
       <div>
-        {links.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+        {links.map(([id, label]) => <a href={`${home}#${id}`}>{label}</a>)}
       </div>
     </details>
-    <Settings lang={lang} settings={t.settings} />
+    <Settings lang={lang} settings={t.settings} path={path} />
   </div>
 </header>
 

@@ -17,7 +17,9 @@ const home = defineCollection({
     menu: text,
     settings: z.strictObject({ label: text, language: text, theme: text, light: text, dark: text }),
     photo: text,
+    /** The order here and in the files is the order in the menu. */
     nav: z.strictObject({
+      projects: text,
       experience: text,
       process: text,
       about: text,
@@ -48,6 +50,27 @@ const home = defineCollection({
       heading: text,
       groups: z.array(named.extend({ icon: z.enum(['layers', 'check', 'chart', 'branch', 'chat']) })),
     }),
+    projects: z.strictObject({
+      heading: text,
+      lead: text,
+      view: text,
+      note: text,
+      /** Headings and labels of the project pages. */
+      page: z.strictObject({
+        code: text,
+        comparison: text,
+        before: text,
+        after: text,
+        slider: text,
+        problem: text,
+        solution: text,
+        action: text,
+        tools: text,
+        next: text,
+        nextLead: text,
+        technical: text,
+      }),
+    }),
     experience: z.strictObject({
       heading: text,
       cv: text,
@@ -67,4 +90,26 @@ const home = defineCollection({
   }),
 });
 
-export const collections = { home };
+/** One folder per language, one file per project. In every text, `code` is in backticks. */
+const point = z.strictObject({ name: text, text: text.optional() });
+const image = z.strictObject({ alt: text, caption: text });
+const projects = defineCollection({
+  loader: glob({ pattern: '*/*.json', base: './src/content/projects' }),
+  schema: z.strictObject({
+    title: text,
+    summary: text,
+    /** Text alternative of the image on the home page. */
+    cover: text,
+    /** The home page shows the first three. */
+    stack: z.array(text).min(3),
+    comparison: image,
+    problem: z.array(text),
+    solution: z.strictObject({ paragraphs: z.array(text), points: z.array(point) }),
+    action: image,
+    tools: z.array(named),
+    next: z.array(point),
+    technical: z.array(point),
+  }),
+});
+
+export const collections = { home, projects };

@@ -1,0 +1,318 @@
+/* Projects: the rows on the home page and the project pages. */
+
+.projects .section-note {
+  color: var(--sky);
+  font-size: 1.0625rem;
+}
+
+.project-rows {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2.25rem;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.project img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+/* Every second row has the image on the right. On small screens the image is always first. */
+.project:nth-child(even) img {
+  @media (min-width: 761px) {
+    order: 2;
+  }
+}
+
+.project-text {
+  align-self: center;
+  padding: 2.5rem 3rem;
+
+  @media (max-width: 760px) {
+    padding: 1.5rem 1.25rem 1.75rem;
+  }
+}
+
+.project h3 {
+  font-size: 1.625rem;
+  line-height: 1.25;
+}
+
+.project p {
+  margin-top: 0.75rem;
+  max-width: 48ch;
+  font-size: 1.0625rem;
+}
+
+.project .view {
+  margin-top: 1.5rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3125rem;
+}
+
+.project:hover .view {
+  text-decoration-thickness: 3px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.tags li {
+  padding: 0.2rem 0.6rem;
+  background: var(--mark);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.project-head {
+  padding: 2.5rem 0 4rem;
+
+  @media (max-width: 760px) {
+    padding: 1rem 0 2.5rem;
+  }
+}
+
+.project-head h1 {
+  max-width: 22ch;
+  margin-top: 1rem;
+  font-size: clamp(1.9375rem, 3.4vw, 3rem);
+}
+
+.project-head p {
+  max-width: 60ch;
+  margin-top: 1.125rem;
+  font-size: 1.125rem;
+}
+
+.project-head .tags li {
+  background: none;
+  outline: 1px solid var(--sky);
+  outline-offset: -1px;
+}
+
+.project-head .button {
+  margin-top: 1.75rem;
+}
+
+.project-page section {
+  padding: 4.5rem 0;
+
+  @media (max-width: 760px) {
+    padding: 3rem 0;
+  }
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 4rem;
+
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.columns p {
+  max-width: 58ch;
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+}
+
+ol.points {
+  margin-top: 1rem;
+}
+
+.points li {
+  max-width: 58ch;
+  margin-top: 0.6rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--sky);
+  font-size: 1.0625rem;
+}
+
+.project-page code {
+  padding: 0.05em 0.3em;
+  background: var(--mark);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+
+.tool-list dt code {
+  font-size: 0.78em;
+  letter-spacing: 0;
+}
+
+/* On small screens the large images use the whole width of the screen. */
+.project-page figure {
+  margin: 1.5rem 0 0;
+}
+
+.project-page figure > img,
+.comparison {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+
+  @media (max-width: 760px) {
+    width: calc(100% + 2.5rem);
+    margin-inline: -1.25rem;
+  }
+}
+
+.project-page figcaption {
+  max-width: 80ch;
+  margin-top: 0.75rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+/* The script in Comparison.astro changes the position. The images are light in both themes, so the line is always navy. */
+.comparison {
+  --position: 32%;
+  --handle: 2.75rem;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.comparison:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.comparison img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.comparison .before {
+  clip-path: inset(0 calc(100% - var(--position)) 0 0);
+}
+
+.comparison b {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 0.3rem 0.8rem;
+  background: var(--navy);
+  color: #fff;
+}
+
+.comparison .after {
+  left: auto;
+  right: 0;
+}
+
+.comparison i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--position);
+  width: 4px;
+  margin-left: -2px;
+  background: var(--navy);
+}
+
+/* The arrow has a variation selector, so phones do not show it as an emoji. */
+.comparison i::after {
+  content: '\2194\FE0E';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: var(--handle);
+  height: var(--handle);
+  margin: calc(var(--handle) / -2);
+  background: var(--navy);
+  color: #fff;
+  font-size: 1.5rem;
+  font-style: normal;
+}
+
+/* An invisible slider covers the images. It is wider by one handle, so its handle is always exactly on the line.
+   Vertical swipes still scroll the page. */
+.comparison input {
+  appearance: none;
+  position: absolute;
+  top: 0;
+  left: calc(var(--handle) / -2);
+  width: calc(100% + var(--handle));
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.comparison input::-webkit-slider-runnable-track {
+  height: 100%;
+}
+
+.comparison input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--handle);
+  height: 100%;
+}
+
+.comparison input::-moz-range-thumb {
+  width: var(--handle);
+  height: 100%;
+  border: 0;
+}
+
+.technical summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.technical summary::-webkit-details-marker {
+  display: none;
+}
+
+.technical summary::before {
+  content: '+';
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.technical[open] summary::before {
+  content: '\2212';
+}
+
+.technical li {
+  max-width: 75ch;
+  margin-top: 0.9rem;
+}

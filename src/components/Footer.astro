@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { CV, GITHUB, LINKEDIN, NAME } from '../lib/site';
+
+interface Props {
+  footer: CollectionEntry<'home'>['data']['footer'];
+}
+const { footer } = Astro.props;
+---
+
+<footer>
+  <div class="wrap">
+    <span>{NAME}</span>
+    <span>{footer.place}</span>
+    <a class="text-link" href={LINKEDIN}>LinkedIn</a>
+    <a class="text-link" href={GITHUB}>GitHub</a>
+    <a class="text-link" href={CV}>CV</a>
+    <a class="text-link" href="#top">{footer.up}</a>
+  </div>
+</footer>

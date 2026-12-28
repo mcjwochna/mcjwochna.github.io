@@ -1,0 +1,81 @@
+{
+  "title": "Twelve pipeline steps become one",
+  "summary": "One short notebook starts many table loads at the same time and keeps the order where it matters.",
+  "cover": "Four table loads run side by side and the sales load waits for all of them",
+  "stack": [
+    "Microsoft Fabric",
+    "PySpark",
+    "Spark SQL",
+    "Delta Lake"
+  ],
+  "comparison": {
+    "alt": "Before: twelve steps in one chain. After: one step.",
+    "caption": "Before: twelve steps in one chain. After: one step. Illustrative example: the demo in the repository loads five tables. Illustration, example data."
+  },
+  "problem": [
+    "Imagine a shop with one open checkout. Twelve customers wait in one line, and each of them has only one item.",
+    "Many data pipelines work like this. They load small tables, such as customers, products and currencies, one after another. Each load waits for the previous one, even when the two have nothing in common. Each new table also adds one more step to the pipeline."
+  ],
+  "solution": {
+    "paragraphs": [
+      "I replaced the long chain with one list. Each line of the list says three things: which table to load, how long it may take, and what must finish first.",
+      "Fabric reads the list and starts several loads at once. The sales table waits, because it needs the other tables. To add a table, you add one line. You do not redraw the pipeline.",
+      "The project has two notebooks. One holds the list and starts the work. The other one loads the table that it gets by name."
+    ],
+    "points": []
+  },
+  "action": {
+    "alt": "The list of notebooks in code and the progress of five loads",
+    "caption": "The list of notebooks in code and the progress of five loads. Illustration, example data."
+  },
+  "tools": [
+    {
+      "name": "Microsoft Fabric notebooks",
+      "text": "Run the code"
+    },
+    {
+      "name": "`notebookutils.notebook.runMultiple`",
+      "text": "Starts many notebooks at once and keeps their order. It is built into Fabric"
+    },
+    {
+      "name": "PySpark and Spark SQL",
+      "text": "Create the demo data"
+    },
+    {
+      "name": "Delta tables in a Lakehouse",
+      "text": "Store the result"
+    }
+  ],
+  "next": [
+    {
+      "name": "Keep a run history.",
+      "text": "Save the result of each load to a table."
+    },
+    {
+      "name": "Move the list to a table.",
+      "text": "Then a new load needs no code change."
+    },
+    {
+      "name": "Send an alert.",
+      "text": "Tell the team which load failed and why."
+    }
+  ],
+  "technical": [
+    {
+      "name": "Why not parallel steps in the pipeline?",
+      "text": "That works too. I chose a list in code because the order, time limits and retries are in one place. All loads also share one Spark session."
+    },
+    {
+      "name": "The trade-off:",
+      "text": "shared compute has a limit. If one load already uses the whole session, more parallel loads can make the run slower. The demo starts four at a time."
+    },
+    {
+      "name": "Safe retry:",
+      "text": "each demo load replaces its whole table, so a second attempt does not create duplicates."
+    },
+    {
+      "name": "Status:",
+      "text": "the demo loads five tables with fictional data. I ran it in Microsoft Fabric (trial capacity) on 28 December 2026. The five demo tables loaded in about 59 seconds in parallel and 92 seconds one by one (median of three runs each), with identical content. The tables are very small, so other data will give a different result."
+    }
+  ]
+}
