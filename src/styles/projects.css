@@ -7,8 +7,12 @@
 
 .project-rows {
   display: grid;
-  gap: 1.5rem;
-  margin-top: 2.25rem;
+  gap: 2.5rem;
+  margin-block: var(--heading-space) 1.25rem;
+
+  @media (max-width: 760px) {
+    gap: 2rem;
+  }
 }
 
 .project {
@@ -115,11 +119,7 @@
 }
 
 .project-page section {
-  padding: 4.5rem 0;
-
-  @media (max-width: 760px) {
-    padding: 3rem 0;
-  }
+  padding: calc(var(--section-space) * 0.8) 0;
 }
 
 .columns {

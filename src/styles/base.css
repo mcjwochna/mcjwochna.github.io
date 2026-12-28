@@ -32,7 +32,17 @@
   --accent: var(--navy);
   --on-accent: #fff;
   --bar: 3.25rem;
+  /* White space: above and below a section, under its heading, and between groups inside it. */
+  --section-space: 7.5rem;
+  --heading-space: 3rem;
+  --group-space: 4.5rem;
   color-scheme: light;
+
+  @media (max-width: 760px) {
+    --section-space: 5rem;
+    --heading-space: 2.25rem;
+    --group-space: 3.25rem;
+  }
 }
 
 /* public/theme.js sets the attribute. Navy sections look the same in both themes. */
@@ -82,7 +92,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font:
-    400 1rem/1.6 Archivo,
+    400 1rem/1.5 Archivo,
     'Segoe UI',
     sans-serif;
 }
