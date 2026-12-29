@@ -84,7 +84,7 @@ const { lang, settings, path } = Astro.props;
     scrollTo({ top: scrollY + top + part * height - barHeight(), behavior: 'instant' });
   }
 
-  for (const link of document.querySelectorAll<HTMLAnchorElement>('.settings a')) {
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.settings a, .menu .language')) {
     link.addEventListener('click', () => savePlace(link.pathname));
   }
   // Styles and fonts change the height of the text. Safari runs this script before they are ready.

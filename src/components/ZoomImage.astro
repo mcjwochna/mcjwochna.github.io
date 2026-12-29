@@ -1,0 +1,20 @@
+---
+/** An image that opens in full size. On phones the details are too small to read without zooming in. */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { fullSizeUrl } from '../lib/images';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  label: string;
+  widths: number[];
+  sizes: string;
+}
+const { src, alt, label, widths, sizes } = Astro.props;
+---
+
+<a class="zoom" href={await fullSizeUrl(src)}>
+  <Image {src} {alt} {widths} {sizes} />
+  <span>{label}</span>
+</a>

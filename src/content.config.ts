@@ -72,6 +72,9 @@ const home = defineCollection({
         next: text,
         nextLead: text,
         technical: text,
+        zoom: text,
+        nextProject: text,
+        write: text,
       }),
     }),
     experience: z.strictObject({
@@ -88,7 +91,16 @@ const home = defineCollection({
       lead: text,
       items: z.array(z.strictObject({ quote: text, author: text })),
     }),
-    contact: z.strictObject({ availability: text, heading: text, text, cta: text, copy: text, copied: text }),
+    contact: z.strictObject({
+      availability: text,
+      heading: text,
+      text,
+      cta: text,
+      copy: text,
+      copied: text,
+      /** Subject of a new e-mail. */
+      subject: text,
+    }),
     footer: z.strictObject({ place: text, up: text }),
   }),
 });

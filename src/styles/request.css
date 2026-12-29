@@ -36,6 +36,10 @@
   font-size: clamp(1.375rem, 2.4vw, 2.0625rem);
   line-height: 1.6;
   font-weight: 700;
+
+  @media (max-width: 1080px) {
+    line-height: 2.75rem;
+  }
 }
 
 .request label {
@@ -47,8 +51,17 @@
   -webkit-box-decoration-break: clone;
 }
 
+/* The clear border gives fingers a 44px target without a taller highlight. */
+.request label {
+  @media (max-width: 1080px) {
+    border: solid transparent;
+    border-width: 0.5rem 0;
+    background-clip: padding-box;
+  }
+}
+
 .request label:hover {
-  background: var(--tint);
+  background-color: var(--tint);
 }
 
 .request input {
@@ -57,7 +70,7 @@
 }
 
 .request label:has(:checked) {
-  background: var(--accent);
+  background-color: var(--accent);
   color: var(--on-accent);
 }
 

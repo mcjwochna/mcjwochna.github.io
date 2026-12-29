@@ -111,7 +111,10 @@
       "tools": "The tools",
       "next": "What comes next",
       "nextLead": "These are ideas. They are not built yet.",
-      "technical": "For technical readers"
+      "technical": "For technical readers",
+      "zoom": "Enlarge",
+      "nextProject": "Next project",
+      "write": "Write to me"
     }
   },
   "experience": {
@@ -273,7 +276,8 @@
     "text": "Tell me about your data or reporting problem, or a role you want to discuss.",
     "cta": "Message me on LinkedIn",
     "copy": "Copy",
-    "copied": "Copied"
+    "copied": "Copied",
+    "subject": "Contact from maciejwochna.pl"
   },
   "footer": {
     "place": "Bydgoszcz, Poland",

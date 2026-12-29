@@ -1,11 +1,11 @@
 ---
-import { Image } from 'astro:assets';
 import Coded from '../../../components/Coded.astro';
 import Comparison from '../../../components/Comparison.astro';
 import Footer from '../../../components/Footer.astro';
 import Header from '../../../components/Header.astro';
 import Points from '../../../components/Points.astro';
 import Seo from '../../../components/Seo.astro';
+import ZoomImage from '../../../components/ZoomImage.astro';
 import Layout from '../../../layouts/Layout.astro';
 import { getHomeTexts, getProjectTexts } from '../../../lib/content';
 import { LIVE_REPORTS, PROJECT_NAMES, projectPath, PROJECTS, type ProjectName } from '../../../lib/projects';
@@ -28,6 +28,9 @@ const t = withTypography(await getHomeTexts(lang), lang);
 const labels = t.projects.page;
 const images = PROJECTS[name];
 const report = LIVE_REPORTS[name];
+// The last project leads back to the first one.
+const nextName = PROJECT_NAMES[(PROJECT_NAMES.indexOf(name) + 1) % PROJECT_NAMES.length];
+const nextProject = withTypography(await getProjectTexts(lang, nextName), lang);
 const code = `${GITHUB}/${name}`;
 const path = (code: Lang) => projectPath(code, name);
 // Large images are as wide as the text column, on phones as wide as the screen.
@@ -83,7 +86,7 @@ const sizes = '(max-width: 760px) 100vw, (min-width: 1600px) 1408px, (min-width:
       <div class="wrap">
         <h2>{labels.action}</h2>
         <figure>
-          <Image src={images.inAction} alt={project.action.alt} {widths} {sizes} />
+          <ZoomImage src={images.inAction} alt={project.action.alt} label={labels.zoom} {widths} {sizes} />
           <figcaption>{project.action.caption}</figcaption>
         </figure>
       </div>
@@ -94,7 +97,7 @@ const sizes = '(max-width: 760px) 100vw, (min-width: 1600px) 1408px, (min-width:
         <div class="wrap">
           <h2>{detail.heading}</h2>
           <figure>
-            <Image src={images.details[i]} alt={detail.alt} {widths} {sizes} />
+            <ZoomImage src={images.details[i]} alt={detail.alt} label={labels.zoom} {widths} {sizes} />
             <figcaption>{detail.caption}</figcaption>
           </figure>
         </div>
@@ -105,7 +108,7 @@ const sizes = '(max-width: 760px) 100vw, (min-width: 1600px) 1408px, (min-width:
       <div class="wrap">
         <h2>{labels.results}</h2>
         <figure>
-          <Image src={images.results} alt={project.results.alt} {widths} {sizes} />
+          <ZoomImage src={images.results} alt={project.results.alt} label={labels.zoom} {widths} {sizes} />
           <figcaption>{project.results.caption}</figcaption>
         </figure>
       </div>
@@ -129,6 +132,16 @@ const sizes = '(max-width: 760px) 100vw, (min-width: 1600px) 1408px, (min-width:
           <summary>{labels.technical}</summary>
           <ul><Points items={project.technical} /></ul>
         </details>
+      </div>
+    </section>
+
+    <section class="dark project-end">
+      <div class="wrap">
+        <a class="next-project" href={projectPath(lang, nextName)}>
+          <span>{labels.nextProject}</span>
+          <b>{nextProject.title} →</b>
+        </a>
+        <a class="button" href={`${homePath(lang)}#contact`}>{labels.write}</a>
       </div>
     </section>
   </main>

@@ -2,12 +2,13 @@
 /** Two images of the same size, one above the other. The slider decides how much of the upper one is visible. */
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
+import { fullSizeUrl } from '../lib/images';
 
 interface Props {
   before: ImageMetadata;
   after: ImageMetadata;
   alt: string;
-  labels: { before: string; after: string; slider: string };
+  labels: { before: string; after: string; slider: string; zoom: string };
   widths: number[];
   sizes: string;
 }
@@ -24,6 +25,12 @@ const START = 32; // percent
   <i></i>
   <input type="range" min="0" max="100" value={START} autocomplete="off" aria-label={labels.slider} />
 </div>
+{/* The slider covers the images, so the links to the full size are below them. */}
+<p class="zoom-links">
+  {labels.zoom}:
+  <a class="text-link" href={await fullSizeUrl(before)}>{labels.before}</a>
+  <a class="text-link" href={await fullSizeUrl(after)}>{labels.after}</a>
+</p>
 
 <script>
   for (const slider of document.querySelectorAll<HTMLInputElement>('.comparison input')) {

@@ -111,7 +111,10 @@
       "tools": "Narzędzia",
       "next": "Co dalej",
       "nextLead": "To pomysły. Jeszcze nie powstały.",
-      "technical": "Dla osób technicznych"
+      "technical": "Dla osób technicznych",
+      "zoom": "Powiększ",
+      "nextProject": "Następny projekt",
+      "write": "Napisz do mnie"
     }
   },
   "experience": {
@@ -273,7 +276,8 @@
     "text": "Opisz problem z danymi lub raportami albo rolę, o której chcesz porozmawiać.",
     "cta": "Napisz na LinkedIn",
     "copy": "Kopiuj",
-    "copied": "Skopiowano"
+    "copied": "Skopiowano",
+    "subject": "Kontakt ze strony maciejwochna.pl"
   },
   "footer": {
     "place": "Bydgoszcz",

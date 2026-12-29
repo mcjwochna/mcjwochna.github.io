@@ -326,7 +326,7 @@ test('using the settings by keyboard does not move the page', async ({ page }) =
 test('the CV downloads as a PDF', async ({ page }) => {
   await page.goto('/');
   const download = page.waitForEvent('download');
-  await page.locator('a[download]').click();
+  await page.locator('#experience a[download]').click();
   expect((await download).suggestedFilename()).toBe('Maciej_Wochna_CV.pdf');
 });
 
@@ -359,4 +359,36 @@ test('the menu marks the section being read', async ({ page }) => {
   await page.goto('/');
   await page.locator('#about').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
   await expect(page.locator('.top nav a[aria-current]')).toHaveAttribute('href', '#about');
+});
+
+test('a phone has the CV and the other language in the menu, and phrases large enough for a finger', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/pl/');
+  const heights = await page
+    .locator('.request label')
+    .evaluateAll((all) => all.flatMap((label) => [...label.getClientRects()].map((line) => line.height)));
+  expect(Math.min(...heights)).toBeGreaterThanOrEqual(43.9);
+  await page.locator('.menu summary').click();
+  await expect(page.locator('.menu a[download]')).toBeVisible();
+  await page.locator('.menu a[lang="en"]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});
+
+test('a project page ends with the next project and contact, and its images open in full size', async ({ page, request }) => {
+  await page.goto('/pl/projects/fabric-parallel-notebooks/');
+  await expect(page.locator('.next-project')).toHaveAttribute('href', `/pl/projects/${PROJECTS[0]}/`);
+  await expect(page.locator('.project-end .button')).toHaveAttribute('href', '/pl/#contact');
+  const images = await page.locator('.zoom, .zoom-links a').evaluateAll((all) => all.map((a) => a.getAttribute('href')!));
+  expect(images.length).toBe(4);
+  for (const image of images) expect((await request.get(image)).headers()['content-type']).toContain('image/');
+});
+
+test('the photo grows with the screen', async ({ page }) => {
+  await page.goto('/pl/');
+  const widthAt = async (width: number, height: number) => {
+    await page.setViewportSize({ width, height });
+    return page.locator('.portrait').evaluate((el) => el.getBoundingClientRect().width);
+  };
+  expect(await widthAt(1905, 945)).toBeGreaterThan(430);
+  expect(await widthAt(3440, 1300)).toBeGreaterThan(580);
 });

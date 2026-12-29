@@ -9,12 +9,15 @@ interface Props {
 }
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/portrait.{png,webp,avif,jpg}', { eager: true });
 const photo = Object.values(files)[0]?.default;
+// The same widths as .portrait in sections.css.
+const sizes =
+  '(max-width: 760px) min(230px, 58vw), (max-width: 1080px) 260px, (min-width: 1600px) clamp(423px, 87vh - 375px, 598px), clamp(384px, 87vh - 341px, 544px)';
 if (!photo && process.env.CI) throw new Error('Add src/assets/portrait.png before publishing');
 ---
 
 {
   photo ? (
-    <Image class="portrait" src={photo} alt={NAME} width={640} loading="eager" fetchpriority="high" />
+    <Image class="portrait" src={photo} alt={NAME} widths={[460, 640, 960, 1280]} {sizes} loading="eager" fetchpriority="high" />
   ) : (
     <svg class="portrait" viewBox="0 0 400 460" role="img" aria-label={Astro.props.placeholder}>
       <circle cx="200" cy="140" r="84" />

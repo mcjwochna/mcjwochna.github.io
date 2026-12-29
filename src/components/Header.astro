@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { homePath, NAME, type Lang } from '../lib/site';
+import { CV, homePath, LANG_NAMES, LANGS, NAME, type Lang } from '../lib/site';
 import Settings from './Settings.astro';
 
 interface Props {
@@ -14,6 +14,7 @@ const { lang, t, path } = Astro.props;
 const home = path === homePath ? '' : homePath(lang);
 const { contact, ...sections } = t.nav;
 const links = Object.entries(sections);
+const otherLangs = LANGS.filter((code) => code !== lang);
 ---
 
 <header class="dark bar">
@@ -25,6 +26,8 @@ const links = Object.entries(sections);
       <summary>{t.menu}</summary>
       <div>
         {links.map(([id, label]) => <a href={`${home}#${id}`}>{label}</a>)}
+        <a href={CV} download>{t.experience.cv}</a>
+        {otherLangs.map((code) => <a class="language" href={path(code)} hreflang={code} lang={code}>{LANG_NAMES[code]}</a>)}
       </div>
     </details>
     <Settings lang={lang} settings={t.settings} path={path} />
