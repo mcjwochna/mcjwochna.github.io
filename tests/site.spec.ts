@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 const WIDTHS = [320, 360, 390, 768, 1024, 1181, 1440, 1600, 1905, 2560];
-const PROJECTS = ['power-bi-group-finance', 'fabric-parallel-notebooks', 'fabric-file-loader'];
+const PROJECTS = ['power-bi-group-finance', 'clear-ai-writing', 'fabric-file-loader', 'fabric-parallel-notebooks'];
 const HOME_PAGES = [
   { path: '/', lang: 'en' },
   { path: '/pl/', lang: 'pl' },

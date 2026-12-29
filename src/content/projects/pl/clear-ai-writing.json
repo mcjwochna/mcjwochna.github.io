@@ -1,0 +1,105 @@
+{
+  "title": "Jeden tekst, jedno znaczenie",
+  "summary": "Skill do Claude Code, który przepisuje instrukcje dla AI tak, by dało się je zrozumieć tylko w jeden sposób, i pokazuje autorowi, co nadal jest niejasne.",
+  "cover": "Polecenie „Usuń stare logi” ma dwa możliwe znaczenia, a skill pokazuje oba",
+  "stack": [
+    "Claude Code",
+    "Python",
+    "Prompt engineering",
+    "Automatyczne testy AI"
+  ],
+  "comparison": {
+    "alt": "Przed: komunikat o błędzie w jednym długim zdaniu z czterema niejasnymi zwrotami. Po: ten sam komunikat w trzech krótkich zdaniach.",
+    "caption": "Przed: jedno zdanie, 32 słowa. Po: trzy krótkie zdania i te same fakty. Słowo „may” (może) zostaje, bo przyczyna nie jest pewna. Ilustracja, przykład fikcyjny."
+  },
+  "problem": [
+    "Agent AI traktuje instrukcje dosłownie. Gdy zdanie ma dwa znaczenia, często wybiera jedno i nic o tym nie mówi.",
+    "„Usuń stare logi” brzmi jasno. Ale które logi są stare? Starsze niż ustalony wiek czy te z poprzedniego uruchomienia? Człowiek zapyta. Agent może po prostu usunąć."
+  ],
+  "solution": {
+    "paragraphs": [
+      "Wpisujesz `/clear-ai-writing` i wklejasz tekst: prompt, opis narzędzia, komunikat o błędzie albo listę kroków. Dostajesz wersję z krótkimi zdaniami i prostymi słowami.",
+      "Skill łączy dwa rodzaje kontroli. Skrypt w Pythonie znajduje to, co da się opisać regułą. Model sprawdza to, co trzeba zrozumieć:"
+    ],
+    "points": [
+      {
+        "name": "Zachowuje sens.",
+        "text": "Fakty, liczby i warunki zostają. Przypuszczenie nie zmienia się w fakt."
+      },
+      {
+        "name": "Pokazuje sprzeczności.",
+        "text": "Gdy dwa polecenia się wykluczają, cytuje oba."
+      },
+      {
+        "name": "Pokazuje niejasne słowa.",
+        "text": "Podaje możliwe znaczenia i nie zgaduje."
+      },
+      {
+        "name": "Decyduje autor.",
+        "text": "Skill nie wybiera za Ciebie."
+      }
+    ]
+  },
+  "action": {
+    "alt": "Po lewej instrukcja dla agenta AI. Po prawej wynik skilla: jasny tekst, jedna sprzeczność i jedno niejasne słowo. Poniżej trzy korzyści: jasne instrukcje, problemy znalezione wcześnie, decyzja należy do Ciebie.",
+    "caption": "Wklejasz instrukcję i dostajesz jasny tekst. Widzisz też, co agent mógłby zrozumieć źle, zanim narobi szkód: dwie reguły, które się wykluczają, i słowo „old” (stare). Ilustracja, przykład fikcyjny."
+  },
+  "results": {
+    "alt": "Tabela z ośmioma przypadkami testowymi i trzema rundami. Wszystkie 24 uruchomienia zaliczone.",
+    "caption": "Osiem fikcyjnych przypadków, trzy rundy, 24 z 24 uruchomień zaliczone. Moje testy z modelem Claude Sonnet, 27 grudnia 2026. Testy sprawdzają formę odpowiedzi, a nie jej pełny sens."
+  },
+  "tools": [
+    {
+      "name": "Skill do Claude Code",
+      "text": "Instrukcje w Markdown, które model czyta tylko wtedy, gdy są potrzebne"
+    },
+    {
+      "name": "Python",
+      "text": "Uruchamia kontrolę tekstu. Nie wymaga pakietów ani sieci"
+    },
+    {
+      "name": "Simplified Technical English",
+      "text": "Źródło reguł. To uproszczony angielski z instrukcji obsługi technicznej samolotów"
+    },
+    {
+      "name": "Automatyczne testy AI (evals)",
+      "text": "Uruchamiają skill na tekstach testowych z prawdziwym modelem i oceniają każdą odpowiedź"
+    }
+  ],
+  "next": [
+    {
+      "name": "Test znaczenia.",
+      "text": "Kontrola, która porównuje fakty przed zmianą i po niej."
+    },
+    {
+      "name": "Porównanie bez skilla.",
+      "text": "Te same teksty bez skilla i pomiar różnicy."
+    },
+    {
+      "name": "Kontrola całych folderów.",
+      "text": "Szukanie sprzeczności między instrukcjami w różnych plikach."
+    }
+  ],
+  "technical": [
+    {
+      "name": "Dlaczego skrypt i model?",
+      "text": "Skrypt za każdym razem daje ten sam wynik i nic nie kosztuje. Nie zauważy jednak sprzeczności między dwoma poprawnymi zdaniami, więc tę część robi model."
+    },
+    {
+      "name": "Co jest moje:",
+      "text": "tryb wyjaśniania, automatyczny wybór trybu, wykrywanie sprzeczności i niejasnych słów, kształt wyniku dla każdego typu tekstu, dodatkowe reguły w skrypcie, przykłady i testy."
+    },
+    {
+      "name": "Na czym budowałem:",
+      "text": "skrypt, pierwsza wersja tabel z regułami i dwa tryby przepisywania pochodzą z projektu open source `asd-ste100-skill`, którego autorem jest Dustin Yuchen Teng (licencja MIT)."
+    },
+    {
+      "name": "Jak działają testy:",
+      "text": "każdy przypadek działa w tymczasowym projekcie, w którym jest tylko ten skill. Skrypt sprawdza wymagane i zakazane zwroty oraz układ, a potem uruchamia kontrolę tekstu na odpowiedzi."
+    },
+    {
+      "name": "Ograniczenia:",
+      "text": "reguły działają tylko dla języka angielskiego. To nie jest certyfikowane narzędzie ASD-STE100. Odpowiedzi modelu różnią się między uruchomieniami, więc Twój wynik może być inny."
+    }
+  ]
+}

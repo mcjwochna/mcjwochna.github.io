@@ -18,6 +18,11 @@ import reportQueries from '../assets/projects/report-queries.jpeg';
 import reportResults from '../assets/projects/report-results.jpeg';
 import reportSources from '../assets/projects/report-sources.jpeg';
 import reportStructure from '../assets/projects/report-structure.jpeg';
+import writingAfter from '../assets/projects/writing-after.jpeg';
+import writingBefore from '../assets/projects/writing-before.jpeg';
+import writingCover from '../assets/projects/writing-cover.jpeg';
+import writingInAction from '../assets/projects/writing-in-action.jpeg';
+import writingResults from '../assets/projects/writing-results.jpeg';
 import { homePath, type Lang } from './site';
 
 /** Images of each project, in the order of the home page. The name is also the page address and the GitHub repository. */
@@ -30,13 +35,13 @@ export const PROJECTS = {
     details: [reportSources, reportQueries, reportStructure, reportBudget, reportChecks],
     results: reportResults,
   },
-  'fabric-parallel-notebooks': {
-    cover: parallelCover,
-    before: parallelBefore,
-    after: parallelAfter,
-    inAction: parallelInAction,
+  'clear-ai-writing': {
+    cover: writingCover,
+    before: writingBefore,
+    after: writingAfter,
+    inAction: writingInAction,
     details: [],
-    results: parallelResults,
+    results: writingResults,
   },
   'fabric-file-loader': {
     cover: loaderCover,
@@ -45,6 +50,14 @@ export const PROJECTS = {
     inAction: loaderInAction,
     details: [],
     results: loaderResults,
+  },
+  'fabric-parallel-notebooks': {
+    cover: parallelCover,
+    before: parallelBefore,
+    after: parallelAfter,
+    inAction: parallelInAction,
+    details: [],
+    results: parallelResults,
   },
 };
 export type ProjectName = keyof typeof PROJECTS;

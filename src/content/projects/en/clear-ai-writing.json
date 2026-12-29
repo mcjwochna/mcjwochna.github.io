@@ -1,0 +1,105 @@
+{
+  "title": "One text, one meaning",
+  "summary": "A Claude Code skill that rewrites instructions for AI so that they can be read in only one way, and shows the author what is still unclear.",
+  "cover": "The instruction “Delete the old logs” has two possible meanings, and the skill shows both",
+  "stack": [
+    "Claude Code",
+    "Python",
+    "Prompt engineering",
+    "Automated evals"
+  ],
+  "comparison": {
+    "alt": "Before: an error message in one long sentence with four unclear phrases. After: the same message in three short sentences.",
+    "caption": "Before: one sentence of 32 words. After: three short sentences with the same facts. The word “may” stays, because the cause is not certain. Illustration, fictional example."
+  },
+  "problem": [
+    "An AI agent follows instructions literally. If a sentence has two meanings, the agent often picks one and does not tell you.",
+    "“Delete the old logs” looks clear. But which logs are old? Those older than a set age, or those from a previous run? A person asks. An agent may simply delete."
+  ],
+  "solution": {
+    "paragraphs": [
+      "You type `/clear-ai-writing` and paste a text: a prompt, a tool description, an error message or a list of steps. You get back a version with short sentences and plain words.",
+      "The skill joins two kinds of checks. A Python script finds what a rule can find. The model checks what needs understanding:"
+    ],
+    "points": [
+      {
+        "name": "It keeps the meaning.",
+        "text": "Facts, numbers and conditions stay. A guess does not become a fact."
+      },
+      {
+        "name": "It shows conflicts.",
+        "text": "If two instructions exclude each other, it quotes both."
+      },
+      {
+        "name": "It shows unclear words.",
+        "text": "It lists the possible meanings and does not guess."
+      },
+      {
+        "name": "The author decides.",
+        "text": "The skill does not make the choice for you."
+      }
+    ]
+  },
+  "action": {
+    "alt": "On the left, an instruction for an AI agent. On the right, the result of the skill: clear text, one conflict and one unclear word. Below, three gains: clear instructions, problems found early, you decide.",
+    "caption": "You paste an instruction and get clear text. You also see what an agent could understand wrongly, before it does any damage: two rules that exclude each other and the word “old”. Illustration, fictional example."
+  },
+  "results": {
+    "alt": "Table with eight test cases and three rounds. All 24 runs passed.",
+    "caption": "Eight fictional cases, three rounds, 24 of 24 runs passed. My tests with Claude Sonnet, 27 December 2026. The tests check the form of the answer, not its full meaning."
+  },
+  "tools": [
+    {
+      "name": "Claude Code skill",
+      "text": "Instructions in Markdown that the model reads only when it needs them"
+    },
+    {
+      "name": "Python",
+      "text": "Runs the text checker. It needs no packages and no network"
+    },
+    {
+      "name": "Simplified Technical English",
+      "text": "The source of the rules. This controlled language comes from aircraft maintenance manuals"
+    },
+    {
+      "name": "Automated evals",
+      "text": "Run the skill on test texts with a real model and grade each answer"
+    }
+  ],
+  "next": [
+    {
+      "name": "Test the meaning.",
+      "text": "Add checks that compare the facts before and after the change."
+    },
+    {
+      "name": "Compare with no skill.",
+      "text": "Run the same texts without the skill and measure the difference."
+    },
+    {
+      "name": "Check whole folders.",
+      "text": "Find conflicts between instructions that are in different files."
+    }
+  ],
+  "technical": [
+    {
+      "name": "Why a script and a model?",
+      "text": "The script gives the same result each time and costs nothing. It cannot see a conflict between two correct sentences, so the model does that part."
+    },
+    {
+      "name": "What is mine:",
+      "text": "the explain mode, the automatic choice of a mode, the check for conflicts and unclear words, output shapes for each type of text, more rules in the script, the examples and the evals."
+    },
+    {
+      "name": "What I built on:",
+      "text": "the script, the first rule tables and two rewrite modes come from the open-source project `asd-ste100-skill` by Dustin Yuchen Teng (MIT license)."
+    },
+    {
+      "name": "How the evals work:",
+      "text": "each case runs in a temporary project that contains only this skill. A script checks required and forbidden phrases, the layout, and runs the text checker on the answer."
+    },
+    {
+      "name": "Limits:",
+      "text": "the rules work for English only. This is not certified ASD-STE100. The answers of a model change between runs, so your result can differ."
+    }
+  ]
+}

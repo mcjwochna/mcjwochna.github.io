@@ -93,7 +93,7 @@
   },
   "projects": {
     "heading": "Projects",
-    "lead": "Three open-source projects: a Power BI report and two tools for Microsoft Fabric. The data is fictional.",
+    "lead": "Four open-source projects: a Power BI report, two tools for Microsoft Fabric and a skill for Claude Code. The data is fictional.",
     "view": "View project",
     "note": "Example data.",
     "page": {
