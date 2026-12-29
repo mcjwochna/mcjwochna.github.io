@@ -1,0 +1,150 @@
+{
+  "title": "Zamiast chaosu w arkuszu jeden czytelny raport",
+  "summary": "Raport Power BI, który łączy cztery źródła danych, pokazuje jeden rachunek wyników grupy spółek i porównuje go z rokiem poprzednim oraz budżetem.",
+  "cover": "Raport finansowy z czterema wskaźnikami, skróconym rachunkiem wyników i czterema wykresami",
+  "stack": [
+    "Power BI",
+    "DAX",
+    "Power Query",
+    "TMDL",
+    "Python"
+  ],
+  "comparison": {
+    "alt": "Przed: przeładowany arkusz z wieloma kolorami i błędami. Po: raport finansowy z czterema wskaźnikami, skróconym rachunkiem wyników i czterema wykresami.",
+    "caption": "Przed: jeden arkusz wypełniany ręcznie. Po: ta sama firma i ten sam rok w raporcie. Firma fikcyjna, dane syntetyczne."
+  },
+  "problem": [
+    "Firma jest fikcyjna, dane syntetyczne, ale problemy prawdziwe. Takie sprawy rozwiązuję w swojej pracy.",
+    "Wyobraź sobie grupę trzech spółek, która sprzedaje sprzęt outdoorowy. Co miesiąc ktoś przepisuje liczby z czterech systemów do jednego arkusza. Arkusz ma 47 kolumn, dwie waluty i dopiski w rodzaju „ask accounting!”.",
+    "Nikt nie wie na pewno, która wersja jest poprawna. W tym przykładzie arkusz dodaje funty do euro i liczy dwie faktury podwójnie. Roczna EBITDA różni się przez to o około 34 tys. euro, a w arkuszu nic na to nie wskazuje."
+  ],
+  "solution": {
+    "paragraphs": [
+      "Zbudowałem jeden model semantyczny i raport, który z niego korzysta. Model czyta wszystkie cztery źródła, przelicza każdą kwotę po kursie z jej miesiąca i umieszcza ją we właściwym wierszu rachunku wyników.",
+      "Odbiorca wybiera rok, miesiąc, spółkę i walutę. Pierwsza strona odpowiada na główne pytanie: jak nam idzie i co się zmieniło od zeszłego roku?"
+    ],
+    "points": [
+      {
+        "name": "Cztery źródła, jeden model.",
+        "text": "Pozycje zamówień z BigQuery, faktury dostawców z Airtable, pliki zamknięcia miesiąca z SharePointa, budżet i kursy walut z Google Sheets."
+      },
+      {
+        "name": "Jedno obliczenie dla każdego wiersza.",
+        "text": "Układ rachunku jest tabelą. Nowy wiersz kosztów to nowa linia w tej tabeli, a nie nowa miara."
+      },
+      {
+        "name": "Błędy widać od razu.",
+        "text": "Osobna strona pokazuje rekordy do poprawy, ich źródło i następny krok. Nie ma jej w menu, otwiera ją jeden przycisk."
+      },
+      {
+        "name": "Jeden zapis na każdej stronie.",
+        "text": "Raport trzyma się zasad IBCS: AC to wykonanie, PY to rok poprzedni, BU to budżet. Zielony i czerwony widać tylko przy różnicach: zielony to lepiej, czerwony to gorzej."
+      },
+      {
+        "name": "Łatwo coś znaleźć.",
+        "text": "Miary i kolumny są w numerowanych folderach i podfolderach. Każda tabela i miara ma opis."
+      }
+    ]
+  },
+  "action": {
+    "alt": "Rachunek wyników po miesiącach z sekcjami, wierszami i sumami. Różnice względem roku poprzedniego są zielone lub czerwone.",
+    "caption": "Pełny rachunek wyników po miesiącach. Wszystkie wiersze mieszczą się na jednym ekranie. Firma fikcyjna, dane syntetyczne."
+  },
+  "details": [
+    {
+      "heading": "Od źródeł do raportu",
+      "alt": "Ilustracja: cztery źródła danych prowadzą przez jeden model do raportu.",
+      "caption": "Droga danych: od czterech systemów do jednego raportu. Ilustracja, dane przykładowe."
+    },
+    {
+      "heading": "Foldery w kolejności danych",
+      "alt": "Ilustracja: trzy foldery zapytań. W folderze źródeł są cztery systemy: BigQuery, Airtable, SharePoint i Google Sheets. Obok jest sześć tabel faktów i pięć tabel wymiarów.",
+      "caption": "Zapytania w Power Query są ułożone tak, jak płyną dane: źródła, tabele faktów, tabele wymiarów. Każde źródło ma swój podfolder. Ilustracja, dane przykładowe."
+    },
+    {
+      "heading": "Budowa modelu",
+      "alt": "Ilustracja: tabela rachunku wyników w środku, wspólne tabele wokół niej, foldery z boku.",
+      "caption": "Budowa modelu: wspólne tabele, foldery miar i opis każdej miary. Tabela Currency nazywa się w modelu Reporting Currency. Ilustracja, dane przykładowe."
+    },
+    {
+      "heading": "Budżet",
+      "alt": "Strona budżetu: cztery wskaźniki z różnicą względem budżetu, tabela wykonania i budżetu, wykres po miesiącach i wykres różnic.",
+      "caption": "Wykonanie i budżet. Obrys pokazuje plan, także dla miesiąca, który nie jest jeszcze zamknięty. Firma fikcyjna, dane syntetyczne."
+    },
+    {
+      "heading": "Kontrola danych",
+      "alt": "Strona kontroli danych: 31 rekordów do poprawy, wykres według rodzaju błędu i lista z następnymi krokami.",
+      "caption": "Strona kontroli danych. Celowo wstawiłem do danych 31 błędów, a strona znajduje wszystkie. Firma fikcyjna, dane syntetyczne."
+    }
+  ],
+  "results": {
+    "alt": "Wykres słupkowy. Rachunek wyników po miesiącach: 68,7 sekundy w pierwszej wersji, 0,08 sekundy po zmianie.",
+    "caption": "Ta sama tabela i te same liczby: 68,7 s przed zmianą, 0,08 s po zmianie. Moje testy w Power BI Desktop na jednym laptopie, 28 grudnia 2026. Dane syntetyczne, pusty cache, mediana z trzech przebiegów."
+  },
+  "tools": [
+    {
+      "name": "Power Query",
+      "text": "Czyta cztery źródła, czyści dane i odrzuca błędne rekordy"
+    },
+    {
+      "name": "Model semantyczny",
+      "text": "Schemat gwiazdy ze wspólnymi wymiarami, folderami i opisami"
+    },
+    {
+      "name": "DAX",
+      "text": "Liczy rachunek wyników, rok poprzedni, budżet i kontrole danych"
+    },
+    {
+      "name": "Raport Power BI",
+      "text": "Tylko wbudowane wizualizacje, więc raport zmieni każdy autor"
+    },
+    {
+      "name": "TMDL i PBIR",
+      "text": "Zapisują model i raport jako pliki tekstowe, które można porównać w Git"
+    },
+    {
+      "name": "Python",
+      "text": "Tworzy dane syntetyczne i liczy wyniki drugi raz, bez Power BI"
+    }
+  ],
+  "next": [
+    {
+      "name": "Ładowanie tylko nowych danych.",
+      "text": "Odświeżać ostatnie miesiące zamiast wszystkich pozycji zamówień."
+    },
+    {
+      "name": "Kontrola bliżej źródła.",
+      "text": "Właściciel faktury widzi błąd jeszcze tego samego dnia."
+    },
+    {
+      "name": "Reguły dostępu.",
+      "text": "Każdy menedżer widzi tylko swoją spółkę."
+    }
+  ],
+  "technical": [
+    {
+      "name": "Dlaczego pierwsza wersja była wolna?",
+      "text": "Miała osobną miarę dla każdego wiersza. Każda miara przechodziła przez pozycje zamówień i przy każdej z nich szukała kursu waluty. Każda suma powtarzała tę samą pracę."
+    },
+    {
+      "name": "Co zmieniłem?",
+      "text": "Przygotowana tabela przechowuje sumy według miesiąca, spółki, wiersza i waluty. Model liczy ją raz, przy odświeżaniu. Czyta ją jedna miara, a suma to po prostu wszystkie wiersze powyżej."
+    },
+    {
+      "name": "Skąd wiem, że liczby są te same?",
+      "text": "Porównałem obie wersje dla każdego roku, miesiąca, spółki, wiersza i waluty: 7584 wartości, zero różnic. Skrypt w Pythonie zsumował też pliki źródłowe bez Power BI: 2003 sumy, zero różnic."
+    },
+    {
+      "name": "Koszt tej decyzji:",
+      "text": "przygotowana tabela działa tylko z filtrami, dla których powstała: data, spółka i waluta. Sprzedaż według produktów nadal czyta pozycje zamówień, ale szuka kursu raz na miesiąc i walutę."
+    },
+    {
+      "name": "Warunki testu:",
+      "text": "749 250 pozycji zamówień, jedno zapytanie w układzie strony z rachunkiem wyników. To czas jednego zapytania na moim laptopie, a nie czas ładowania strony w usłudze Power BI."
+    },
+    {
+      "name": "Źródła są symulowane.",
+      "text": "Projekt czyta lokalne pliki o takim samym układzie jak eksport z BigQuery, API Airtable, folder SharePointa i Google Sheets. Przy prawdziwych systemach zmieniają się tylko zapytania źródłowe, a reszta zostaje."
+    }
+  ]
+}

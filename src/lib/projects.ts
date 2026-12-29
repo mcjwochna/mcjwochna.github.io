@@ -8,15 +8,34 @@ import parallelBefore from '../assets/projects/parallel-before.jpeg';
 import parallelCover from '../assets/projects/parallel-cover.jpeg';
 import parallelInAction from '../assets/projects/parallel-in-action.jpeg';
 import parallelResults from '../assets/projects/parallel-results.png';
+import reportAfter from '../assets/projects/report-after.png';
+import reportBefore from '../assets/projects/report-before.png';
+import reportBudget from '../assets/projects/report-budget.png';
+import reportChecks from '../assets/projects/report-checks.png';
+import reportCover from '../assets/projects/report-cover.png';
+import reportInAction from '../assets/projects/report-in-action.png';
+import reportQueries from '../assets/projects/report-queries.jpeg';
+import reportResults from '../assets/projects/report-results.jpeg';
+import reportSources from '../assets/projects/report-sources.jpeg';
+import reportStructure from '../assets/projects/report-structure.jpeg';
 import { homePath, type Lang } from './site';
 
 /** Images of each project, in the order of the home page. The name is also the page address and the GitHub repository. */
 export const PROJECTS = {
+  'power-bi-group-finance': {
+    cover: reportCover,
+    before: reportBefore,
+    after: reportAfter,
+    inAction: reportInAction,
+    details: [reportSources, reportQueries, reportStructure, reportBudget, reportChecks],
+    results: reportResults,
+  },
   'fabric-parallel-notebooks': {
     cover: parallelCover,
     before: parallelBefore,
     after: parallelAfter,
     inAction: parallelInAction,
+    details: [],
     results: parallelResults,
   },
   'fabric-file-loader': {
@@ -24,6 +43,7 @@ export const PROJECTS = {
     before: loaderBefore,
     after: loaderAfter,
     inAction: loaderInAction,
+    details: [],
     results: loaderResults,
   },
 };

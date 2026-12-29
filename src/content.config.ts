@@ -107,6 +107,8 @@ const projects = defineCollection({
     problem: z.array(text),
     solution: z.strictObject({ paragraphs: z.array(text), points: z.array(point) }),
     action: image,
+    /** More images with their own headings. The files are in src/lib/projects.ts, in the same order. */
+    details: z.array(image.extend({ heading: text })).default([]),
     results: image,
     tools: z.array(named),
     next: z.array(point),

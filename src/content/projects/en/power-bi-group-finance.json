@@ -1,0 +1,150 @@
+{
+  "title": "From a crowded spreadsheet to one clear report",
+  "summary": "A Power BI report that joins four data sources, shows one income statement for a group of companies and compares it with the prior year and the budget.",
+  "cover": "Finance report with four key numbers, a short income statement and four charts",
+  "stack": [
+    "Power BI",
+    "DAX",
+    "Power Query",
+    "TMDL",
+    "Python"
+  ],
+  "comparison": {
+    "alt": "Before: a crowded spreadsheet with many colours and errors. After: a finance report with four key numbers, a short income statement and four charts.",
+    "caption": "Before: one sheet that a person fills in by hand. After: the same company and the same year in the report. Fictional company, synthetic data."
+  },
+  "problem": [
+    "The company is fictional and the data is synthetic, but the problems are real. I solve problems like these in my work.",
+    "Imagine a group of three companies that sells outdoor equipment. Each month somebody copies numbers from four systems into one sheet. The sheet has 47 columns, two currencies and notes such as “ask accounting!”.",
+    "Nobody is sure which version is correct. In this example the sheet adds pounds to euros and counts two invoices twice. The yearly EBITDA is wrong by about 34,000 euros, and nothing in the sheet shows it."
+  ],
+  "solution": {
+    "paragraphs": [
+      "I built one semantic model and one report on top of it. The model reads all four sources, converts each amount with the rate of its month and puts it in the right row of the income statement.",
+      "The reader picks the year, month, company and currency. The first page answers the main question: how are we doing, and what changed since last year?"
+    ],
+    "points": [
+      {
+        "name": "Four sources, one model.",
+        "text": "Order lines from BigQuery, supplier invoices from Airtable, month-end workbooks from SharePoint, budget and exchange rates from Google Sheets."
+      },
+      {
+        "name": "One calculation for every row.",
+        "text": "The layout of the statement is a table. A new cost row needs a new line in that table, not a new measure."
+      },
+      {
+        "name": "Errors are visible.",
+        "text": "A separate page lists the records to correct, their source and the next step. It is hidden from the menu and opens with one button."
+      },
+      {
+        "name": "One notation on every page.",
+        "text": "The report follows IBCS: AC is actual, PY is the prior year, BU is the budget. Green and red appear only on differences: green is better, red is worse."
+      },
+      {
+        "name": "Easy to find things.",
+        "text": "Measures and columns are in numbered folders and subfolders. Every table and measure has a description."
+      }
+    ]
+  },
+  "action": {
+    "alt": "Income statement by month with sections, rows and subtotals. Differences against the prior year are green or red.",
+    "caption": "The full income statement by month. All rows fit on one screen. Fictional company, synthetic data."
+  },
+  "details": [
+    {
+      "heading": "From the sources to the report",
+      "alt": "Illustration: four data sources lead through one model to a report.",
+      "caption": "The way of the data: from four systems to one report. Illustration, example data."
+    },
+    {
+      "heading": "Folders that follow the data",
+      "alt": "Illustration: three query folders. The sources folder has four systems: BigQuery, Airtable, SharePoint and Google Sheets. Next to it are six fact tables and five dimension tables.",
+      "caption": "The queries in Power Query follow the way of the data: sources, fact tables, dimension tables. Each source has its own subfolder. Illustration, example data."
+    },
+    {
+      "heading": "How the model is organised",
+      "alt": "Illustration: the income statement table in the centre, shared tables around it, folders on the side.",
+      "caption": "The structure of the model: shared tables, measure folders and a description of each measure. The Currency table is called Reporting Currency in the model. Illustration, example data."
+    },
+    {
+      "heading": "Budget",
+      "alt": "Budget page: four key numbers with the difference to the budget, a table of actual and budget, a chart by month and a chart of the differences.",
+      "caption": "Actual and budget. The outline shows the plan, also for the month that is not closed yet. Fictional company, synthetic data."
+    },
+    {
+      "heading": "Data checks",
+      "alt": "Data checks page with 31 records to correct, a bar chart by check and a list with the next steps.",
+      "caption": "The data checks page. I put 31 mistakes in the sample data on purpose, and the page finds all of them. Fictional company, synthetic data."
+    }
+  ],
+  "results": {
+    "alt": "Bar chart. Income statement by month: 68.7 seconds in the first version, 0.08 seconds after the change.",
+    "caption": "The same table and the same numbers: 68.7 seconds before, 0.08 seconds after. My tests in Power BI Desktop on one laptop, 28 December 2026. Synthetic data, empty cache, median of three runs."
+  },
+  "tools": [
+    {
+      "name": "Power Query",
+      "text": "Reads the four sources, cleans the data and rejects wrong records"
+    },
+    {
+      "name": "Semantic model",
+      "text": "Star schema with shared dimensions, folders and descriptions"
+    },
+    {
+      "name": "DAX",
+      "text": "Calculates the statement, prior year, budget and data checks"
+    },
+    {
+      "name": "Power BI report",
+      "text": "Only built-in visuals, so any author can change the report"
+    },
+    {
+      "name": "TMDL and PBIR",
+      "text": "Keep the model and the report as text files that you can compare in Git"
+    },
+    {
+      "name": "Python",
+      "text": "Creates the synthetic data and adds up the results again, without Power BI"
+    }
+  ],
+  "next": [
+    {
+      "name": "Load only new data.",
+      "text": "Refresh the last months instead of all order lines."
+    },
+    {
+      "name": "Move the checks closer to the source.",
+      "text": "The owner of an invoice sees the mistake on the same day."
+    },
+    {
+      "name": "Add access rules.",
+      "text": "Each manager sees only their own company."
+    }
+  ],
+  "technical": [
+    {
+      "name": "Why was the first version slow?",
+      "text": "It had one measure for each row. Each measure went through the order lines and looked up the exchange rate line by line. Every subtotal did the same work again."
+    },
+    {
+      "name": "What did I change?",
+      "text": "A prepared table holds the totals by month, company, row and currency. The model calculates it once, during the refresh. One measure reads it, and a subtotal is the sum of all rows above it."
+    },
+    {
+      "name": "How do I know that the numbers are the same?",
+      "text": "I compared both versions for every year, month, company, row and currency: 7,584 values, no differences. A Python script also added up the source files without Power BI: 2,003 totals, no differences."
+    },
+    {
+      "name": "The trade-off:",
+      "text": "the prepared table works only with the filters it was made for: date, company and currency. Sales by product still read the order lines, but they look up the rate once per month and currency."
+    },
+    {
+      "name": "Test conditions:",
+      "text": "749,250 order lines, one query with the layout of the income statement page. This is the time of one query on my laptop, not the loading time of a page in the Power BI service."
+    },
+    {
+      "name": "The sources are simulated.",
+      "text": "The project reads local files with the same shape as an export from BigQuery, the Airtable API, a SharePoint folder and Google Sheets. With real systems, only the source queries change and the rest stays."
+    }
+  ]
+}

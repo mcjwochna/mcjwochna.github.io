@@ -93,9 +93,9 @@
   },
   "projects": {
     "heading": "Projects",
-    "lead": "Two open-source tools I built for Microsoft Fabric. The data is fictional.",
+    "lead": "Three open-source projects: a Power BI report and two tools for Microsoft Fabric. The data is fictional.",
     "view": "View project",
-    "note": "Illustrations, example data.",
+    "note": "Example data.",
     "page": {
       "code": "Read the code on GitHub",
       "comparison": "Before and after",

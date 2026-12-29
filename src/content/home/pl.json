@@ -93,9 +93,9 @@
   },
   "projects": {
     "heading": "Projekty",
-    "lead": "Dwa własne narzędzia open source do Microsoft Fabric. Dane są fikcyjne.",
+    "lead": "Trzy własne projekty open source: raport Power BI i dwa narzędzia do Microsoft Fabric. Dane są fikcyjne.",
     "view": "Zobacz projekt",
-    "note": "Ilustracje, dane przykładowe.",
+    "note": "Dane przykładowe.",
     "page": {
       "code": "Zobacz kod na GitHubie",
       "comparison": "Przed i po",
