@@ -41,6 +41,10 @@
         "text": "Raport trzyma się zasad IBCS: AC to wykonanie, PY to rok poprzedni, BU to budżet. Zielony i czerwony widać tylko przy różnicach: zielony to lepiej, czerwony to gorzej."
       },
       {
+        "name": "Ponownie ładują się tylko ostatnie miesiące.",
+        "text": "Odświeżanie czyta pozycje zamówień z bieżącego miesiąca i trzech poprzednich. Starsze miesiące zostają w modelu."
+      },
+      {
         "name": "Łatwo coś znaleźć.",
         "text": "Miary i kolumny są w numerowanych folderach i podfolderach. Każda tabela i miara ma opis."
       }
@@ -109,8 +113,8 @@
   ],
   "next": [
     {
-      "name": "Ładowanie tylko nowych danych.",
-      "text": "Odświeżać ostatnie miesiące zamiast wszystkich pozycji zamówień."
+      "name": "Ładowanie przyrostowe w usłudze Power BI.",
+      "text": "Na razie sprawdziłem je na symulacji w Power BI Desktop."
     },
     {
       "name": "Kontrola bliżej źródła.",
@@ -133,6 +137,14 @@
     {
       "name": "Skąd wiem, że liczby są te same?",
       "text": "Porównałem obie wersje dla każdego roku, miesiąca, spółki, wiersza i waluty: 7584 wartości, zero różnic. Skrypt w Pythonie zsumował też pliki źródłowe bez Power BI: 2003 sumy, zero różnic."
+    },
+    {
+      "name": "Jak działa ładowanie przyrostowe?",
+      "text": "Pozycje zamówień są podzielone na okresy. Po dodaniu listopada model wczytał 4 z 35 plików miesięcznych: 92 084 wiersze zamiast 749 250, w 1,7 sekundy zamiast 8,2. Sumy według miesiąca i spółki były takie same. Moja symulacja w Power BI Desktop na jednym laptopie, 29 grudnia 2026, mediana z pięciu przebiegów."
+    },
+    {
+      "name": "Czego nie obejmuje?",
+      "text": "Korekta starsza niż trzy miesiące wymaga pełnego ładowania. Pozostałe tabele są małe i zawsze ładują się w całości, a przygotowane sumy przeliczają się przy każdym odświeżeniu."
     },
     {
       "name": "Koszt tej decyzji:",

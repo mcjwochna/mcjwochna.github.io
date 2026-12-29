@@ -41,6 +41,10 @@
         "text": "The report follows IBCS: AC is actual, PY is the prior year, BU is the budget. Green and red appear only on differences: green is better, red is worse."
       },
       {
+        "name": "Only recent months are loaded again.",
+        "text": "A refresh reads the order lines of the current month and the three before it. Older months stay in the model."
+      },
+      {
         "name": "Easy to find things.",
         "text": "Measures and columns are in numbered folders and subfolders. Every table and measure has a description."
       }
@@ -109,8 +113,8 @@
   ],
   "next": [
     {
-      "name": "Load only new data.",
-      "text": "Refresh the last months instead of all order lines."
+      "name": "Run the incremental refresh in the Power BI service.",
+      "text": "So far I have simulated it in Power BI Desktop."
     },
     {
       "name": "Move the checks closer to the source.",
@@ -133,6 +137,14 @@
     {
       "name": "How do I know that the numbers are the same?",
       "text": "I compared both versions for every year, month, company, row and currency: 7,584 values, no differences. A Python script also added up the source files without Power BI: 2,003 totals, no differences."
+    },
+    {
+      "name": "How does the incremental refresh work?",
+      "text": "The order lines are split into periods. When I added November, the model loaded 4 of 35 monthly files: 92,084 rows instead of 749,250, in 1.7 seconds instead of 8.2. The totals by month and company were the same. My simulation in Power BI Desktop on one laptop, 29 December 2026, median of five runs."
+    },
+    {
+      "name": "What does it not cover?",
+      "text": "A correction older than three months needs a full load. The other tables are small and always load in full, and the prepared totals are calculated again at each refresh."
     },
     {
       "name": "The trade-off:",
