@@ -39,7 +39,7 @@ const sizes = '(max-width: 760px) 100vw, (min-width: 1600px) 1408px, (min-width:
 ---
 
 <Layout lang={lang} title={`${texts.title} – ${NAME}`}>
-  <Seo slot="head" lang={lang} title={texts.title} description={texts.summary} path={path} />
+  <Seo slot="head" lang={lang} title={texts.title} description={texts.summary} path={path} cover={images.cover} />
   <a class="skip" href="#main">{t.skip}</a>
   <Header lang={lang} t={t} path={path} />
 

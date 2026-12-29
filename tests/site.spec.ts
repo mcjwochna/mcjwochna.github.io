@@ -392,3 +392,42 @@ test('the photo grows with the screen', async ({ page }) => {
   expect(await widthAt(1905, 945)).toBeGreaterThan(430);
   expect(await widthAt(3440, 1300)).toBeGreaterThan(580);
 });
+
+test('the page does not jump when the font loads late', async ({ browser, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Only Chromium measures layout shifts');
+  const page = await browser.newPage();
+  await page.route('**/*.woff2', async (route) => {
+    await new Promise((done) => setTimeout(done, 700));
+    await route.continue();
+  });
+  for (const width of [390, 412, 1440, 1905]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const { path } of [...HOME_PAGES, PROJECT_PAGES[0]]) {
+      await page.goto(path);
+      await page.evaluate(() => document.fonts.ready);
+      const shift = await page.evaluate(
+        () =>
+          new Promise<number>((done) => {
+            let sum = 0;
+            new PerformanceObserver((list) => {
+              for (const entry of list.getEntries()) sum += (entry as PerformanceEntry & { value: number }).value;
+            }).observe({ type: 'layout-shift', buffered: true });
+            setTimeout(() => done(sum), 300);
+          }),
+      );
+      // Google calls up to 0.1 good.
+      expect(shift, `${path} ${width} px`).toBeLessThan(0.1);
+    }
+  }
+  await page.close();
+});
+
+test('a shared link shows the project image, and search engines get structured data', async ({ page, request }) => {
+  for (const { path } of [...HOME_PAGES, ...PROJECT_PAGES]) {
+    await page.goto(path);
+    const image = (await page.locator('meta[property="og:image"]').getAttribute('content'))!;
+    expect((await request.get(new URL(image).pathname)).headers()['content-type']).toMatch(/^image\/(jpeg|png)/);
+    const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+    expect(data['@type'], path).toBe(path.includes('projects') ? 'Article' : 'ProfilePage');
+  }
+});

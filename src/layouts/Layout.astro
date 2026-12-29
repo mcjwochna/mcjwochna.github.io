@@ -24,6 +24,7 @@ const { lang, title } = Astro.props;
     <title>{title}</title>
     <script is:inline src="/theme.js"></script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
   </head>
