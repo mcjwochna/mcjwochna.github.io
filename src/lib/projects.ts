@@ -50,4 +50,10 @@ export const PROJECTS = {
 export type ProjectName = keyof typeof PROJECTS;
 export const PROJECT_NAMES = Object.keys(PROJECTS) as ProjectName[];
 
+/** Public Power BI reports that open without signing in. */
+export const LIVE_REPORTS: Partial<Record<ProjectName, string>> = {
+  'power-bi-group-finance':
+    'https://app.powerbi.com/view?r=eyJrIjoiMzE5NzFkNTMtZTk5OC00ZGRjLWE2N2EtOTIwMjY4ODEwNDgxIiwidCI6ImZjMmExOTRlLTZlZGYtNDI3Ny04NzdmLTVkOGM4ZGZlZTJjMyIsImMiOjl9',
+};
+
 export const projectPath = (lang: Lang, name: ProjectName) => `${homePath(lang)}projects/${name}/`;

@@ -8,7 +8,7 @@ import Points from '../../../components/Points.astro';
 import Seo from '../../../components/Seo.astro';
 import Layout from '../../../layouts/Layout.astro';
 import { getHomeTexts, getProjectTexts } from '../../../lib/content';
-import { PROJECT_NAMES, projectPath, PROJECTS, type ProjectName } from '../../../lib/projects';
+import { LIVE_REPORTS, PROJECT_NAMES, projectPath, PROJECTS, type ProjectName } from '../../../lib/projects';
 import { GITHUB, homePath, LANGS, langParam, NAME, type Lang } from '../../../lib/site';
 import { withTypography } from '../../../lib/typography';
 
@@ -27,6 +27,8 @@ const project = withTypography(texts, lang);
 const t = withTypography(await getHomeTexts(lang), lang);
 const labels = t.projects.page;
 const images = PROJECTS[name];
+const report = LIVE_REPORTS[name];
+const code = `${GITHUB}/${name}`;
 const path = (code: Lang) => projectPath(code, name);
 // Large images are as wide as the text column, on phones as wide as the screen.
 const widths = [480, 800, 1280, 1600, 2560];
@@ -45,7 +47,11 @@ const sizes = '(max-width: 760px) 100vw, (min-width: 1600px) 1408px, (min-width:
         <h1>{project.title}</h1>
         <p>{project.summary}</p>
         <ul class="tags">{project.stack.map((tool) => <li>{tool}</li>)}</ul>
-        <a class="button" href={`${GITHUB}/${name}`}>{labels.code}</a>
+        <div class="actions">
+          {report && <a class="button" href={report}>{labels.report}</a>}
+          <a class={report ? 'text-link' : 'button'} href={code}>{labels.code}</a>
+        </div>
+        {report && <p class="report-note">{labels.reportNote}</p>}
       </div>
     </div>
 

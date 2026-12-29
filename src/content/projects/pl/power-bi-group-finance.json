@@ -42,7 +42,7 @@
       },
       {
         "name": "Ponownie ładują się tylko ostatnie miesiące.",
-        "text": "Odświeżanie czyta pozycje zamówień z bieżącego miesiąca i trzech poprzednich. Starsze miesiące zostają w modelu."
+        "text": "Odświeżanie czyta pozycje zamówień tylko z ostatnich miesięcy. Starsze miesiące zostają w modelu."
       },
       {
         "name": "Łatwo coś znaleźć.",
@@ -113,10 +113,6 @@
   ],
   "next": [
     {
-      "name": "Ładowanie przyrostowe w usłudze Power BI.",
-      "text": "Na razie sprawdziłem je na symulacji w Power BI Desktop."
-    },
-    {
       "name": "Kontrola bliżej źródła.",
       "text": "Właściciel faktury widzi błąd jeszcze tego samego dnia."
     },
@@ -140,11 +136,11 @@
     },
     {
       "name": "Jak działa ładowanie przyrostowe?",
-      "text": "Pozycje zamówień są podzielone na okresy. Po dodaniu listopada model wczytał 4 z 35 plików miesięcznych: 92 084 wiersze zamiast 749 250, w 1,7 sekundy zamiast 8,2. Sumy według miesiąca i spółki były takie same. Moja symulacja w Power BI Desktop na jednym laptopie, 29 grudnia 2026, mediana z pięciu przebiegów."
+      "text": "Pozycje zamówień są podzielone na okresy. Po dodaniu listopada model wczytał 4 z 35 plików miesięcznych: 92 084 wiersze zamiast 749 250, w 1,7 sekundy zamiast 8,2. Sumy według miesiąca i spółki były takie same. Moja symulacja w Power BI Desktop na jednym laptopie, 29 grudnia 2026, mediana z pięciu przebiegów. Działa też w usłudze Power BI: tego samego dnia drugie odświeżenie wczytało ponownie tylko 3 ostatnie z 9 okresów."
     },
     {
       "name": "Czego nie obejmuje?",
-      "text": "Korekta starsza niż trzy miesiące wymaga pełnego ładowania. Pozostałe tabele są małe i zawsze ładują się w całości, a przygotowane sumy przeliczają się przy każdym odświeżeniu."
+      "text": "Korekta starszego miesiąca wymaga pełnego ładowania. Pozostałe tabele są małe i zawsze ładują się w całości, a przygotowane sumy przeliczają się przy każdym odświeżeniu."
     },
     {
       "name": "Koszt tej decyzji:",

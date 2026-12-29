@@ -156,9 +156,14 @@ for (const { path, lang, home, project } of PROJECT_PAGES) {
       await page.goto(path);
       const heading = (await page.locator('h1').textContent())!.replaceAll('\u00a0', ' ');
       await expect(page).toHaveTitle(`${heading} – Maciej Wochna`);
-      const summary = (await page.locator('.project-head p').textContent())!.replaceAll('\u00a0', ' ');
+      const summary = (await page.locator('.project-head p').first().textContent())!.replaceAll('\u00a0', ' ');
       await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', summary);
-      await expect(page.locator('.project-head .button')).toHaveAttribute('href', `https://github.com/mcjwochna/${project}`);
+      const links = page.locator('.project-head .actions a');
+      await expect(links.last()).toHaveAttribute('href', `https://github.com/mcjwochna/${project}`);
+      if (project === 'power-bi-group-finance') {
+        await expect(links.first()).toHaveAttribute('href', /^https:\/\/app\.powerbi\.com\/view\?r=/);
+        await expect(page.locator('.report-note')).toContainText('2027');
+      }
     });
 
     test('the menu leads to the home page in the same language', async ({ page }) => {

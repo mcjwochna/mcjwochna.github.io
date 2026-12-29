@@ -97,6 +97,8 @@
     "view": "View project",
     "note": "Example data.",
     "page": {
+      "report": "Open the live report",
+      "reportNote": "The live report is available until 25 February 2027, because it runs on a trial version of Microsoft Fabric. It has no mobile layout, so it may be harder to read on a phone.",
       "code": "Read the code on GitHub",
       "comparison": "Before and after",
       "before": "Before",

@@ -42,7 +42,7 @@
       },
       {
         "name": "Only recent months are loaded again.",
-        "text": "A refresh reads the order lines of the current month and the three before it. Older months stay in the model."
+        "text": "A refresh reads only the order lines of the latest months. Older months stay in the model."
       },
       {
         "name": "Easy to find things.",
@@ -113,10 +113,6 @@
   ],
   "next": [
     {
-      "name": "Run the incremental refresh in the Power BI service.",
-      "text": "So far I have simulated it in Power BI Desktop."
-    },
-    {
       "name": "Move the checks closer to the source.",
       "text": "The owner of an invoice sees the mistake on the same day."
     },
@@ -140,11 +136,11 @@
     },
     {
       "name": "How does the incremental refresh work?",
-      "text": "The order lines are split into periods. When I added November, the model loaded 4 of 35 monthly files: 92,084 rows instead of 749,250, in 1.7 seconds instead of 8.2. The totals by month and company were the same. My simulation in Power BI Desktop on one laptop, 29 December 2026, median of five runs."
+      "text": "The order lines are split into periods. When I added November, the model loaded 4 of 35 monthly files: 92,084 rows instead of 749,250, in 1.7 seconds instead of 8.2. The totals by month and company were the same. My simulation in Power BI Desktop on one laptop, 29 December 2026, median of five runs. It also works in the Power BI service: on the same day, the second refresh loaded again only the 3 latest of 9 periods."
     },
     {
       "name": "What does it not cover?",
-      "text": "A correction older than three months needs a full load. The other tables are small and always load in full, and the prepared totals are calculated again at each refresh."
+      "text": "A correction of an older month needs a full load. The other tables are small and always load in full, and the prepared totals are calculated again at each refresh."
     },
     {
       "name": "The trade-off:",

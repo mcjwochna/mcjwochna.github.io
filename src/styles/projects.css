@@ -114,8 +114,13 @@
   outline-offset: -1px;
 }
 
-.project-head .button {
+.project-head .actions {
   margin-top: 1.75rem;
+}
+
+.project-head .report-note {
+  font-size: 1rem;
+  text-align: left;
 }
 
 .project-page section {

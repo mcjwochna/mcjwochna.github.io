@@ -57,6 +57,8 @@ const home = defineCollection({
       note: text,
       /** Headings and labels of the project pages. */
       page: z.strictObject({
+        report: text,
+        reportNote: text,
         code: text,
         comparison: text,
         before: text,

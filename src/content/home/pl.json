@@ -97,6 +97,8 @@
     "view": "Zobacz projekt",
     "note": "Dane przykładowe.",
     "page": {
+      "report": "Otwórz raport",
+      "reportNote": "Raport będzie dostępny do 25 lutego 2027, bo działa na wersji próbnej Microsoft Fabric. Nie ma układu mobilnego, więc na telefonie może być mniej czytelny.",
       "code": "Zobacz kod na GitHubie",
       "comparison": "Przed i po",
       "before": "Przed",
