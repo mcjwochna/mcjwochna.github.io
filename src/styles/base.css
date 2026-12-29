@@ -18,10 +18,11 @@
 }
 
 /* System fonts scaled to the width of Archivo. Until Archivo loads, lines break in the same places,
-   so the page does not jump. Arial is on computers and iPhones, Roboto on Android. */
+   so the page does not jump. Arial is on computers and iPhones,
+   Liberation Sans, with the same widths, on Linux, and Roboto on Android. */
 @font-face {
   font-family: 'Archivo Arial';
-  src: local('Arial');
+  src: local('Arial'), local('Liberation Sans');
   font-weight: 100 500;
   font-stretch: 62% 125%;
   size-adjust: 98.4%;
@@ -29,7 +30,7 @@
 
 @font-face {
   font-family: 'Archivo Arial';
-  src: local('Arial Bold'), local('Arial-BoldMT');
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold');
   font-weight: 501 900;
   font-stretch: 62% 115%;
   size-adjust: 97.5%;
@@ -37,7 +38,7 @@
 
 @font-face {
   font-family: 'Archivo Arial';
-  src: local('Arial Bold'), local('Arial-BoldMT');
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold');
   font-weight: 501 900;
   font-stretch: 116% 125%;
   size-adjust: 127%;

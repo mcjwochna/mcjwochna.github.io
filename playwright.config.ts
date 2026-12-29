@@ -6,7 +6,8 @@ const PORT = 4329;
 export default defineConfig({
   testDir: 'tests',
   fullyParallel: true,
-  reporter: 'list',
+  // On GitHub, failures are also shown in the summary of the run.
+  reporter: process.env.CI ? [['list'], ['github']] : 'list',
   use: { baseURL: `http://localhost:${PORT}` },
   projects: [
     { name: 'chromium', use: devices['Desktop Chrome'] },
