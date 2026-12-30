@@ -1,6 +1,7 @@
 {
   "name": "Raport finansowy grupy spółek",
   "title": "Zamiast chaosu w arkuszu jeden czytelny raport",
+  "pageTitle": "Raport finansowy Power BI – rachunek zysków i strat grupy",
   "summary": "Raport Power BI, który łączy cztery źródła danych i trzy waluty, pokazuje jeden rachunek zysków i strat grupy spółek i porównuje go z rokiem poprzednim oraz budżetem.",
   "cardText": "Raport Power BI łączy cztery źródła i trzy waluty. Pokazuje wynik grupy spółek na tle budżetu i poprzedniego roku.",
   "cover": "Raport finansowy z czterema wskaźnikami, skróconym rachunkiem zysków i strat i czterema wykresami",

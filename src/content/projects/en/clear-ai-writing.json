@@ -1,6 +1,7 @@
 {
   "name": "clear-ai-writing",
   "title": "One text, one meaning",
+  "pageTitle": "Clear AI Writing – Claude Code Skill for Precise Instructions",
   "summary": "A Claude Code skill that rewrites instructions for AI so that they can be read in only one way, and shows the author what is still unclear.",
   "cardText": "I extended D. Y. Teng’s Claude Code skill to flag ambiguous instructions and suggest clearer wording.",
   "cover": "The instruction “Delete the old logs” has two possible meanings, and the skill shows both",

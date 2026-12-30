@@ -6,6 +6,8 @@ const PROJECTS = ['power-bi-group-finance', 'fabric-parallel-notebooks', 'fabric
 const REPORT = /^https:\/\/app\.powerbi\.com\/view\?r=/;
 const LAST_DAY = '2027-02-25T23:59:00+01:00';
 const DAY_AFTER = '2027-02-26T00:01:00+01:00';
+/** Google cuts longer titles. */
+const LONGEST_TITLE = 65;
 const HOME_PAGES = [
   { path: '/', lang: 'en' },
   { path: '/pl/', lang: 'pl' },
@@ -218,10 +220,8 @@ for (const { path, lang } of HOME_PAGES) {
 
 for (const { path, lang, home, project } of PROJECT_PAGES) {
   test.describe(`project page ${path}`, () => {
-    test('has its own title and description', async ({ page }) => {
+    test('has its own description and a link to the code', async ({ page }) => {
       await page.goto(path);
-      const heading = (await page.locator('h1').textContent())!.replaceAll('\u00a0', ' ');
-      await expect(page).toHaveTitle(`${heading} – Maciej Wochna`);
       const summary = (await page.locator('.project-head p').first().textContent())!.replaceAll('\u00a0', ' ');
       await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', summary);
       await expect(page.locator(`.project-head .actions a[href="https://github.com/mcjwochna/${project}"]`)).toBeVisible();
@@ -416,6 +416,16 @@ test('each language downloads its own CV as a PDF', async ({ page }) => {
     await page.locator('#experience a[download]').click();
     expect((await download).suggestedFilename()).toBe(file);
   }
+});
+
+test('every page has its own title, short enough for search results', async ({ page }) => {
+  const titles: string[] = [];
+  for (const { path } of [...HOME_PAGES, ...PROJECT_PAGES]) {
+    await page.goto(path);
+    titles.push(await page.title());
+    expect(titles.at(-1)!.length, path).toBeLessThanOrEqual(LONGEST_TITLE);
+  }
+  expect(new Set(titles).size).toBe(titles.length);
 });
 
 test('the joke is only at the bottom of the home page', async ({ page }) => {

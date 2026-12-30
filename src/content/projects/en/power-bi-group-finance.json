@@ -1,6 +1,7 @@
 {
   "name": "Group finance report",
   "title": "From a crowded spreadsheet to one clear report",
+  "pageTitle": "Power BI Financial Reporting – Group P&L Dashboard",
   "summary": "A Power BI report that joins four data sources and three currencies, shows one income statement for a group of companies and compares it with the prior year and the budget.",
   "cardText": "One Power BI report combines four sources and three currencies to compare group results with the budget and last year.",
   "cover": "Finance report with four key numbers, a short income statement and four charts",

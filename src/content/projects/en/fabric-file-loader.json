@@ -1,6 +1,7 @@
 {
   "name": "Fabric file loader",
   "title": "Drop a file, get a table",
+  "pageTitle": "Automated CSV and Excel Import into Microsoft Fabric",
   "summary": "One notebook turns the CSV and Excel files in a folder into clean tables and records what happened to each file.",
   "cardText": "One notebook turns CSV and Excel files into tables and logs the outcome for each file.",
   "cover": "Files go into one folder and become tables",

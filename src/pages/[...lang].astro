@@ -12,7 +12,7 @@ import Seo from '../components/Seo.astro';
 import Layout from '../layouts/Layout.astro';
 import { getHomeTexts } from '../lib/content';
 import { PROJECT_NAMES } from '../lib/projects';
-import { CV, EMAIL, homePath, langParam, LANGS, LINKEDIN, NAME, ROLE, type Lang } from '../lib/site';
+import { CV, EMAIL, homePath, langParam, LANGS, LINKEDIN, ROLE, type Lang } from '../lib/site';
 import { withTypography } from '../lib/typography';
 
 export function getStaticPaths() {
@@ -24,7 +24,7 @@ interface Props {
 const { lang } = Astro.props;
 const texts = await getHomeTexts(lang);
 const t = withTypography(texts, lang);
-const title = `${NAME}, ${ROLE}`;
+const title = texts.pageTitle;
 const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(texts.contact.subject)}`;
 ---
 

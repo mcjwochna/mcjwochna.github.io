@@ -1,6 +1,7 @@
 {
   "name": "Fabric file loader",
   "title": "Wrzucasz plik, dostajesz tabelę",
+  "pageTitle": "Automatyczny import plików CSV i Excel do Microsoft Fabric",
   "summary": "Jeden notebook zamienia pliki CSV i Excel z folderu w czyste tabele i zapisuje, co stało się z każdym plikiem.",
   "cardText": "Notebook zamienia pliki CSV i Excel w tabele i zapisuje wynik przetwarzania każdego pliku.",
   "cover": "Pliki trafiają do jednego folderu i stają się tabelami",

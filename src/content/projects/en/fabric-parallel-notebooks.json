@@ -1,6 +1,7 @@
 {
   "name": "Fabric parallel notebooks",
   "title": "Twelve pipeline steps become one",
+  "pageTitle": "Parallel Notebook Execution in Microsoft Fabric",
   "summary": "One short notebook starts many table loads at the same time and keeps the order where it matters.",
   "cardText": "A notebook loads tables in parallel and respects dependencies between tasks.",
   "cover": "Four table loads run side by side and the sales load waits for all of them",

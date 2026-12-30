@@ -1,6 +1,7 @@
 {
   "name": "clear-ai-writing",
   "title": "Jeden tekst, jedno znaczenie",
+  "pageTitle": "Clear AI Writing – skill Claude Code do precyzyjnych instrukcji",
   "summary": "Skill do Claude Code, który przepisuje instrukcje dla AI tak, by dało się je zrozumieć tylko w jeden sposób, i pokazuje autorowi, co nadal jest niejasne.",
   "cardText": "Rozwinąłem narzędzie D. Y. Tenga do Claude Code. Wskazuje niejasne polecenia i proponuje precyzyjniejsze wersje.",
   "cover": "Polecenie „Usuń stare logi” ma dwa możliwe znaczenia, a skill pokazuje oba",

@@ -10,7 +10,7 @@ import ZoomImage from '../../../components/ZoomImage.astro';
 import Layout from '../../../layouts/Layout.astro';
 import { getHomeTexts, getProjectTexts } from '../../../lib/content';
 import { LIVE_REPORTS, PROJECT_NAMES, projectPath, PROJECTS, type ProjectName } from '../../../lib/projects';
-import { GITHUB, homePath, LANGS, langParam, NAME, type Lang } from '../../../lib/site';
+import { GITHUB, homePath, LANGS, langParam, type Lang } from '../../../lib/site';
 import { withTypography } from '../../../lib/typography';
 
 export function getStaticPaths() {
@@ -39,7 +39,7 @@ const widths = [480, 800, 1280, 1600, 2560];
 const sizes = '(max-width: 760px) 100vw, (min-width: 1600px) 1408px, (min-width: 1360px) 1280px, calc(100vw - 80px)';
 ---
 
-<Layout lang={lang} title={`${texts.title} – ${NAME}`}>
+<Layout lang={lang} title={texts.pageTitle}>
   <Seo slot="head" lang={lang} title={texts.title} description={texts.summary} path={path} cover={images.cover} />
   <a class="skip" href="#main">{t.skip}</a>
   <Header lang={lang} t={t} path={path} />

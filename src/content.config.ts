@@ -13,6 +13,8 @@ const named = z.strictObject({ name: text, text });
 const home = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/home' }),
   schema: z.strictObject({
+    /** In the browser tab and in search results. */
+    pageTitle: text,
     description: text,
     skip: text,
     menu: text,
@@ -136,6 +138,8 @@ const projects = defineCollection({
     /** The same name as in the CV. */
     name: text,
     title: text,
+    /** In the browser tab and in search results: says what the project is, in words people search for. */
+    pageTitle: text,
     summary: text,
     /** A shorter description for the home page. */
     cardText: text,
