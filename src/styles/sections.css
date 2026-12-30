@@ -634,6 +634,12 @@ section {
   justify-content: center;
 }
 
+.contact .reply {
+  margin-top: -0.875rem;
+  font-size: 0.9375rem;
+  color: var(--sky);
+}
+
 .contact .button:active {
   background: var(--sky);
   transform: translateY(1px);
@@ -724,6 +730,13 @@ section {
     position: absolute;
     top: calc(100% + 0.375rem);
     right: 0;
+  }
+}
+
+/* Room for the message of the copy button. */
+.contact .reply {
+  @media (max-width: 389px) {
+    margin-top: 0.75rem;
   }
 }
 

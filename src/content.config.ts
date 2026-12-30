@@ -104,6 +104,8 @@ const home = defineCollection({
       heading: text,
       text,
       cta: text,
+      /** How soon an answer comes. */
+      reply: text,
       copy: text,
       copied: text,
       /** On the button, and the longer message for screen readers. */
