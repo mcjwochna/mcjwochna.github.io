@@ -49,15 +49,15 @@
   "facts": [
     {
       "value": "Excel → Power BI",
-      "label": "I replaced separate files kept by department managers with reports based on ERP data"
+      "label": "Department managers used to keep separate spreadsheets. Now they use reports based on data from the company’s system."
     },
     {
       "value": "93%",
-      "label": "less time to retrieve data from an API at Astral Forest"
+      "label": "Less time to retrieve data from an API at Astral Forest"
     },
     {
       "value": "68.7 s → 0.08 s",
-      "label": "query time before and after optimisation in my Power BI demo, using synthetic data"
+      "label": "Query time before and after optimisation in my Power BI demo, using synthetic data"
     }
   ],
   "expertise": {
@@ -195,7 +195,7 @@
     "steps": [
       {
         "name": "Define the goal",
-        "text": "Who will use the report and what decision will it support?"
+        "text": "I ask who will use the report and what decision it will support."
       },
       {
         "name": "Agree on definitions",
@@ -282,8 +282,8 @@
     }
   },
   "references": {
-    "heading": "References*",
-    "lead": "*If data could talk",
+    "heading": "References",
+    "lead": "If data could talk",
     "items": [
       {
         "quote": "He asked me what “active” means. In nine years, nobody else had.",
@@ -302,7 +302,7 @@
   "contact": {
     "availability": "Open to new challenges",
     "heading": "Let’s talk about your data",
-    "text": "Have a project in mind, a report you can’t trust, or a role you’d like to discuss? A few sentences are enough to start.",
+    "text": "Have a project in mind, a report you can’t trust, or a collaboration you’d like to discuss? A few sentences are enough to start.",
     "cta": "View my LinkedIn profile",
     "reply": "I usually reply within 24 hours.",
     "copy": "Copy email",

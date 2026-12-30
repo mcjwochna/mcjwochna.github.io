@@ -49,15 +49,15 @@
   "facts": [
     {
       "value": "Excel → Power BI",
-      "label": "osobne pliki kierowników działów zastąpiłem raportami na danych z ERP"
+      "label": "Kierownicy działów mieli osobne arkusze. Teraz korzystają z raportów opartych na danych z systemu firmy."
     },
     {
       "value": "93%",
-      "label": "o tyle skróciłem czas pobierania danych z API w Astral Forest"
+      "label": "O tyle skróciłem czas pobierania danych z API w Astral Forest"
     },
     {
       "value": "68,7 s → 0,08 s",
-      "label": "czas zapytania w demonstracyjnym raporcie Power BI przed optymalizacją i po niej, na danych syntetycznych"
+      "label": "Czas zapytania w demonstracyjnym raporcie Power BI przed optymalizacją i po niej, na danych syntetycznych"
     }
   ],
   "expertise": {
@@ -195,7 +195,7 @@
     "steps": [
       {
         "name": "Ustalam cel",
-        "text": "Jaką decyzję ma ułatwić raport i kto będzie z niego korzystał?"
+        "text": "Pytam, jaką decyzję ma ułatwić raport i kto będzie z niego korzystał."
       },
       {
         "name": "Uzgadniam definicje",
@@ -282,8 +282,8 @@
     }
   },
   "references": {
-    "heading": "Rekomendacje*",
-    "lead": "*Gdyby dane mogły mówić",
+    "heading": "Rekomendacje",
+    "lead": "Gdyby dane mogły mówić",
     "items": [
       {
         "quote": "Zapytał mnie, co znaczy „aktywny”. Przez dziewięć lat nikt inny o to nie pytał.",
@@ -302,7 +302,7 @@
   "contact": {
     "availability": "Otwarty na nowe wyzwania",
     "heading": "Porozmawiajmy o Twoich danych",
-    "text": "Masz pomysł na projekt, wątpliwości co do raportu lub ofertę pracy? Napisz do mnie. Na początek wystarczy kilka zdań.",
+    "text": "Masz pomysł na projekt, wątpliwości co do raportu lub ofertę współpracy? Napisz do mnie. Na początek wystarczy kilka zdań.",
     "cta": "Mój profil na LinkedIn",
     "reply": "Zwykle odpowiadam w ciągu 24 godzin.",
     "copy": "Kopiuj e-mail",
