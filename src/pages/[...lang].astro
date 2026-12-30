@@ -4,6 +4,7 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Icon from '../components/Icon.astro';
 import Marked from '../components/Marked.astro';
+import Measure from '../components/Measure.astro';
 import Portrait from '../components/Portrait.astro';
 import ProjectRow from '../components/ProjectRow.astro';
 import Request from '../components/Request.astro';
@@ -53,12 +54,12 @@ const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(texts.contact.subje
 
     <section class="result">
       <div class="wrap">
-        <p class="key-result"><b>{t.result.value}</b><span>{t.result.text}</span></p>
+        <p class="key-result"><b><Measure text={t.result.value} /></b><span>{t.result.text}</span></p>
         <dl class="bars">
           {t.result.bars.map((bar) => <div><dt>{bar.label}</dt><dd>{bar.value}</dd></div>)}
         </dl>
         <dl class="facts">
-          {t.facts.map((fact) => <div><dt>{fact.value}</dt><dd>{fact.label}</dd></div>)}
+          {t.facts.map((fact) => <div><dt><Measure text={fact.value} /></dt><dd>{fact.label}</dd></div>)}
         </dl>
       </div>
     </section>
@@ -79,7 +80,6 @@ const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(texts.contact.subje
         <div class="project-rows">
           {PROJECT_NAMES.map((name) => <ProjectRow lang={lang} name={name} home={t.projects} />)}
         </div>
-        <p class="section-note">{t.projects.note}</p>
         <div class="workspace">
           <div>
             <p class="project-name">{t.projects.workspace.label}</p>
@@ -103,7 +103,13 @@ const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(texts.contact.subje
                 <p class="when">{job.when}</p>
                 <h3>{job.firm}</h3>
                 <p class="job-role">{job.role}</p>
-                <ul>{job.items.map((item) => <li><Marked text={item} /></li>)}</ul>
+                <div class="work">
+                  <ul>{job.results.map((result) => <li><Marked text={result} /></li>)}</ul>
+                  <details>
+                    <summary><span class="more">{t.experience.more}</span><span class="less">{t.experience.less}</span></summary>
+                    <ul>{job.details.map((detail) => <li>{detail}</li>)}</ul>
+                  </details>
+                </div>
               </article>
             ))
           }
@@ -120,7 +126,7 @@ const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(texts.contact.subje
 
     <section id="tools" class="tool-list">
       <div class="wrap split">
-        <div class="side"><h2>{t.tools.heading}</h2><p>{t.tools.lead}</p></div>
+        <div class="side"><h2>{t.tools.heading}</h2></div>
         <dl>{t.tools.rows.map((row) => <div><dt>{row.name}</dt><dd>{row.text}</dd></div>)}</dl>
       </div>
     </section>

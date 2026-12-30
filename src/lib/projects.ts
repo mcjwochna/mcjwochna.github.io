@@ -35,13 +35,13 @@ export const PROJECTS = {
     details: [reportSources, reportQueries, reportStructure, reportBudget, reportChecks],
     results: reportResults,
   },
-  'clear-ai-writing': {
-    cover: writingCover,
-    before: writingBefore,
-    after: writingAfter,
-    inAction: writingInAction,
+  'fabric-parallel-notebooks': {
+    cover: parallelCover,
+    before: parallelBefore,
+    after: parallelAfter,
+    inAction: parallelInAction,
     details: [],
-    results: writingResults,
+    results: parallelResults,
   },
   'fabric-file-loader': {
     cover: loaderCover,
@@ -51,13 +51,13 @@ export const PROJECTS = {
     details: [],
     results: loaderResults,
   },
-  'fabric-parallel-notebooks': {
-    cover: parallelCover,
-    before: parallelBefore,
-    after: parallelAfter,
-    inAction: parallelInAction,
+  'clear-ai-writing': {
+    cover: writingCover,
+    before: writingBefore,
+    after: writingAfter,
+    inAction: writingInAction,
     details: [],
-    results: parallelResults,
+    results: writingResults,
   },
 };
 export type ProjectName = keyof typeof PROJECTS;
@@ -68,5 +68,8 @@ export const LIVE_REPORTS: Partial<Record<ProjectName, string>> = {
   'power-bi-group-finance':
     'https://app.powerbi.com/view?r=eyJrIjoiMzE5NzFkNTMtZTk5OC00ZGRjLWE2N2EtOTIwMjY4ODEwNDgxIiwidCI6ImZjMmExOTRlLTZlZGYtNDI3Ny04NzdmLTVkOGM4ZGZlZTJjMyIsImMiOjl9',
 };
+
+/** The first moment without the reports, in Polish time. Change it, and the dates in the texts, when the Fabric trial is extended. */
+export const REPORT_ENDS = '2027-02-26T00:00:00+01:00';
 
 export const projectPath = (lang: Lang, name: ProjectName) => `${homePath(lang)}projects/${name}/`;

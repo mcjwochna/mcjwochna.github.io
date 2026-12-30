@@ -1,7 +1,8 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { CV, homePath, LANG_NAMES, LANGS, NAME, type Lang } from '../lib/site';
-import Settings from './Settings.astro';
+import LanguageSwitch from './LanguageSwitch.astro';
+import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
   lang: Lang;
@@ -30,7 +31,8 @@ const otherLangs = LANGS.filter((code) => code !== lang);
         {otherLangs.map((code) => <a class="language" href={path(code)} hreflang={code} lang={code}>{LANG_NAMES[code]}</a>)}
       </div>
     </details>
-    <Settings lang={lang} settings={t.settings} path={path} />
+    <LanguageSwitch lang={lang} label={t.settings.language} path={path} />
+    <ThemeToggle label={t.settings.darkTheme} />
   </div>
 </header>
 

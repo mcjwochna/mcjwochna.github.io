@@ -1,0 +1,30 @@
+---
+/** One button with a sun and a moon. The styles mark the active side from the data-theme attribute, so it is right before the script runs. */
+interface Props {
+  label: string;
+}
+---
+
+<button type="button" class="switch theme-toggle" role="switch" aria-checked="false" aria-label={Astro.props.label} title={Astro.props.label}>
+  <span class="sun">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M7.8 12a4.2 4.2 0 1 1 8.4 0a4.2 4.2 0 1 1-8.4 0M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"></path>
+    </svg>
+  </span>
+  <span class="moon">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5a8.7 8.7 0 1 0 10.7 10.7z"></path></svg>
+  </span>
+</button>
+
+<script>
+  const root = document.documentElement;
+  const toggle = document.querySelector<HTMLButtonElement>('.theme-toggle')!;
+  const showState = () => toggle.setAttribute('aria-checked', String(root.dataset.theme === 'dark'));
+
+  toggle.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    showState();
+    localStorage.setItem('theme', root.dataset.theme);
+  });
+  showState();
+</script>

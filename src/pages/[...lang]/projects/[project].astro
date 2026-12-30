@@ -4,6 +4,7 @@ import Comparison from '../../../components/Comparison.astro';
 import Footer from '../../../components/Footer.astro';
 import Header from '../../../components/Header.astro';
 import Points from '../../../components/Points.astro';
+import ReportNote from '../../../components/ReportNote.astro';
 import Seo from '../../../components/Seo.astro';
 import ZoomImage from '../../../components/ZoomImage.astro';
 import Layout from '../../../layouts/Layout.astro';
@@ -51,14 +52,23 @@ const sizes = '(max-width: 760px) 100vw, (min-width: 1600px) 1408px, (min-width:
         <p>{project.summary}</p>
         <ul class="tags">{project.stack.map((tool) => <li>{tool}</li>)}</ul>
         <div class="actions">
-          {report && <a class="button" href={report}>{labels.report}</a>}
+          {
+            report && (
+              <>
+                <a class="button large-only live-report" href={report}>{labels.report}</a>
+                <a class="button small-only" href="#comparison">{labels.compare}</a>
+                <a class="text-link small-only live-report" href={report}>{labels.report}</a>
+              </>
+            )
+          }
           <a class={report ? 'text-link' : 'button'} href={code}>{labels.code}</a>
+          {report && <a class="text-link large-only" href="#gallery">{labels.gallery}</a>}
         </div>
-        {report && <p class="report-note">{labels.reportNote}</p>}
+        {report && <ReportNote available={t.projects.reportNote} expired={t.projects.reportExpired} />}
       </div>
     </div>
 
-    <section>
+    <section id="comparison">
       <div class="wrap">
         <h2>{labels.comparison}</h2>
         <figure>
@@ -82,7 +92,7 @@ const sizes = '(max-width: 760px) 100vw, (min-width: 1600px) 1408px, (min-width:
       </div>
     </section>
 
-    <section>
+    <section id="gallery">
       <div class="wrap">
         <h2>{labels.action}</h2>
         <figure>
@@ -123,7 +133,7 @@ const sizes = '(max-width: 760px) 100vw, (min-width: 1600px) 1408px, (min-width:
 
     <section>
       <div class="wrap">
-        <details class="technical" open>
+        <details class="technical">
           <summary>{labels.technical}</summary>
           <ul><Points items={project.technical} /></ul>
         </details>

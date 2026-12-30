@@ -1,0 +1,12 @@
+---
+/** Says how long the live report is available. After that day the script in Layout.astro removes the links to it. */
+import { REPORT_ENDS } from '../lib/projects';
+
+interface Props {
+  available: string;
+  expired: string;
+}
+const { available, expired } = Astro.props;
+---
+
+<p class="report-note" data-ends={REPORT_ENDS} data-expired={expired}>{available}</p>

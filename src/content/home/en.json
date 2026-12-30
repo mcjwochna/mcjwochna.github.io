@@ -3,11 +3,8 @@
   "skip": "Skip to content",
   "menu": "Menu",
   "settings": {
-    "label": "Language and theme",
     "language": "Language",
-    "theme": "Theme",
-    "light": "Light",
-    "dark": "Dark"
+    "darkTheme": "Dark theme"
   },
   "photo": "Photo",
   "nav": {
@@ -18,9 +15,9 @@
     "contact": "Contact"
   },
   "hero": {
-    "heading": "I build financial reports that executives use every day.",
+    "heading": "I build data platforms and financial reports that businesses rely on.",
     "promise": "I turn messy business data into numbers people trust.",
-    "intro": "I start with a conversation to understand what you need. Then I bring the data together in Microsoft Fabric and build a Power BI report that answers the right questions.",
+    "intro": "I agree on the metrics with your team, bring the data together in Microsoft Fabric and build Power BI reports that executives use every day.",
     "cta": "See my projects"
   },
   "request": {
@@ -36,7 +33,7 @@
     "note": "Fictional example"
   },
   "result": {
-    "value": "30 → <9 min",
+    "value": "30 min → <9 min",
     "text": "I cut data refresh time by loading tables in parallel instead of sequentially.",
     "bars": [
       {
@@ -55,12 +52,12 @@
       "label": "I replaced separate files kept by department managers with reports based on ERP data"
     },
     {
-      "value": "140+ tenders",
-      "label": "that I ran independently in ten years of public procurement"
+      "value": "93%",
+      "label": "less time to retrieve data from an API at Astral Forest"
     },
     {
-      "value": "68.7 → 0.08 s",
-      "label": "main query of my finance report before and after optimisation, with the same results"
+      "value": "68.7 s → 0.08 s",
+      "label": "query time before and after optimisation in my Power BI demo, using synthetic data"
     }
   ],
   "expertise": {
@@ -69,49 +66,50 @@
       {
         "icon": "chart",
         "name": "Financial reporting",
-        "text": "I build Power BI models and reports for P&L, profitability, budget vs actual, cash flow and sales commissions."
+        "text": "I build P&L, profitability and budget vs actual reports in Power BI."
       },
       {
         "icon": "chat",
         "name": "Client work",
-        "text": "I gather requirements, test ideas in proofs of concept, estimate the work, present solutions and train users."
+        "text": "I define requirements with clients, test ideas with prototypes, estimate costs and train users."
       },
       {
         "icon": "database",
         "name": "Data platforms",
-        "text": "I connect files, databases and APIs, and organise the data in layers that others can follow."
+        "text": "I integrate files, databases and APIs in Microsoft Fabric and build data models your team can extend."
       },
       {
         "icon": "check",
         "name": "Data quality",
-        "text": "I find out why two numbers do not match, and add checks so the same error does not come back."
+        "text": "I trace discrepancies and add checks that catch errors before a report goes live."
       },
       {
         "icon": "branch",
         "name": "Releases",
-        "text": "I keep changes in version control and release them with automated pipelines."
+        "text": "I use Git and Azure DevOps to release only the parts of a Fabric or Power BI project that have changed."
       },
       {
         "icon": "sparkles",
         "name": "AI in daily work",
-        "text": "AI agents help me write, test and review code, and I check the results before release. I also write reusable skills for repeated tasks."
+        "text": "I use AI agents to write and test code. I review their work before each release."
       }
     ]
   },
   "projects": {
     "heading": "Projects",
-    "lead": "Four open-source projects: a Power BI report, a skill for Claude Code and two tools for Microsoft Fabric. The data is fictional.",
+    "lead": "Four open-source projects using sample data.",
     "view": "View project",
-    "reportNote": "Available until 25 February 2027. No mobile layout.",
-    "note": "Example data.",
+    "reportNote": "Live until 25 February 2027. Best viewed on desktop.",
+    "reportExpired": "Report screenshots are available in the project overview.",
     "workspace": {
       "label": "I use it every day",
       "name": "Personal AI workspace",
-      "text": "The Claude Code setup I built and use every day. It brings together reusable skills, a knowledge base and automatic checks that keep client names out of Git."
+      "text": "My Claude Code setup combines reusable skills, a knowledge base and automated checks that keep client names out of Git."
     },
     "page": {
       "report": "Open the live report",
-      "reportNote": "The live report is available until 25 February 2027, because it runs on a trial version of Microsoft Fabric. It has no mobile layout, so it may be harder to read on a phone.",
+      "compare": "Compare the views",
+      "gallery": "Explore report views",
       "code": "Read the code on GitHub",
       "comparison": "Before and after",
       "before": "Before",
@@ -131,28 +129,35 @@
   "experience": {
     "heading": "Experience",
     "cv": "Download CV",
+    "more": "Show details",
+    "less": "Hide details",
     "jobs": [
       {
         "when": "May 2026 – present",
         "firm": "Astral Forest",
         "role": "Data Engineer / BI Consultant",
-        "items": [
-          "Completed over 60 pull requests in Microsoft Fabric implementation work, including pipelines, PySpark notebooks, new API sources and data quality checks.",
-          "Cut release time by more than 60% by improving CI/CD to publish only what had changed, and became **the person colleagues ask about releases**.",
-          "Cut the run time of a slow API data download by 93%.",
+        "results": [
+          "Cut release time by **over 60%**.",
+          "Reduced API data retrieval time **by 93%**.",
+          "Delivered **60+ pull requests** in Microsoft Fabric projects."
+        ],
+        "details": [
+          "I developed data pipelines, PySpark notebooks and quality checks. I improved CI/CD to publish only changed items and advised colleagues on releases.",
           "Used AI agents in daily coding, checked their output, and created or adapted more than 30 reusable skills for coding, testing and reporting, which I shared with the team.",
           "Clarified requirements with clients and the team, tested ideas in proofs of concept and explained solutions.",
-          "Stood in for the project manager at several daily meetings."
+          "I led selected team meetings on behalf of the project manager."
         ]
       },
       {
         "when": "Nov 2024 – Apr 2026",
         "firm": "ONEX GROUP",
         "role": "Data Engineer / BI Consultant",
-        "items": [
-          "Cut a Fabric refresh by over 70%, **from about 30 to less than 9 minutes**, by replacing sequential table loads with a single notebook that ran them in parallel.",
-          "Independently designed and implemented a Medallion architecture for a client proof of concept, from source connections to SQL views.",
-          "Built bronze, silver and gold tables in various client projects, and Python checks for duplicates, wrong formats and empty rows.",
+        "results": [
+          "Cut refresh time **from about 30 to under 9 minutes** using parallel table loads.",
+          "Designed and implemented a **Medallion architecture** for a client prototype."
+        ],
+        "details": [
+          "I built bronze, silver and gold tables and Python checks for duplicates, incorrect formats and empty rows.",
           "Combined data from several systems in one report, so the client could follow a process from start to finish.",
           "Optimised semantic models, designed Power BI reports and presented solutions to clients."
         ]
@@ -161,9 +166,12 @@
         "when": "Jan 2024 – present",
         "firm": "JM Innovative Cosmetics",
         "role": "BI Consultant",
-        "items": [
-          "Replaced separate Excel files prepared by department managers with ERP-based Power BI reporting **used daily by managers and executives**.",
-          "Took ownership of the model, DAX measures and report design for P&L, profitability, sales commissions and budget comparisons.",
+        "results": [
+          "Replaced spreadsheets with ERP-based Power BI reports **used daily by executives.**",
+          "I manage the data model, DAX measures and financial reports covering profitability and budgets."
+        ],
+        "details": [
+          "I also built income statements and sales commission reports.",
           "Gathered requirements, estimated the work, reconciled data between sources and administered the Power BI Service.",
           "Trained business users and started building a shared semantic model as the base for new reports."
         ]
@@ -172,8 +180,10 @@
         "when": "Nov 2014 – Oct 2024",
         "firm": "University Hospital No. 2, Bydgoszcz",
         "role": "Senior Public Procurement Specialist",
-        "items": [
-          "Independently ran **over 140 public tenders** for medicines, medical equipment and construction works.",
+        "results": [
+          "Independently ran **over 140 tenders** for medicines, medical equipment and construction works."
+        ],
+        "details": [
           "Analysed requirements, specifications, bids and contracts, and applied public procurement regulations.",
           "Built reusable Excel tools to compare bids, and prepared annual reports on tenders, budget and spending for the procurement department."
         ]
@@ -184,26 +194,25 @@
     "heading": "How I work",
     "steps": [
       {
-        "name": "Find the real need",
-        "text": "I listen to the problem you want to solve and suggest the best way to do it. Sometimes the real need is different from what it seems."
+        "name": "Define the goal",
+        "text": "Who will use the report and what decision will it support?"
       },
       {
-        "name": "Ask before I build",
-        "text": "I read the documentation, check the data and settle what each number means. Then nobody has to build the report twice."
+        "name": "Agree on definitions",
+        "text": "I check the sources and agree with the team on how to calculate each metric."
       },
       {
-        "name": "Split the work into parts",
-        "text": "Each part has a clear goal and a result you can see. I choose the simplest solution that meets the need."
+        "name": "Build in stages",
+        "text": "I share a working version and gather feedback before the next stage."
       },
       {
-        "name": "Show and explain",
-        "text": "I show what already works and where the numbers come from. At every stage you understand what you see and how I work."
+        "name": "Hand over the solution",
+        "text": "I show users where the figures come from and how to work with the report."
       }
     ]
   },
   "tools": {
     "heading": "Tools",
-    "lead": "What I use, and what I use it for.",
     "rows": [
       {
         "name": "Power BI",
@@ -227,16 +236,16 @@
       },
       {
         "name": "Claude Code",
-        "text": "AI agents and sub-agents, custom skills, MCP, hooks, guardrails and evaluations, LLM knowledge bases"
+        "text": "AI agents, reusable skills, MCP, automated checks and knowledge bases"
       }
     ]
   },
   "about": {
     "heading": "From law to data",
     "paragraphs": [
-      "After a law degree, I spent ten years in public procurement at a University Hospital and independently ran over 140 public tenders. One unclear phrase in a specification could affect the whole process. That taught me to start by reading the requirements closely.",
-      "I work with data the same way: I ask and I check. Only when I have identified the real problem do I build the right solution.",
-      "Outside work, I solve sudoku and the Rubik’s Cube, follow the development of AI and learn about different fields."
+      "After law school, I spent ten years in public procurement at a university hospital. I ran over 140 tenders and saw how one unclear sentence could change the entire process.",
+      "I bring that attention to detail to data projects. Before building a report, I check that everyone agrees on what its metrics mean.",
+      "Outside work, I solve sudoku and the Rubik’s Cube and follow developments in AI."
     ]
   },
   "education": {
@@ -294,7 +303,7 @@
     "availability": "Open to new challenges",
     "heading": "Let’s talk about your data",
     "text": "Have a project in mind, a report you can’t trust, or a role you’d like to discuss? A few sentences are enough to start.",
-    "cta": "Message me on LinkedIn",
+    "cta": "View my LinkedIn profile",
     "reply": "I usually reply within 24 hours.",
     "copy": "Copy email",
     "copied": "Copied!",

@@ -1,7 +1,9 @@
 ---
-/** One project on the home page. The whole row is a link, unless the project also has a live report. */
+/** One project on the home page. The whole row is a link, unless the project also has a live report. Then the image and the title are links. */
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
+import Measure from './Measure.astro';
+import ReportNote from './ReportNote.astro';
 import { getProjectTexts } from '../lib/content';
 import { LIVE_REPORTS, projectPath, PROJECTS, type ProjectName } from '../lib/projects';
 import type { Lang } from '../lib/site';
@@ -18,29 +20,36 @@ const report = LIVE_REPORTS[name];
 const url = projectPath(lang, name);
 const Row = report ? 'div' : 'a';
 const SHOWN_TOOLS = 3;
+const cover = {
+  src: PROJECTS[name].cover,
+  alt: project.cover,
+  widths: [400, 800, 1280, 1600],
+  sizes:
+    '(max-width: 760px) calc(100vw - 40px), (max-width: 1024px) min(704px, 100vw - 80px), (min-width: 1600px) 704px, (min-width: 1360px) 640px, calc(50vw - 40px)',
+};
 ---
 
 <Row class:list={['project', { 'with-report': report }]} href={report ? undefined : url}>
-  <Image
-    src={PROJECTS[name].cover}
-    alt={project.cover}
-    widths={[400, 800, 1280, 1600]}
-    sizes="(max-width: 760px) calc(100vw - 40px), (min-width: 1600px) 704px, (min-width: 1360px) 640px, calc(50vw - 40px)"
-  />
+  {report ? <a class="cover" href={url}><Image {...cover} /></a> : <Image {...cover} />}
   <div class="project-text">
     <p class="project-name">{project.name}</p>
-    <h3>{project.title}</h3>
-    <p>{project.summary} {project.credit}</p>
-    <p class="highlight"><b>{project.highlight.value}</b> <span>{project.highlight.conditions}</span></p>
+    <h3>{report ? <a href={url}>{project.title}</a> : project.title}</h3>
+    <p>{project.cardText}</p>
+    <p class="highlight"><b><Measure text={project.highlight.value} /></b> <span>{project.highlight.conditions}</span></p>
     <ul class="tags">{project.stack.slice(0, SHOWN_TOOLS).map((tool) => <li>{tool}</li>)}</ul>
     {
       report ? (
         <>
-          <div class="actions">
+          {/* The report has no mobile layout, so on phones the project page comes first. */}
+          <div class="actions large-only live-report">
             <a class="button navy" href={report}>{home.page.report}</a>
-            <a class="text-link" href={url}><b>{home.view}</b></a>
+            <a class="text-link" href={url}>{home.view}</a>
           </div>
-          <p class="report-note">{home.reportNote}</p>
+          <div class="actions small-only">
+            <a class="button navy" href={url}>{home.view}</a>
+            <a class="text-link live-report" href={report}>{home.page.report}</a>
+          </div>
+          <ReportNote available={home.reportNote} expired={home.reportExpired} />
         </>
       ) : (
         <p class="view">{home.view}</p>

@@ -2,10 +2,11 @@
   "name": "Fabric file loader",
   "title": "Wrzucasz plik, dostajesz tabelę",
   "summary": "Jeden notebook zamienia pliki CSV i Excel z folderu w czyste tabele i zapisuje, co stało się z każdym plikiem.",
+  "cardText": "Notebook zamienia pliki CSV i Excel w tabele i zapisuje wynik przetwarzania każdego pliku.",
   "cover": "Pliki trafiają do jednego folderu i stają się tabelami",
   "highlight": {
     "value": "1 milion wierszy w około 5 s",
-    "conditions": "Jeden plik CSV, mój test w Microsoft Fabric (wersja próbna), 28 grudnia 2026, dane syntetyczne."
+    "conditions": "Jeden plik CSV w testowej wersji Fabric."
   },
   "stack": [
     "Microsoft Fabric",

@@ -2,10 +2,11 @@
   "name": "Raport finansowy grupy spółek",
   "title": "Zamiast chaosu w arkuszu jeden czytelny raport",
   "summary": "Raport Power BI, który łączy cztery źródła danych i trzy waluty, pokazuje jeden rachunek zysków i strat grupy spółek i porównuje go z rokiem poprzednim oraz budżetem.",
+  "cardText": "Raport Power BI łączy cztery źródła i trzy waluty. Pokazuje wynik grupy spółek na tle budżetu i poprzedniego roku.",
   "cover": "Raport finansowy z czterema wskaźnikami, skróconym rachunkiem zysków i strat i czterema wykresami",
   "highlight": {
-    "value": "68,7 → 0,08 s",
-    "conditions": "Czas głównego zapytania. Power BI Desktop, jeden laptop, mediana z trzech prób, dane syntetyczne."
+    "value": "68,7 s → 0,08 s",
+    "conditions": "Główne zapytanie w Power BI Desktop, mediana trzech prób na jednym laptopie."
   },
   "stack": [
     "Power BI",

@@ -2,10 +2,11 @@
   "name": "Fabric file loader",
   "title": "Drop a file, get a table",
   "summary": "One notebook turns the CSV and Excel files in a folder into clean tables and records what happened to each file.",
+  "cardText": "One notebook turns CSV and Excel files into tables and logs the outcome for each file.",
   "cover": "Files go into one folder and become tables",
   "highlight": {
     "value": "1 million rows in about 5 s",
-    "conditions": "One CSV file, my test in Microsoft Fabric (trial), 28 December 2026, synthetic data."
+    "conditions": "One CSV file in a Fabric trial workspace."
   },
   "stack": [
     "Microsoft Fabric",

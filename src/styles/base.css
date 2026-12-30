@@ -32,8 +32,16 @@
   font-family: 'Archivo Arial';
   src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold');
   font-weight: 501 900;
-  font-stretch: 62% 115%;
+  font-stretch: 62% 105%;
   size-adjust: 97.5%;
+}
+
+@font-face {
+  font-family: 'Archivo Arial';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold');
+  font-weight: 501 900;
+  font-stretch: 106% 115%;
+  size-adjust: 114%;
 }
 
 @font-face {
@@ -56,8 +64,16 @@
   font-family: 'Archivo Roboto';
   src: local('Roboto Bold'), local('Roboto-Bold');
   font-weight: 501 900;
-  font-stretch: 62% 115%;
+  font-stretch: 62% 105%;
   size-adjust: 107.5%;
+}
+
+@font-face {
+  font-family: 'Archivo Roboto';
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 501 900;
+  font-stretch: 106% 115%;
+  size-adjust: 126%;
 }
 
 @font-face {
@@ -87,15 +103,15 @@
   --on-accent: #fff;
   --bar: 3.25rem;
   /* White space: above and below a section, under its heading, and between groups inside it. */
-  --section-space: 7.5rem;
-  --heading-space: 3rem;
-  --group-space: 4.5rem;
+  --section-space: 5.5rem;
+  --heading-space: 2.5rem;
+  --group-space: 3.25rem;
   color-scheme: light;
 
   @media (max-width: 760px) {
-    --section-space: 5rem;
-    --heading-space: 2.25rem;
-    --group-space: 3.25rem;
+    --section-space: 3.25rem;
+    --heading-space: 1.65rem;
+    --group-space: 2rem;
   }
 }
 
@@ -181,21 +197,6 @@ h3 {
   text-wrap: pretty;
 }
 
-/* On a computer, longer texts have two straight edges. Smaller screens and short points stay aligned to the left,
-   because the gaps between words would be large. */
-.intro,
-.about-text p,
-.project-head p,
-.columns p,
-.technical li {
-  @media (min-width: 1081px) {
-    text-align: justify;
-    -webkit-hyphens: auto;
-    hyphens: auto;
-    hyphenate-limit-chars: 8 4 4;
-  }
-}
-
 h1,
 h2,
 h3,
@@ -242,15 +243,6 @@ a:hover {
 :focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 4px;
-}
-
-mark {
-  background: var(--mark);
-  color: inherit;
-  padding: 0.04em 0.16em;
-  margin: 0 -0.16em;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
 }
 
 .dark {
@@ -330,4 +322,22 @@ mark {
 
 main:focus {
   outline: 0;
+}
+
+/* The unit after a number, smaller than the number. */
+.unit {
+  font-size: 0.75em;
+}
+
+/* Links in a different order on phones. Each order is in the page, so the Tab key follows what is visible. */
+.large-only {
+  @media (max-width: 760px) {
+    display: none;
+  }
+}
+
+.small-only {
+  @media (min-width: 761px) {
+    display: none;
+  }
 }

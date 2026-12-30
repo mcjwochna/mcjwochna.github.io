@@ -1,0 +1,9 @@
+---
+/** A result such as "30 min → <9 min". Each unit stays with its number and is a little smaller. */
+interface Props {
+  text: string;
+}
+const parts = Astro.props.text.split(/(?<=\d)\s(min|s)(?!\p{L})/u);
+---
+
+{parts.map((part, i) => (i % 2 ? <small class="unit">&nbsp;{part}</small> : part))}

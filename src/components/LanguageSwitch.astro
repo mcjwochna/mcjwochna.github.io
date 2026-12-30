@@ -1,0 +1,63 @@
+---
+/** PL and EN in the menu bar. On smaller screens the other language is in the menu. */
+import { LANG_NAMES, LANGS, type Lang } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+  label: string;
+  path: (lang: Lang) => string;
+}
+const { lang, label, path } = Astro.props;
+// Polish first, as in the design.
+const codes = LANGS.toReversed();
+---
+
+<div class="switch languages-switch" role="group" aria-label={label}>
+  {
+    codes.map((code) => (
+      <a
+        class="language"
+        href={path(code)}
+        hreflang={code}
+        lang={code}
+        title={LANG_NAMES[code]}
+        aria-current={code === lang ? 'page' : undefined}
+      >
+        <span>{code.toUpperCase()}</span>
+      </a>
+    ))
+  }
+</div>
+
+<script>
+  /* A new language is a new page. This opens it at the place the reader was looking at. */
+  const KEY = 'place';
+  const blocks = [...document.querySelectorAll<HTMLElement>('main > *')];
+  const barHeight = () => document.querySelector('.bar')!.getBoundingClientRect().height;
+
+  /** The texts differ in length, so the place is a block and how much of it is already above the bar. */
+  function savePlace(path: string) {
+    const line = barHeight();
+    const index = blocks.findLastIndex((block) => block.getBoundingClientRect().top <= line);
+    if (index < 0) return;
+    const { top, height } = blocks[index].getBoundingClientRect();
+    sessionStorage.setItem(KEY, JSON.stringify({ path, index, part: (line - top) / height }));
+  }
+
+  function restorePlace() {
+    const saved = sessionStorage.getItem(KEY);
+    sessionStorage.removeItem(KEY);
+    if (!saved) return;
+    const { path, index, part } = JSON.parse(saved);
+    const block = blocks[index];
+    if (path !== location.pathname || !block) return;
+    const { top, height } = block.getBoundingClientRect();
+    scrollTo({ top: scrollY + top + part * height - barHeight(), behavior: 'instant' });
+  }
+
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.language')) {
+    link.addEventListener('click', () => savePlace(link.pathname));
+  }
+  // Styles and fonts change the height of the text. Safari runs this script before they are ready.
+  addEventListener('load', () => document.fonts.ready.then(restorePlace));
+</script>

@@ -1,8 +1,11 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const WIDTHS = [320, 360, 390, 768, 1024, 1181, 1440, 1600, 1905, 2560];
-const PROJECTS = ['power-bi-group-finance', 'clear-ai-writing', 'fabric-file-loader', 'fabric-parallel-notebooks'];
+const WIDTHS = [320, 360, 390, 768, 940, 941, 1024, 1025, 1181, 1440, 1600, 1905, 2560];
+const PROJECTS = ['power-bi-group-finance', 'fabric-parallel-notebooks', 'fabric-file-loader', 'clear-ai-writing'];
+const REPORT = /^https:\/\/app\.powerbi\.com\/view\?r=/;
+const LAST_DAY = '2027-02-25T23:59:00+01:00';
+const DAY_AFTER = '2027-02-26T00:01:00+01:00';
 const HOME_PAGES = [
   { path: '/', lang: 'en' },
   { path: '/pl/', lang: 'pl' },
@@ -30,7 +33,7 @@ for (const { path, lang } of [...HOME_PAGES, ...PROJECT_PAGES]) {
         const problems = await page.evaluate(() => {
           const found: string[] = [];
           if (document.documentElement.scrollWidth > innerWidth) found.push('horizontal scroll');
-          for (const el of document.querySelectorAll<HTMLElement>('.top a:not(.options a), .button, .copy, .text-link, summary')) {
+          for (const el of document.querySelectorAll<HTMLElement>('.top a, .top button, .button, .copy, .text-link, summary')) {
             const box = el.getBoundingClientRect();
             if (box.width && (box.height < 43.9 || box.width < 24)) found.push(`small target: ${el.textContent}`);
             if (box.right > innerWidth + 1) found.push(`outside the screen: ${el.textContent}`);
@@ -70,7 +73,7 @@ for (const { path, lang } of [...HOME_PAGES, ...PROJECT_PAGES]) {
 
     test('no line ends with a short word', async ({ page }) => {
       await page.goto(path);
-      const words = lang === 'pl' ? 'a|i|o|u|w|z|co|do|na|od|po|pod|za' : 'a|an|and|at|by|for|in|of|on|or|the|to|I';
+      const words = lang === 'pl' ? 'a|i|o|u|w|z|aby|albo|co|do|na|niż|od|oraz|po|pod|teraz|za|że|żeby' : 'a|an|and|at|by|for|in|of|on|or|so|that|the|to|I';
       // A normal space after a short word allows a line break there. A non-breaking one does not.
       const breaks = await page.locator('main').evaluate((main, list) => {
         const found = new RegExp(`(?<![\\p{L}\\p{N}'’-])(${list})[ \\n]+\\S+`, 'giu');
@@ -118,14 +121,65 @@ for (const { path, lang } of HOME_PAGES) {
       const rows = page.locator('.project');
       await expect(rows).toHaveCount(PROJECTS.length);
       for (const [i, project] of PROJECTS.entries()) {
-        // The report has two links, so its row is not a link.
-        const link = i === 0 ? rows.nth(i).locator('.text-link') : rows.nth(i);
+        // The report has more links, so its row is not a link.
+        const link = i === 0 ? rows.nth(i).locator('h3 a') : rows.nth(i);
         await expect(link).toHaveAttribute('href', `${path}projects/${project}/`);
         await expect(rows.nth(i).locator('.highlight b')).not.toBeEmpty();
       }
-      await expect(rows.first().locator('.button')).toHaveAttribute('href', /^https:\/\/app\.powerbi\.com\/view\?r=/);
+      await expect(rows.first().locator('.cover')).toHaveAttribute('href', `${path}projects/${PROJECTS[0]}/`);
       await expect(rows.first().locator('.report-note')).toContainText('2027');
       await expect(page.locator('.workspace a')).toHaveCount(0);
+    });
+
+    test('the report comes first on a computer, its page on a phone, and only the page after the last day', async ({ page }) => {
+      const project = `${path}projects/${PROJECTS[0]}/`;
+      const row = page.locator('.with-report');
+      const links = async () =>
+        (await row.locator('.actions a').filter({ visible: true }).evaluateAll((all) => all.map((a) => a.getAttribute('href')!)))
+          .map((href) => (REPORT.test(href) ? 'report' : href));
+      for (const [now, large, small] of [
+        [LAST_DAY, ['report', project], [project, 'report']],
+        [DAY_AFTER, [project], [project]],
+      ] as const) {
+        await page.clock.setFixedTime(now);
+        await page.goto(path);
+        for (const [width, expected] of [[1440, large], [390, small]] as const) {
+          await page.setViewportSize({ width, height: 900 });
+          expect(await links(), `${now}, ${width} px`).toEqual(expected);
+          await expect(row.locator('.actions .button').filter({ visible: true })).toHaveCount(1);
+        }
+        const note = expect(row.locator('.report-note'));
+        await (now === LAST_DAY ? note.toContainText('2027') : note.not.toContainText('2027'));
+      }
+      await expect(page.locator('a[href*="app.powerbi.com"]')).toHaveCount(0);
+    });
+
+    test('each job shows its results, and the details open and close by keyboard', async ({ page, browserName }) => {
+      await page.goto(path);
+      const jobs = page.locator('.job');
+      expect(await jobs.evaluateAll((all) => all.map((job) => job.querySelectorAll('.work > ul > li').length))).toEqual([3, 2, 2, 1]);
+      for (const job of await jobs.all()) {
+        const details = job.locator('details');
+        await expect(details.locator('ul')).toBeHidden();
+        await details.locator('summary').focus();
+        await page.keyboard.press('Enter');
+        await expect(details.locator('ul')).toBeVisible();
+        await expect(details.locator('.less')).toBeVisible();
+      }
+      if (browserName === 'chromium') {
+        const { violations } = await new AxeBuilder({ page }).include('#experience').analyze();
+        expect(violations.map((v) => v.id)).toEqual([]);
+      }
+      await page.keyboard.press('Enter');
+      await expect(jobs.last().locator('details ul')).toBeHidden();
+    });
+
+    test('both numbers in a result have their unit', async ({ page }) => {
+      await page.goto(path);
+      const results = page.locator('.key-result b, .facts dt, .highlight b');
+      const pairs = (await results.allTextContents()).filter((text) => /\d.*→.*\d/.test(text));
+      expect(pairs.length).toBe(4);
+      for (const text of pairs) expect(text).toMatch(/^[\d.,]+\u00a0(min|s) → <?[\d.,]+\u00a0\1$/);
     });
 
     test('project images alternate sides, and on small screens they are above the text', async ({ page }) => {
@@ -135,10 +189,14 @@ for (const { path, lang } of HOME_PAGES) {
           const [image, text] = [...row.children].map((el) => el.getBoundingClientRect());
           return { leftOfText: image.left < text.left, aboveText: image.bottom <= text.top + 1 };
         });
-      await page.setViewportSize({ width: 1440, height: 900 });
-      expect([(await boxes(0)).leftOfText, (await boxes(1)).leftOfText]).toEqual([true, false]);
-      await page.setViewportSize({ width: 390, height: 844 });
-      expect([(await boxes(0)).aboveText, (await boxes(1)).aboveText]).toEqual([true, true]);
+      for (const width of [1025, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        expect([(await boxes(0)).leftOfText, (await boxes(1)).leftOfText], `${width} px`).toEqual([true, false]);
+      }
+      for (const width of [390, 768, 1024]) {
+        await page.setViewportSize({ width, height: 844 });
+        expect([(await boxes(0)).aboveText, (await boxes(1)).aboveText], `${width} px`).toEqual([true, true]);
+      }
     });
 
     test('small screens: the menu opens, leads to a section and closes', async ({ page }) => {
@@ -164,12 +222,7 @@ for (const { path, lang, home, project } of PROJECT_PAGES) {
       await expect(page).toHaveTitle(`${heading} – Maciej Wochna`);
       const summary = (await page.locator('.project-head p').first().textContent())!.replaceAll('\u00a0', ' ');
       await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', summary);
-      const links = page.locator('.project-head .actions a');
-      await expect(links.last()).toHaveAttribute('href', `https://github.com/mcjwochna/${project}`);
-      if (project === 'power-bi-group-finance') {
-        await expect(links.first()).toHaveAttribute('href', /^https:\/\/app\.powerbi\.com\/view\?r=/);
-        await expect(page.locator('.report-note')).toContainText('2027');
-      }
+      await expect(page.locator(`.project-head .actions a[href="https://github.com/mcjwochna/${project}"]`)).toBeVisible();
     });
 
     test('the menu leads to the home page in the same language', async ({ page }) => {
@@ -183,8 +236,7 @@ for (const { path, lang, home, project } of PROJECT_PAGES) {
     test('a new language opens the same project', async ({ page }) => {
       await page.goto(path);
       const other = HOME_PAGES.find((candidate) => candidate.lang !== lang)!;
-      await page.locator('.settings summary').click();
-      await page.locator(`.settings a[lang="${other.lang}"]`).click();
+      await page.locator(`.languages-switch a[lang="${other.lang}"]`).click();
       await expect(page).toHaveURL(`${other.path}projects/${project}/`);
       await expect(page.locator('html')).toHaveAttribute('lang', other.lang);
     });
@@ -221,13 +273,12 @@ for (const { path, lang, home, project } of PROJECT_PAGES) {
       await expect(slider).toHaveCSS('touch-action', 'pan-y');
     });
 
-    test('the technical part is open, closes and has no accessibility violations', async ({ page }) => {
+    test('the technical part opens, closes and has no accessibility violations', async ({ page }) => {
       await page.goto(path);
       const technical = page.locator('.technical');
-      await expect(technical.locator('ul')).toBeVisible();
-      await technical.locator('summary').click();
       await expect(technical.locator('ul')).toBeHidden();
       await technical.locator('summary').click();
+      await expect(technical.locator('ul')).toBeVisible();
       const { violations } = await new AxeBuilder({ page }).include('.technical').analyze();
       expect(violations.map((v) => v.id)).toEqual([]);
     });
@@ -263,49 +314,75 @@ test('a swipe up on the images scrolls the page and does not move the slider', a
   await context.close();
 });
 
-test('longer texts are justified only on a computer', async ({ page }) => {
-  await page.goto('/pl/');
-  for (const [width, align] of [[1440, 'justify'], [390, 'start']] as const) {
-    await page.setViewportSize({ width, height: 900 });
-    await expect(page.locator('.about-text p').first()).toHaveCSS('text-align', align);
+test('the page of the report leads to its images, and after the last day not to the report', async ({ page }) => {
+  for (const { path } of PROJECT_PAGES.filter(({ project }) => project === PROJECTS[0])) {
+    const actions = page.locator('.project-head .actions a').filter({ visible: true });
+    const first = async () => (await actions.first().getAttribute('href'))!;
+    await page.clock.setFixedTime(LAST_DAY);
+    await page.goto(path);
+    expect(await first()).toMatch(REPORT);
+    await expect(actions.last()).toHaveAttribute('href', '#gallery');
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(await first()).toBe('#comparison');
+    await page.clock.setFixedTime(DAY_AFTER);
+    await page.reload();
+    await page.setViewportSize({ width: 1440, height: 900 });
+    expect(await first()).toBe('#comparison');
+    await expect(page.locator('a[href*="app.powerbi.com"]')).toHaveCount(0);
   }
 });
 
-test('the settings change the theme and the language, and the theme is remembered', async ({ page }) => {
+test('longer texts are aligned to the left', async ({ page }) => {
+  await page.goto('/pl/');
+  for (const text of ['.intro', '.about-text p']) await expect(page.locator(text).first()).toHaveCSS('text-align', 'start');
+});
+
+test('the toggle changes the theme by mouse and keyboard, and the theme is remembered in the other language', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/');
   const html = page.locator('html');
-  const settings = page.locator('.settings');
+  const toggle = page.getByRole('switch', { name: 'Dark theme' });
   await expect(html).toHaveAttribute('data-theme', 'light');
-  await settings.locator('summary').click();
-  await settings.getByRole('button', { name: 'Dark' }).click();
+  await expect(toggle).not.toBeChecked();
+  await toggle.click();
   await expect(html).toHaveAttribute('data-theme', 'dark');
-  const { violations } = await new AxeBuilder({ page }).include('.settings').analyze();
-  expect(violations.map((v) => v.id)).toEqual([]);
-  await settings.getByRole('link', { name: 'Polski' }).click();
+  await expect(toggle).toBeChecked();
+  await toggle.press('Space');
+  await expect(html).toHaveAttribute('data-theme', 'light');
+  await toggle.press('Enter');
+  await page.locator('.languages-switch a[lang="pl"]').click();
   await expect(html).toHaveAttribute('lang', 'pl');
   await expect(html).toHaveAttribute('data-theme', 'dark');
+  await expect(page.getByRole('switch', { name: 'Ciemny motyw' })).toBeChecked();
+});
+
+test('the languages are in the bar from 941 px, and below in the menu', async ({ page }) => {
+  await page.goto('/pl/');
+  for (const [width, inBar] of [[940, false], [941, true]] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(page.locator('.languages-switch')).toBeVisible({ visible: inBar });
+    await expect(page.locator('.menu')).toBeVisible({ visible: !inBar });
+    await expect(page.locator('.theme-toggle')).toBeVisible();
+  }
 });
 
 test('changing the language or the theme keeps the place on the page', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  const settings = page.locator('.settings');
+  const toggle = page.locator('.theme-toggle');
   const top = (id: string) => page.locator(id).evaluate((el) => Math.round(el.getBoundingClientRect().top));
   for (const id of ['#projects', '#experience', '#process', '#references']) {
     await page.locator(id).evaluate((el) => {
       scrollTo({ top: scrollY + el.getBoundingClientRect().top + 100, behavior: 'instant' });
     });
     const start = await top(id);
-    await settings.locator('summary').click();
-    for (const choice of ['[data-theme-choice="dark"]', '[data-theme-choice="light"]']) {
-      await settings.locator(choice).click();
-      expect(await top(id), `${id} ${choice}`).toBe(start);
+    for (const theme of ['dark', 'light']) {
+      await toggle.click();
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+      expect(await top(id), `${id} ${theme}`).toBe(start);
     }
-    // The settings are still open here and closed again on the new page.
     for (const lang of ['pl', 'en']) {
-      if (lang === 'en') await settings.locator('summary').click();
-      await settings.locator(`a[lang="${lang}"]`).click();
+      await page.locator(`.languages-switch a[lang="${lang}"]`).click();
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
       // Sections differ in height between the languages, so a small shift is expected.
       await expect.poll(async () => Math.abs((await top(id)) - start), `${id} ${lang}`).toBeLessThan(40);
@@ -313,18 +390,16 @@ test('changing the language or the theme keeps the place on the page', async ({ 
   }
 });
 
-test('using the settings by keyboard does not move the page', async ({ page }) => {
+test('changing the theme by keyboard does not move the page', async ({ page }) => {
   await page.setViewportSize({ width: 1905, height: 945 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/#process');
   const top = () => page.locator('#process').evaluate((el) => Math.round(el.getBoundingClientRect().top));
   await expect.poll(top).toBeLessThan(70);
   const start = await top();
-  await page.locator('.settings summary').focus();
+  await page.locator('.theme-toggle').focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('.settings')).toHaveAttribute('open');
-  await page.keyboard.press('Escape');
-  await expect(page.locator('.settings')).not.toHaveAttribute('open');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   // Two frames, so a wrong scroll has time to happen.
   await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
   expect(await top()).toBe(start);
@@ -359,6 +434,9 @@ test('the e-mail address can be copied', async ({ page, context, browserName }) 
   await copy.click();
   await expect(page.locator('.copy-done')).toBeVisible();
   await expect(status).toHaveText('Copied!');
+  await expect(page.locator('.copy')).toHaveAccessibleName('Copied!');
+  const { violations } = await new AxeBuilder({ page }).include('.email').options({ rules: { 'label-content-name-mismatch': { enabled: true } } }).analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
   expect((await row.boundingBox())!.width).toBe(before!.width);
   if (browserName === 'chromium') {
     const address = await page.locator('.email a').textContent();
@@ -366,6 +444,7 @@ test('the e-mail address can be copied', async ({ page, context, browserName }) 
   }
   await expect(page.locator('.copy-idle')).toBeVisible();
   await expect(status).toBeEmpty();
+  await expect(copy).toBeVisible();
 });
 
 test('when copying fails, the address is selected and a message appears', async ({ page }) => {
@@ -376,7 +455,10 @@ test('when copying fails, the address is selected and a message appears', async 
   await page.locator('.copy').click();
   await expect(page.locator('.copy-error')).toBeVisible();
   await expect(page.locator('.email').getByRole('status')).toContainText('could not be copied');
+  await expect(page.locator('.copy')).toHaveAccessibleName('Copy failed');
   expect(await page.evaluate(() => getSelection()!.toString())).toBe(await page.locator('.email a').textContent());
+  const { violations } = await new AxeBuilder({ page }).include('.email').options({ rules: { 'label-content-name-mismatch': { enabled: true } } }).analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
 });
 
 test('the contact links work and follow in order with the Tab key', async ({ page, browserName }) => {
@@ -426,8 +508,10 @@ test('a phone has the CV and the other language in the menu, and phrases large e
 });
 
 test('a project page ends with the next project and contact, and its images open in full size', async ({ page, request }) => {
-  await page.goto('/pl/projects/fabric-parallel-notebooks/');
-  await expect(page.locator('.next-project')).toHaveAttribute('href', `/pl/projects/${PROJECTS[0]}/`);
+  for (const [i, project] of PROJECTS.entries()) {
+    await page.goto(`/pl/projects/${project}/`);
+    await expect(page.locator('.next-project')).toHaveAttribute('href', `/pl/projects/${PROJECTS[(i + 1) % PROJECTS.length]}/`);
+  }
   await expect(page.locator('.project-end .button')).toHaveAttribute('href', '/pl/#contact');
   const images = await page.locator('.zoom, .zoom-links a').evaluateAll((all) => all.map((a) => a.getAttribute('href')!));
   expect(images.length).toBe(4);

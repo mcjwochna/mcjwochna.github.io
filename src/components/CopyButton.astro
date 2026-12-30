@@ -24,13 +24,18 @@ const { value, texts } = Astro.props;
     const address = button.previousElementSibling;
     const status = button.nextElementSibling as HTMLElement;
     let timer = 0;
+    // The name always matches the visible text, so voice control can find the button.
+    const showName = (state: 'idle' | 'done' | 'error') =>
+      button.setAttribute('aria-label', button.querySelector(`.copy-${state}`)!.textContent!.trim());
 
     const show = (state: 'done' | 'error') => {
       button.dataset.state = state;
+      showName(state);
       status.textContent = status.dataset[state] ?? '';
       clearTimeout(timer);
       timer = window.setTimeout(() => {
         delete button.dataset.state;
+        showName('idle');
         status.textContent = '';
       }, MESSAGE_MS);
     };

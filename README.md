@@ -14,8 +14,8 @@ Personal website in English (`/`) and Polish (`/pl/`). Built with Astro and plai
 
 | What | Where |
 |---|---|
-| Texts | `src/content/home/en.json` and `pl.json`. `**text**` is highlighted. In the sample request, the three unclear phrases are in `{braces}` |
-| Projects | Texts: `src/content/projects/en` and `pl`, one file per project, `` `code` `` in backticks. Shared headings: `projects` in the home page texts. Images and order: `src/lib/projects.ts` |
+| Texts | `src/content/home/en.json` and `pl.json`. `**text**` is bold. In the sample request, the three unclear phrases are in `{braces}` |
+| Projects | Texts: `src/content/projects/en` and `pl`, one file per project, `` `code` `` in backticks. Shared headings: `projects` in the home page texts. Images, order and the last day of the live report: `src/lib/projects.ts` |
 | Name, role and links | `src/lib/site.ts` |
 | Photo | Save it as `src/assets/portrait.png` (or `.webp`, `.avif`, `.jpg`). It replaces the placeholder. Without it the site builds locally, but not on GitHub |
 | CV | `public/cv`, one file per language. The addresses are in `src/lib/site.ts` |

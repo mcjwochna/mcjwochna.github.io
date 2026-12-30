@@ -52,7 +52,7 @@
   display: flex;
   gap: 1.25rem;
 
-  @media (max-width: 760px) {
+  @media (max-width: 940px) {
     display: none;
   }
 }
@@ -75,12 +75,13 @@
 .menu {
   display: none;
 
-  @media (max-width: 760px) {
+  /* Below this width the sections, the languages and the theme do not fit in one row. */
+  @media (max-width: 940px) {
     display: block;
   }
 }
 
-/* The menu on small screens and the settings: a button that opens a panel. */
+/* The menu on small screens: a button that opens a panel. */
 .dropdown {
   position: relative;
 }
@@ -116,70 +117,85 @@
   outline-color: var(--accent);
 }
 
-.settings summary {
-  margin-right: -0.75rem;
-}
-
-.settings summary:hover,
-.settings[open] summary {
-  color: var(--sky);
-}
-
-.settings svg {
-  width: 1.375rem;
-  height: 1.375rem;
-  fill: currentColor;
-}
-
-.settings > div {
-  min-width: 9.5rem;
-  padding: 0.625rem 0.75rem 0.75rem;
-}
-
-.settings p {
-  color: var(--soft);
-  font-size: 0.75rem;
-}
-
-.settings p:nth-of-type(2) {
-  margin-top: 0.5rem;
-}
-
-.options {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2px;
-  margin-top: 0.125rem;
-}
-
-.top .options > * {
+/* Language and theme: a field with the active half filled, square and as high as the contact button.
+   The bar is navy in both themes, so the colours do not change. The field is lower than the 44px target around it. */
+.switch {
+  --field: 2.25rem;
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
-  min-height: 1.75rem;
-  padding: 0 0.5rem;
+  height: 2.75rem;
+  padding: 0;
   border: 0;
-  background: var(--mark);
-  color: var(--ink);
+  background: none;
+  color: var(--sky);
   font: inherit;
-  font-size: 0.8125rem;
-  cursor: pointer;
+}
 
-  /* Fingers need a larger target than a mouse. */
-  @media (pointer: coarse) {
-    min-height: 2.75rem;
+.switch::before {
+  content: '';
+  position: absolute;
+  inset: calc((2.75rem - var(--field)) / 2) 0;
+  background: rgb(255 255 255 / 10%);
+}
+
+.switch span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.375rem;
+  height: var(--field);
+}
+
+.languages-switch {
+  @media (max-width: 940px) {
+    display: none;
   }
 }
 
-.top .options > :hover {
-  background: var(--tint);
+.top .languages-switch a {
+  font-size: 0.8125rem;
+  font-weight: 650;
 }
 
-.top .options > [aria-current],
-.top .options > [aria-pressed='true'] {
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 650;
+.languages-switch [aria-current] span,
+[data-theme='light'] .sun,
+[data-theme='dark'] .moon {
+  background: var(--sky);
+  color: var(--navy);
+}
+
+.languages-switch a:not([aria-current]):hover span,
+.theme-toggle:hover::before {
+  background: rgb(255 255 255 / 20%);
+}
+
+.theme-toggle {
+  cursor: pointer;
+}
+
+.theme-toggle span {
+  @media (max-width: 480px) {
+    width: 1.75rem;
+  }
+}
+
+/* On the narrowest phones only the icon of the current theme fits. */
+[data-theme='light'] .moon,
+[data-theme='dark'] .sun {
+  @media (max-width: 340px) {
+    display: none;
+  }
+}
+
+.theme-toggle svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .menu a[aria-current] {
@@ -198,6 +214,10 @@
 
   @media (max-width: 760px) {
     padding: 0 0.75rem;
+  }
+
+  @media (max-width: 340px) {
+    padding: 0 0.5rem;
   }
 }
 

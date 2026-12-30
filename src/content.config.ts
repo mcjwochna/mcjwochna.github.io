@@ -16,7 +16,7 @@ const home = defineCollection({
     description: text,
     skip: text,
     menu: text,
-    settings: z.strictObject({ label: text, language: text, theme: text, light: text, dark: text }),
+    settings: z.strictObject({ language: text, darkTheme: text }),
     photo: text,
     /** The order here and in the files is the order in the menu. */
     nav: z.strictObject({
@@ -58,13 +58,16 @@ const home = defineCollection({
       view: text,
       /** Under the link to a live report. */
       reportNote: text,
-      note: text,
+      /** The same place, when the report is no longer available. */
+      reportExpired: text,
       /** A project without a page, because its code is not public. */
       workspace: named.extend({ label: text }),
       /** Headings and labels of the project pages. */
       page: z.strictObject({
         report: text,
-        reportNote: text,
+        /** Links from the report's page to its images. */
+        compare: text,
+        gallery: text,
         code: text,
         comparison: text,
         before: text,
@@ -84,10 +87,15 @@ const home = defineCollection({
     experience: z.strictObject({
       heading: text,
       cv: text,
-      jobs: z.array(z.strictObject({ when: text, firm: text, role: text, items: z.array(highlighted) })),
+      more: text,
+      less: text,
+      /** The results are always visible, the details open under them. */
+      jobs: z.array(
+        z.strictObject({ when: text, firm: text, role: text, results: z.array(highlighted), details: z.array(text) }),
+      ),
     }),
     process: z.strictObject({ heading: text, steps: z.array(named) }),
-    tools: z.strictObject({ heading: text, lead: text, rows: z.array(named) }),
+    tools: z.strictObject({ heading: text, rows: z.array(named) }),
     about: z.strictObject({ heading: text, paragraphs: z.array(text) }),
     education: z.strictObject({
       heading: text,
@@ -129,8 +137,8 @@ const projects = defineCollection({
     name: text,
     title: text,
     summary: text,
-    /** The author of the original project, shown on the home page. */
-    credit: text.optional(),
+    /** A shorter description for the home page. */
+    cardText: text,
     /** Text alternative of the image on the home page. */
     cover: text,
     /** The result on the home page, always with the test conditions. */

@@ -2,10 +2,11 @@
   "name": "Fabric parallel notebooks",
   "title": "Dwanaście kroków w pipeline zamienia się w jeden",
   "summary": "Jeden krótki notebook uruchamia wiele ładowań tabel naraz i pilnuje kolejności tam, gdzie ma ona znaczenie.",
+  "cardText": "Notebook uruchamia ładowanie tabel równolegle i zachowuje kolejność zależnych zadań.",
   "cover": "Cztery tabele ładują się obok siebie, a tabela sprzedaży czeka na wszystkie",
   "highlight": {
-    "value": "222 → 100 s",
-    "conditions": "12 tabel po 500 000 wierszy. Microsoft Fabric (wersja próbna), mediana z trzech prób, 28 grudnia 2026, dane syntetyczne."
+    "value": "222 s → 100 s",
+    "conditions": "12 tabel po 500 tys. wierszy. Mediana trzech prób w Fabric."
   },
   "stack": [
     "Microsoft Fabric",

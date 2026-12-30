@@ -1,9 +1,9 @@
 ---
-/** Text with **highlighted** fragments. */
+/** Text with **important** fragments in bold. */
 interface Props {
   text: string;
 }
 const parts = Astro.props.text.split('**');
 ---
 
-{parts.map((part, i) => (i % 2 ? <mark>{part}</mark> : part))}
+{parts.map((part, i) => (i % 2 ? <strong>{part}</strong> : part))}

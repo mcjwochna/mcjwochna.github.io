@@ -2,10 +2,11 @@
   "name": "Group finance report",
   "title": "From a crowded spreadsheet to one clear report",
   "summary": "A Power BI report that joins four data sources and three currencies, shows one income statement for a group of companies and compares it with the prior year and the budget.",
+  "cardText": "One Power BI report combines four sources and three currencies to compare group results with the budget and last year.",
   "cover": "Finance report with four key numbers, a short income statement and four charts",
   "highlight": {
-    "value": "68.7 → 0.08 s",
-    "conditions": "Time of the main query. Power BI Desktop, one laptop, median of three runs, synthetic data."
+    "value": "68.7 s → 0.08 s",
+    "conditions": "Main Power BI Desktop query, median of three runs on one laptop."
   },
   "stack": [
     "Power BI",
