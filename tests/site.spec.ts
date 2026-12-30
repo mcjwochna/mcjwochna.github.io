@@ -227,21 +227,6 @@ for (const { path, lang, home, project } of PROJECT_PAGES) {
       await expect(page.locator(`.project-head .actions a[href="https://github.com/mcjwochna/${project}"]`)).toBeVisible();
     });
 
-    test('one visible link leads to the home page from any place, on every screen', async ({ page }) => {
-      const link = page.locator('.home-link');
-      for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [1080, 800], [1440, 900], [1905, 945], [3440, 1440]]) {
-        await page.setViewportSize({ width, height });
-        await page.goto(path);
-        await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
-        await expect(link, `${width} px`).toBeInViewport({ ratio: 1 });
-        await expect(link).toHaveText(lang === 'pl' ? /Strona główna/ : /Home page/);
-      }
-      await link.click();
-      await expect(page).toHaveURL(home);
-      await expect(page.locator('h1')).toBeInViewport();
-      await expect(link).toHaveCount(0);
-    });
-
     test('the menu leads to the home page in the same language', async ({ page }) => {
       await page.goto(path);
       await page.locator('.top nav a').first().click();

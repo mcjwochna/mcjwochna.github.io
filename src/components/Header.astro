@@ -21,14 +21,6 @@ const otherLangs = LANGS.filter((code) => code !== lang);
 <header class="dark bar">
   <div class="wrap top">
     <a class="name" href={home || '#top'}>{NAME}</a>
-    {
-      home && (
-        <a class="home-link" href={home}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5L12 4l8.5 7.5M6 9.5V20h4.5v-5.5h3V20H18V9.5"></path></svg>
-          {t.home}
-        </a>
-      )
-    }
     <nav>{links.map(([id, label]) => <a href={`${home}#${id}`}>{label}</a>)}</nav>
     <a class="contact-link" href={`${home}#contact`}>{contact}</a>
     <details class="dropdown menu">
