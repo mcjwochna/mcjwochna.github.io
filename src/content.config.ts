@@ -16,6 +16,8 @@ const home = defineCollection({
     description: text,
     skip: text,
     menu: text,
+    /** The link in the bar of the other pages. */
+    home: text,
     settings: z.strictObject({ language: text, darkTheme: text }),
     photo: text,
     /** The order here and in the files is the order in the menu. */

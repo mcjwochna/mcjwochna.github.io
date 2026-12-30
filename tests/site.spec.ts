@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const WIDTHS = [320, 360, 390, 768, 940, 941, 1024, 1025, 1181, 1440, 1600, 1905, 2560];
+const WIDTHS = [320, 341, 360, 375, 381, 389, 390, 480, 481, 768, 940, 941, 1024, 1025, 1181, 1440, 1600, 1905, 2560];
 const PROJECTS = ['power-bi-group-finance', 'fabric-parallel-notebooks', 'fabric-file-loader', 'clear-ai-writing'];
 const REPORT = /^https:\/\/app\.powerbi\.com\/view\?r=/;
 const LAST_DAY = '2027-02-25T23:59:00+01:00';
@@ -31,11 +31,13 @@ for (const { path, lang } of [...HOME_PAGES, ...PROJECT_PAGES]) {
       for (const width of WIDTHS) {
         await page.setViewportSize({ width, height: 900 });
         const problems = await page.evaluate(() => {
+          const edge = document.querySelector('.top')!.getBoundingClientRect().right;
           const found: string[] = [];
           if (document.documentElement.scrollWidth > innerWidth) found.push('horizontal scroll');
           for (const el of document.querySelectorAll<HTMLElement>('.top a, .top button, .button, .copy, .text-link, summary')) {
             const box = el.getBoundingClientRect();
             if (box.width && (box.height < 43.9 || box.width < 24)) found.push(`small target: ${el.textContent}`);
+            if (el.closest('.top') && box.right > edge + 1) found.push(`outside the bar: ${el.textContent}`);
             if (box.right > innerWidth + 1) found.push(`outside the screen: ${el.textContent}`);
           }
           if (document.querySelector('.top')!.getBoundingClientRect().height > 80) found.push('menu in two rows');
@@ -223,6 +225,21 @@ for (const { path, lang, home, project } of PROJECT_PAGES) {
       const summary = (await page.locator('.project-head p').first().textContent())!.replaceAll('\u00a0', ' ');
       await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', summary);
       await expect(page.locator(`.project-head .actions a[href="https://github.com/mcjwochna/${project}"]`)).toBeVisible();
+    });
+
+    test('one visible link leads to the home page from any place, on every screen', async ({ page }) => {
+      const link = page.locator('.home-link');
+      for (const [width, height] of [[320, 640], [390, 844], [768, 1024], [1080, 800], [1440, 900], [1905, 945], [3440, 1440]]) {
+        await page.setViewportSize({ width, height });
+        await page.goto(path);
+        await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+        await expect(link, `${width} px`).toBeInViewport({ ratio: 1 });
+        await expect(link).toHaveText(lang === 'pl' ? /Strona główna/ : /Home page/);
+      }
+      await link.click();
+      await expect(page).toHaveURL(home);
+      await expect(page.locator('h1')).toBeInViewport();
+      await expect(link).toHaveCount(0);
     });
 
     test('the menu leads to the home page in the same language', async ({ page }) => {

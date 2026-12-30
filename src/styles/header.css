@@ -16,7 +16,7 @@
     gap: 0.75rem;
   }
 
-  @media (max-width: 380px) {
+  @media (max-width: 480px) {
     gap: 0.4rem;
   }
 }
@@ -46,6 +46,42 @@
   @media (max-width: 340px) {
     font-size: 0.75rem;
   }
+}
+
+/* On the other pages: always visible, one click to the home page. When there is no room for both, it replaces the name. */
+.top .home-link {
+  gap: 0.4rem;
+  font-weight: 650;
+  white-space: nowrap;
+
+  @media (max-width: 1080px) {
+    margin-right: auto;
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 340px) {
+    font-size: 0.8125rem;
+  }
+}
+
+.top .name:has(+ .home-link) {
+  @media (max-width: 1080px) {
+    display: none;
+  }
+}
+
+.home-link:hover {
+  box-shadow: inset 0 -3px var(--sky);
+}
+
+.home-link svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .top nav {
@@ -180,10 +216,10 @@
   }
 }
 
-/* On the narrowest phones only the icon of the current theme fits. */
+/* On narrow phones only the icon of the current theme fits. */
 [data-theme='light'] .moon,
 [data-theme='dark'] .sun {
-  @media (max-width: 340px) {
+  @media (max-width: 389px) {
     display: none;
   }
 }

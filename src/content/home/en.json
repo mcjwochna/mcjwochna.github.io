@@ -2,6 +2,7 @@
   "description": "I turn messy business data into numbers people trust. Financial reports in Power BI and data platforms in Microsoft Fabric. Data Engineer & BI Consultant, Poland.",
   "skip": "Skip to content",
   "menu": "Menu",
+  "home": "Home page",
   "settings": {
     "language": "Language",
     "darkTheme": "Dark theme"
