@@ -18,7 +18,7 @@ Personal website in English (`/`) and Polish (`/pl/`). Built with Astro and plai
 | Projects | Texts: `src/content/projects/en` and `pl`, one file per project, `` `code` `` in backticks. Shared headings: `projects` in the home page texts. Images and order: `src/lib/projects.ts` |
 | Name, role and links | `src/lib/site.ts` |
 | Photo | Save it as `src/assets/portrait.png` (or `.webp`, `.avif`, `.jpg`). It replaces the placeholder. Without it the site builds locally, but not on GitHub |
-| CV | `public/cv/Maciej_Wochna_CV.pdf`, the version without a phone number |
+| CV | `public/cv/maciej_wochna_cv_eng.pdf` |
 | Colours and layout | `src/styles`: `base.css`, `header.css`, `request.css`, `sections.css`, `projects.css`. Rules for small screens are inside the element they change |
 | Light and dark theme | Colours at the top of `src/styles/base.css`. `public/theme.js` picks the theme before the page shows |
 | Social media images | `public/og-en.png` and `og-pl.png`, 1200 × 630 px |

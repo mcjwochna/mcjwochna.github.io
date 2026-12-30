@@ -327,7 +327,7 @@ test('the CV downloads as a PDF', async ({ page }) => {
   await page.goto('/');
   const download = page.waitForEvent('download');
   await page.locator('#experience a[download]').click();
-  expect((await download).suggestedFilename()).toBe('Maciej_Wochna_CV.pdf');
+  expect((await download).suggestedFilename()).toBe('maciej_wochna_cv_eng.pdf');
 });
 
 test('the e-mail address can be copied', async ({ page, context, browserName }) => {

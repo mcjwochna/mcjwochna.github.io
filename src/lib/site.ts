@@ -9,7 +9,7 @@ export const ROLE = 'Data Engineer & BI Consultant';
 export const EMAIL = 'maciej.wochna@gmail.com';
 export const LINKEDIN = 'https://www.linkedin.com/in/wochnamaciej/';
 export const GITHUB = 'https://github.com/mcjwochna';
-export const CV = '/cv/Maciej_Wochna_CV.pdf';
+export const CV = '/cv/maciej_wochna_cv_eng.pdf';
 
 /** The default language is at the root, the others in their own folder. */
 export const homePath = (lang: Lang) => (lang === DEFAULT_LANG ? '/' : `/${lang}/`);
