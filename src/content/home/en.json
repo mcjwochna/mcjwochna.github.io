@@ -34,8 +34,8 @@
     "note": "Fictional example"
   },
   "result": {
-    "value": "30 → <8 min",
-    "text": "At ONEX GROUP, I cut data refresh time by running PySpark notebooks in parallel.",
+    "value": "30 → <9 min",
+    "text": "At ONEX GROUP, I cut data refresh time by loading tables in parallel instead of one after another.",
     "bars": [
       {
         "label": "Before",
@@ -43,7 +43,7 @@
       },
       {
         "label": "After",
-        "value": "under 8 min"
+        "value": "under 9 min"
       }
     ]
   },
@@ -54,7 +54,7 @@
     },
     {
       "value": "10 years",
-      "label": "of work with documentation, contracts and regulations in public procurement and financial reports"
+      "label": "of work with documentation, contracts and regulations in public procurement"
     },
     {
       "value": "2 languages",
@@ -126,20 +126,22 @@
         "firm": "Astral Forest",
         "role": "Data Engineer / BI Consultant",
         "items": [
-          "Build data pipelines in Microsoft Fabric and improve API data ingestion in Python and PySpark.",
-          "Add data quality checks and create the semantic models behind Power BI reports.",
-          "Develop CI/CD in Azure DevOps, so that changes in Fabric and Power BI are released quickly and safely.",
-          "Create reusable AI agent skills for coding, testing and reporting."
+          "Delivered Microsoft Fabric implementation work, including pipelines, PySpark notebooks, new API sources and data quality checks.",
+          "Developed CI/CD for Fabric and Power BI, and became the person colleagues ask about releases.",
+          "Improved API data ingestion in Python and PySpark.",
+          "Used AI agents in daily coding, checked their output, and created reusable skills for coding, testing and reporting, which I shared with the team.",
+          "Clarified requirements with clients and the team, tested ideas in proofs of concept and explained solutions."
         ]
       },
       {
         "when": "Jan 2024 – present",
         "firm": "JM Innovative Cosmetics",
-        "role": "Business Intelligence Developer / Consultant",
+        "role": "BI Consultant",
         "items": [
-          "Built Power BI financial reporting, including P&L statements, from ERP data.",
-          "Automated manual reports, which shortened the monthly reporting cycle.",
-          "Train business users and present findings to executives."
+          "Replaced separate Excel files prepared by department managers with ERP-based Power BI reporting used daily by managers and executives.",
+          "Took ownership of the model, DAX measures and report design for P&L, profitability, sales commissions and budget comparisons.",
+          "Gathered requirements, estimated the work, reconciled data between sources and administered the Power BI Service.",
+          "Trained business users and started building a shared semantic model as the base for new reports."
         ]
       },
       {
@@ -147,9 +149,11 @@
         "firm": "ONEX GROUP",
         "role": "Data Engineer / BI Consultant",
         "items": [
-          "Cut data refresh time **from 30 to under 8 minutes** by running PySpark notebooks in parallel.",
-          "Designed and implemented a Medallion architecture in Microsoft Fabric Lakehouse for multi-million-row data.",
-          "Developed a data quality framework in Python that detects ingestion errors early."
+          "Cut a Fabric refresh by over 70%, **from about 30 to less than 9 minutes**, by replacing sequential table loads with a single notebook that ran them in parallel.",
+          "Independently designed and implemented a Medallion architecture for a client proof of concept, from source connections to SQL views.",
+          "Built bronze, silver and gold tables in various client projects, and Python checks for duplicates, wrong formats and empty rows.",
+          "Combined data from several systems in one report, so the client could follow a process from start to finish.",
+          "Optimised semantic models, designed Power BI reports and presented solutions to clients."
         ]
       },
       {
@@ -157,8 +161,9 @@
         "firm": "University Hospital No. 2, Bydgoszcz",
         "role": "Senior Public Procurement Specialist",
         "items": [
-          "Managed public procurement for hospital infrastructure and led the preparation of annual financial reports.",
-          "Turned unstructured procurement data into datasets for vendor selection and budget allocation."
+          "Independently ran over 140 public tenders for medicines, medical equipment and construction works.",
+          "Analysed requirements, specifications, bids and contracts, and applied public procurement regulations.",
+          "Built reusable Excel tools to compare bids, and prepared annual reports on tenders, budget and spending for the procurement department."
         ]
       }
     ]
@@ -194,7 +199,7 @@
       },
       {
         "name": "Power BI",
-        "text": "Semantic models, financial reports, DAX, Power Query, Excel"
+        "text": "Semantic models, star schema, financial reports, IBCS report design, DAX, Power Query, Excel"
       },
       {
         "name": "Python and PySpark",
@@ -210,7 +215,7 @@
       },
       {
         "name": "Claude Code",
-        "text": "AI agents and reusable skills for code, tests and reviews, Azure AI Foundry"
+        "text": "AI agents, reusable skills, MCP, hooks and evaluations for code, tests and reviews, Azure AI Foundry"
       }
     ]
   },
@@ -228,7 +233,7 @@
       {
         "icon": "degree",
         "when": "2013",
-        "name": "Master of Laws",
+        "name": "Master’s degree in Law",
         "text": "Nicolaus Copernicus University in Toruń"
       },
       {
@@ -266,7 +271,7 @@
         "author": "Cell F12, sales report"
       },
       {
-        "quote": "I used to have half an hour to myself. Now I get less than eight minutes.",
+        "quote": "I used to have half an hour to myself. Now I get less than nine minutes.",
         "author": "Data refresh"
       },
       {

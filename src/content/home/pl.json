@@ -34,8 +34,8 @@
     "note": "Przykład fikcyjny"
   },
   "result": {
-    "value": "30 → <8 min",
-    "text": "W ONEX GROUP skróciłem czas odświeżania danych, uruchamiając notebooki PySpark równolegle.",
+    "value": "30 → <9 min",
+    "text": "W ONEX GROUP skróciłem czas odświeżania danych, ładując tabele równolegle zamiast po kolei.",
     "bars": [
       {
         "label": "Przed",
@@ -43,7 +43,7 @@
       },
       {
         "label": "Po",
-        "value": "poniżej 8 min"
+        "value": "poniżej 9 min"
       }
     ]
   },
@@ -54,7 +54,7 @@
     },
     {
       "value": "10 lat",
-      "label": "pracy z dokumentacjami, umowami i przepisami w zamówieniach publicznych i raportach finansowych"
+      "label": "pracy z dokumentacjami, umowami i przepisami w zamówieniach publicznych"
     },
     {
       "value": "2 języki",
@@ -126,20 +126,22 @@
         "firm": "Astral Forest",
         "role": "Data Engineer / BI Consultant",
         "items": [
-          "Buduję przepływy danych w Microsoft Fabric i usprawniam pobieranie danych z API w Pythonie i PySpark.",
-          "Dodaję kontrole jakości danych i tworzę modele semantyczne, na których działają raporty w Power BI.",
-          "Rozwijam CI/CD w Azure DevOps, żeby zmiany w Fabric i Power BI wdrażać szybko i bezpiecznie.",
-          "Tworzę skille dla agentów AI, które wspierają kodowanie, testy i raportowanie."
+          "Realizowałem wdrożenia Microsoft Fabric, w tym przepływy danych, notebooki PySpark, nowe źródła API i kontrole jakości danych.",
+          "Rozwijałem CI/CD dla Fabric i Power BI. Stałem się osobą, którą zespół pyta o wdrożenia.",
+          "Usprawniłem pobieranie danych z API w Pythonie i PySpark.",
+          "Używałem agentów AI w codziennym kodowaniu i sprawdzałem ich wyniki. Stworzyłem skille do kodowania, testów i raportowania, które udostępniłem zespołowi.",
+          "Doprecyzowywałem wymagania z klientami i zespołem, sprawdzałem pomysły w proof of concept i wyjaśniałem rozwiązania."
         ]
       },
       {
         "when": "styczeń 2024 – obecnie",
         "firm": "JM Innovative Cosmetics",
-        "role": "Business Intelligence Developer / Consultant",
+        "role": "BI Consultant",
         "items": [
-          "Zbudowałem w Power BI raporty finansowe z danych ERP, w tym rachunek zysków i strat.",
-          "Zautomatyzowałem ręczne raporty, co skróciło miesięczny cykl raportowania.",
-          "Szkolę użytkowników biznesowych i przedstawiam wnioski zarządowi."
+          "Zastąpiłem osobne pliki Excel, przygotowywane przez kierowników działów, raportami Power BI na danych z ERP, z których kierownicy i zarząd korzystają codziennie.",
+          "Przejąłem odpowiedzialność za model, miary DAX i wygląd raportów: rachunek wyników, rentowność, prowizje od sprzedaży i porównania z budżetem.",
+          "Zbierałem wymagania, wyceniałem prace, uzgadniałem dane między źródłami i zarządzałem Power BI Service.",
+          "Szkoliłem użytkowników i zacząłem budować wspólny model semantyczny jako podstawę nowych raportów."
         ]
       },
       {
@@ -147,9 +149,11 @@
         "firm": "ONEX GROUP",
         "role": "Data Engineer / BI Consultant",
         "items": [
-          "Skróciłem czas odświeżania danych **z 30 do poniżej 8 minut**, uruchamiając notebooki PySpark równolegle.",
-          "Zaprojektowałem i wdrożyłem architekturę Medallion w Microsoft Fabric Lakehouse dla danych liczących wiele milionów wierszy.",
-          "Opracowałem w Pythonie mechanizm kontroli jakości danych, który wcześnie wykrywa błędy ładowania."
+          "Skróciłem odświeżanie danych w Fabric o ponad 70%, **z około 30 do mniej niż 9 minut**, zastępując ładowanie tabel po kolei jednym notebookiem, który uruchamiał je równolegle.",
+          "Samodzielnie zaprojektowałem i wdrożyłem architekturę Medallion w proof of concept dla klienta, od połączeń ze źródłami po widoki SQL.",
+          "Budowałem tabele bronze, silver i gold w projektach dla różnych klientów oraz kontrole w Pythonie, które wykrywały duplikaty, błędne formaty i puste wiersze.",
+          "Połączyłem dane z kilku systemów w jednym raporcie, aby klient mógł śledzić proces od początku do końca.",
+          "Optymalizowałem modele semantyczne, projektowałem raporty Power BI i prezentowałem je klientom."
         ]
       },
       {
@@ -157,8 +161,9 @@
         "firm": "Szpital Uniwersytecki nr 2 w Bydgoszczy",
         "role": "Starszy specjalista ds. zamówień publicznych",
         "items": [
-          "Prowadziłem zamówienia publiczne na infrastrukturę szpitala i kierowałem przygotowaniem rocznych sprawozdań finansowych.",
-          "Porządkowałem dane o zamówieniach w zestawienia, które pomagały wybierać dostawców i dzielić budżet."
+          "Samodzielnie przeprowadziłem ponad 140 przetargów na leki, sprzęt medyczny i roboty budowlane.",
+          "Analizowałem wymagania, specyfikacje, oferty i umowy, stosując przepisy o zamówieniach publicznych.",
+          "Zbudowałem w Excelu narzędzia wielokrotnego użytku do porównywania ofert i przygotowywałem dla działu zamówień roczne raporty o przetargach, budżecie i wydatkach."
         ]
       }
     ]
@@ -194,7 +199,7 @@
       },
       {
         "name": "Power BI",
-        "text": "Modele semantyczne, raporty finansowe, DAX, Power Query, Excel"
+        "text": "Modele semantyczne, schemat gwiazdy, raporty finansowe, IBCS, DAX, Power Query, Excel"
       },
       {
         "name": "Python i PySpark",
@@ -210,7 +215,7 @@
       },
       {
         "name": "Claude Code",
-        "text": "Agenci AI i skille do kodu, testów i przeglądów, Azure AI Foundry"
+        "text": "Agenci AI, skille, MCP, hooki i ewaluacje do kodu, testów i przeglądów, Azure AI Foundry"
       }
     ]
   },
@@ -266,7 +271,7 @@
         "author": "Komórka F12, raport sprzedaży"
       },
       {
-        "quote": "Kiedyś miałem pół godziny dla siebie. Teraz mam niecałe osiem minut.",
+        "quote": "Kiedyś miałem pół godziny dla siebie. Teraz mam niecałe dziewięć minut.",
         "author": "Proces odświeżania danych"
       },
       {

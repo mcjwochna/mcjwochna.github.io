@@ -161,7 +161,7 @@ section {
 }
 
 .bars div:last-child dd::before {
-  width: calc(var(--full) * 8 / 30);
+  width: calc(var(--full) * 9 / 30);
   background: var(--accent);
 }
 
