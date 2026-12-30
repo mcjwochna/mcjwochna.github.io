@@ -53,11 +53,11 @@
     },
     {
       "value": "93%",
-      "label": "Less time to retrieve data from an API at Astral Forest"
+      "label": "Less time to retrieve data from an API at Astral Forest."
     },
     {
       "value": "68.7 s → 0.08 s",
-      "label": "Query time before and after optimisation in my Power BI demo, using synthetic data"
+      "label": "Query time before and after optimisation in my Power BI demo, using synthetic data."
     }
   ],
   "expertise": {

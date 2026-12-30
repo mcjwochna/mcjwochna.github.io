@@ -53,11 +53,11 @@
     },
     {
       "value": "93%",
-      "label": "O tyle skróciłem czas pobierania danych z API w Astral Forest"
+      "label": "O tyle skróciłem czas pobierania danych z API w Astral Forest."
     },
     {
       "value": "68,7 s → 0,08 s",
-      "label": "Czas zapytania w demonstracyjnym raporcie Power BI przed optymalizacją i po niej, na danych syntetycznych"
+      "label": "Czas zapytania w demonstracyjnym raporcie Power BI przed optymalizacją i po niej, na danych syntetycznych."
     }
   ],
   "expertise": {
