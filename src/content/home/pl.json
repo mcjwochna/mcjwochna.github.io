@@ -37,7 +37,7 @@
   },
   "result": {
     "value": "30 → <9 min",
-    "text": "W ONEX GROUP skróciłem czas odświeżania danych, ładując tabele równolegle zamiast po kolei.",
+    "text": "Skróciłem czas odświeżania danych, ładując tabele równolegle zamiast po kolei.",
     "bars": [
       {
         "label": "Przed",
@@ -59,8 +59,8 @@
       "label": "które samodzielnie przeprowadziłem przez dziesięć lat w zamówieniach publicznych"
     },
     {
-      "value": "0 różnic",
-      "label": "w 7584 wartościach porównanych po przyspieszeniu mojego własnego raportu finansowego. Dane syntetyczne."
+      "value": "68,7 → 0,08 s",
+      "label": "główne zapytanie mojego raportu finansowego przed optymalizacją i po niej, z tymi samymi wynikami. Dane syntetyczne."
     }
   ],
   "expertise": {
@@ -207,7 +207,7 @@
     "rows": [
       {
         "name": "Power BI",
-        "text": "DAX, Power Query (M), modele semantyczne, schemat gwiazdy, raporty finansowe, IBCS, Excel"
+        "text": "DAX, Power Query (M), modele semantyczne, schemat gwiazdy, raporty finansowe, IBCS"
       },
       {
         "name": "Microsoft Fabric",

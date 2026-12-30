@@ -37,7 +37,7 @@
   },
   "result": {
     "value": "30 → <9 min",
-    "text": "At ONEX GROUP, I cut data refresh time by loading tables in parallel instead of one after another.",
+    "text": "I cut data refresh time by loading tables in parallel instead of one after another.",
     "bars": [
       {
         "label": "Before",
@@ -59,8 +59,8 @@
       "label": "that I ran independently in ten years of public procurement"
     },
     {
-      "value": "0 differences",
-      "label": "in 7,584 values compared after I made my own finance report faster. Synthetic data."
+      "value": "68.7 → 0.08 s",
+      "label": "main query of my finance report before and after optimisation, with the same results. Synthetic data."
     }
   ],
   "expertise": {
@@ -207,7 +207,7 @@
     "rows": [
       {
         "name": "Power BI",
-        "text": "DAX, Power Query (M), semantic models, star schema, financial reports, IBCS report design, Excel"
+        "text": "DAX, Power Query (M), semantic models, star schema, financial reports, IBCS report design"
       },
       {
         "name": "Microsoft Fabric",
