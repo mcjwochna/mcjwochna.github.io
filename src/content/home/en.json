@@ -291,12 +291,14 @@
     ]
   },
   "contact": {
-    "availability": "Open to new challenges",
-    "heading": "Which number in your reports do you not trust?",
-    "text": "Tell me about your data or reporting problem, or a role you want to discuss.",
+    "availability": "Open to new opportunities",
+    "heading": "Let’s talk about data",
+    "text": "Have a project in mind, a reporting challenge, or a role you’d like to discuss? I’d love to hear from you.",
     "cta": "Message me on LinkedIn",
-    "copy": "Copy",
-    "copied": "Copied",
+    "copy": "Copy email",
+    "copied": "Copied!",
+    "copyError": "Copy failed",
+    "copyErrorHelp": "The address could not be copied. It is now selected, so you can copy it yourself.",
     "subject": "Contact from maciejwochna.pl"
   },
   "footer": {

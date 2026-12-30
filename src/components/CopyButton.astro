@@ -1,28 +1,50 @@
 ---
-/** Copies a text to the clipboard. Hidden without JavaScript, because it would do nothing. */
+/** Copies the address from the link next to it. Hidden without JavaScript, because it would do nothing. */
 interface Props {
   value: string;
-  label: string;
-  done: string;
+  texts: { copy: string; copied: string; copyError: string; copyErrorHelp: string };
 }
-const { value, label, done } = Astro.props;
+const { value, texts } = Astro.props;
 ---
 
-<button type="button" class="copy" data-value={value} data-done={done} aria-live="polite" hidden>{label}</button>
+<button type="button" class="copy" aria-label={texts.copy} data-value={value} hidden>
+  <span class="copy-idle">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 7h9.5v9.5H7zM13 7V3.5H3.5V13H7"></path></svg>
+    <span>{texts.copy}</span>
+  </span>
+  <span class="copy-done"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10.5l4.5 4.5 8.5-9.5"></path></svg>{texts.copied}</span>
+  <span class="copy-error">{texts.copyError}</span>
+</button>
+<span class="copy-status" role="status" data-done={texts.copied} data-error={texts.copyErrorHelp}></span>
 
 <script>
-  const MESSAGE_MS = 2000;
+  const MESSAGE_MS = 2500;
 
   for (const button of document.querySelectorAll<HTMLButtonElement>('.copy')) {
-    const label = button.textContent;
-    const { value = '', done = '' } = button.dataset;
+    const address = button.previousElementSibling;
+    const status = button.nextElementSibling as HTMLElement;
     let timer = 0;
+
+    const show = (state: 'done' | 'error') => {
+      button.dataset.state = state;
+      status.textContent = status.dataset[state] ?? '';
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        delete button.dataset.state;
+        status.textContent = '';
+      }, MESSAGE_MS);
+    };
+
     button.hidden = !navigator.clipboard;
     button.addEventListener('click', async () => {
-      await navigator.clipboard.writeText(value);
-      button.textContent = done;
-      clearTimeout(timer);
-      timer = window.setTimeout(() => (button.textContent = label), MESSAGE_MS);
+      try {
+        await navigator.clipboard.writeText(button.dataset.value ?? '');
+        show('done');
+      } catch {
+        // The address is selected, so it can still be copied by hand.
+        if (address) getSelection()?.selectAllChildren(address);
+        show('error');
+      }
     });
   }
 </script>

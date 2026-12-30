@@ -351,14 +351,47 @@ test('the joke is only at the bottom of the home page', async ({ page }) => {
 test('the e-mail address can be copied', async ({ page, context, browserName }) => {
   if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/');
-  const copy = page.locator('.copy');
+  const copy = page.getByRole('button', { name: 'Copy email' });
+  const status = page.locator('.email').getByRole('status');
+  const row = page.locator('.email');
+  await expect(copy).toBeVisible();
+  const before = await row.boundingBox();
   await copy.click();
-  await expect(copy).toHaveText('Copied');
+  await expect(page.locator('.copy-done')).toBeVisible();
+  await expect(status).toHaveText('Copied!');
+  expect((await row.boundingBox())!.width).toBe(before!.width);
   if (browserName === 'chromium') {
     const address = await page.locator('.email a').textContent();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(address);
   }
-  await expect(copy).toHaveText('Copy');
+  await expect(page.locator('.copy-idle')).toBeVisible();
+  await expect(status).toBeEmpty();
+});
+
+test('when copying fails, the address is selected and a message appears', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = () => Promise.reject(new Error('blocked'));
+  });
+  await page.locator('.copy').click();
+  await expect(page.locator('.copy-error')).toBeVisible();
+  await expect(page.locator('.email').getByRole('status')).toContainText('could not be copied');
+  expect(await page.evaluate(() => getSelection()!.toString())).toBe(await page.locator('.email a').textContent());
+});
+
+test('the contact links work and follow in order with the Tab key', async ({ page, browserName }) => {
+  await page.goto('/');
+  const button = page.locator('#contact .button');
+  const address = page.locator('.email a');
+  await expect(button).toHaveAttribute('href', /^https:\/\/www\.linkedin\.com\/in\//);
+  await expect(address).toHaveAttribute('href', /^mailto:/);
+  // Safari skips links with Tab unless the user changes its settings.
+  if (browserName === 'webkit') return;
+  await button.focus();
+  await page.keyboard.press('Tab');
+  await expect(address).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('.copy')).toBeFocused();
 });
 
 test('only the first screen fills a laptop screen', async ({ page }) => {

@@ -292,11 +292,13 @@
   },
   "contact": {
     "availability": "Otwarty na nowe wyzwania",
-    "heading": "Której liczbie w swoich raportach nie ufasz?",
-    "text": "Opisz problem z danymi lub raportami albo rolę, o której chcesz porozmawiać.",
+    "heading": "Porozmawiajmy o danych",
+    "text": "Masz pomysł na projekt, problem z raportami albo rolę, którą chcesz omówić? Napisz, chętnie odpowiem.",
     "cta": "Napisz na LinkedIn",
-    "copy": "Kopiuj",
-    "copied": "Skopiowano",
+    "copy": "Kopiuj e-mail",
+    "copied": "Skopiowano!",
+    "copyError": "Nie udało się",
+    "copyErrorHelp": "Nie udało się skopiować adresu. Jest teraz zaznaczony, możesz skopiować go samodzielnie.",
     "subject": "Kontakt ze strony maciejwochna.pl"
   },
   "footer": {

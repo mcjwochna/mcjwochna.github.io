@@ -106,6 +106,9 @@ const home = defineCollection({
       cta: text,
       copy: text,
       copied: text,
+      /** On the button, and the longer message for screen readers. */
+      copyError: text,
+      copyErrorHelp: text,
       /** Subject of a new e-mail. */
       subject: text,
     }),
