@@ -65,7 +65,7 @@
     "heading": "Co robię",
     "groups": [
       {
-        "icon": "layers",
+        "icon": "database",
         "name": "Platformy danych",
         "text": "Łączę pliki, bazy i API oraz układam dane w warstwy, w których inni łatwo się odnajdą."
       },
@@ -85,7 +85,7 @@
         "text": "Trzymam zmiany w kontroli wersji i wdrażam je automatycznie."
       },
       {
-        "icon": "chat",
+        "icon": "sparkles",
         "name": "AI w codziennej pracy",
         "text": "Używam agentów AI do kodu, testów i przeglądów oraz piszę dla nich instrukcje do powtarzalnych zadań. Wynik sprawdza człowiek."
       }
@@ -226,26 +226,31 @@
     "heading": "Wykształcenie i certyfikaty",
     "items": [
       {
+        "icon": "degree",
         "when": "2013",
         "name": "Magister prawa",
         "text": "Uniwersytet Mikołaja Kopernika w Toruniu"
       },
       {
+        "icon": "chart",
         "when": "kwiecień 2023",
         "name": "Power BI Data Analyst Associate (PL-300)",
         "text": "Certyfikat Microsoft"
       },
       {
+        "icon": "cloud",
         "when": "maj 2025",
         "name": "Azure Data Fundamentals (DP-900)",
         "text": "Certyfikat Microsoft"
       },
       {
+        "icon": "sparkles",
         "when": "listopad 2026",
         "name": "AI Tech Leaders",
         "text": "Pięciotygodniowy program tworzenia oprogramowania z pomocą AI"
       },
       {
+        "icon": "book",
         "when": "Teraz",
         "name": "Databricks",
         "text": "W trakcie nauki"

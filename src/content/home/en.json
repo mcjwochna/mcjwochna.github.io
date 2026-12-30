@@ -65,7 +65,7 @@
     "heading": "What I do",
     "groups": [
       {
-        "icon": "layers",
+        "icon": "database",
         "name": "Data platforms",
         "text": "I connect files, databases and APIs, and organise the data in layers that others can follow."
       },
@@ -85,7 +85,7 @@
         "text": "I keep changes in version control and release them with automated pipelines."
       },
       {
-        "icon": "chat",
+        "icon": "sparkles",
         "name": "AI in daily work",
         "text": "I use AI agents for code, tests and reviews, and write reusable instructions for repeated tasks. A person checks the result."
       }
@@ -226,26 +226,31 @@
     "heading": "Education and certificates",
     "items": [
       {
+        "icon": "degree",
         "when": "2013",
         "name": "Master of Laws",
         "text": "Nicolaus Copernicus University in Toruń"
       },
       {
+        "icon": "chart",
         "when": "Apr 2023",
         "name": "Power BI Data Analyst Associate (PL-300)",
         "text": "Microsoft certification"
       },
       {
+        "icon": "cloud",
         "when": "May 2025",
         "name": "Azure Data Fundamentals (DP-900)",
         "text": "Microsoft certification"
       },
       {
+        "icon": "sparkles",
         "when": "Nov 2026",
         "name": "AI Tech Leaders",
         "text": "Five-week programme in AI-assisted software development"
       },
       {
+        "icon": "book",
         "when": "Now",
         "name": "Databricks",
         "text": "Learning"

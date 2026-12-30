@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { ICON_NAMES } from './lib/icons';
 
 const text = z.string().min(1);
 const highlighted = text.refine((value) => value.split('**').length % 2 === 1, {
@@ -48,7 +49,7 @@ const home = defineCollection({
     facts: z.array(z.strictObject({ value: text, label: text })),
     expertise: z.strictObject({
       heading: text,
-      groups: z.array(named.extend({ icon: z.enum(['layers', 'check', 'chart', 'branch', 'chat']) })),
+      groups: z.array(named.extend({ icon: z.enum(ICON_NAMES) })),
     }),
     projects: z.strictObject({
       heading: text,
@@ -85,7 +86,7 @@ const home = defineCollection({
     process: z.strictObject({ heading: text, steps: z.array(named) }),
     tools: z.strictObject({ heading: text, lead: text, rows: z.array(named) }),
     about: z.strictObject({ heading: text, paragraphs: z.array(text) }),
-    education: z.strictObject({ heading: text, items: z.array(named.extend({ when: text })) }),
+    education: z.strictObject({ heading: text, items: z.array(named.extend({ icon: z.enum(ICON_NAMES), when: text })) }),
     references: z.strictObject({
       heading: text,
       lead: text,

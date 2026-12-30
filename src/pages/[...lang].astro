@@ -129,7 +129,7 @@ const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(texts.contact.subje
         <div class="timeline">
           <h3>{t.education.heading}</h3>
           <ol>
-            {t.education.items.map((item) => <li><span>{item.when}</span><b>{item.name}</b><span>{item.text}</span></li>)}
+            {t.education.items.map((item) => <li><Icon name={item.icon} /><span>{item.when}</span><b>{item.name}</b><span>{item.text}</span></li>)}
           </ol>
         </div>
       </div>

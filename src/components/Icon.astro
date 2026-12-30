@@ -1,16 +1,31 @@
 ---
-/** `fill` is the light blue shape, `line` is the navy outline above it. */
-const ICONS = {
-  layers: { fill: 'M4 26h32v10H4z', line: 'M4 4h32v10H4zM4 15h32v10H4zM4 26h32v10H4z' },
-  check: { fill: 'M4 4h32v32H4z', line: 'M4 4h32v32H4zM12 20l6 7 11-14' },
-  chart: { fill: 'M27 4h9v32h-9z', line: 'M4 22h9v14H4zM15.5 13h9v23h-9zM27 4h9v32h-9z' },
-  branch: { fill: 'M25 4h11v11H25z', line: 'M4 4h11v11H4zM4 25h11v11H4zM25 4h11v11H25zM9.5 15v10M30.5 15v5h-21' },
-  chat: { fill: 'M4 5h32v22H4z', line: 'M4 5h32v22H18l-8 9v-9H4zM12 13h16M12 19h10' },
+/** Each icon is drawn on a 40 × 40 tile. `line` is an outline, `solid` is a filled shape. */
+import type { IconName } from '../lib/icons';
+
+const ICONS: Record<IconName, { line: string; solid?: string }> = {
+  database: {
+    line: 'M11.3 13.9a8.7 3.3 0 1 1 17.4 0a8.7 3.3 0 1 1-17.4 0v12.2a8.7 3.3 0 0 0 17.4 0V13.9M11.3 20a8.7 3.3 0 0 0 17.4 0',
+  },
+  check: { line: 'M10.6 20a9.4 9.4 0 1 1 18.8 0a9.4 9.4 0 1 1-18.8 0M15.7 20.2l3 3 5.6-6' },
+  chart: { line: 'M12 28.5v-7.7h5.5M17.5 28.5v-12H23M23 28.5V12h5.5v16.5M10 28.5h20' },
+  branch: {
+    line: 'M11.8 13.1a2.5 2.5 0 1 1 5 0a2.5 2.5 0 1 1-5 0M11.8 26.9a2.5 2.5 0 1 1 5 0a2.5 2.5 0 1 1-5 0M23.2 13.1a2.5 2.5 0 1 1 5 0a2.5 2.5 0 1 1-5 0M14.3 15.6v8.8M25.7 15.6v.9c0 2.6-1.4 3.9-4 3.9h-4.4c-1.8 0-3 .9-3 2.6',
+  },
+  sparkles: {
+    line: 'M20 12.2c1.2 4.6 3 6.5 7.7 7.9-4.7 1.4-6.5 3.3-7.7 7.9-1.2-4.6-3-6.5-7.7-7.9 4.7-1.4 6.5-3.3 7.7-7.9z',
+    solid:
+      'M27.2 9.9c.7 2.1 1.1 2.5 3.2 3.2-2.1.7-2.5 1.1-3.2 3.2-.7-2.1-1.1-2.5-3.2-3.2 2.1-.7 2.5-1.1 3.2-3.2zM12.6 24.3c.6 1.9 1 2.3 2.9 2.9-1.9.6-2.3 1-2.9 2.9-.6-1.9-1-2.3-2.9-2.9 1.9-.6 2.3-1 2.9-2.9z',
+  },
+  degree: { line: 'M9.1 17L20 11.8 30.9 17 20 22.1zM13.4 19.2v6c0 1.9 3 3 6.6 3s6.6-1.1 6.6-3v-6M29.7 17.6V24' },
+  cloud: {
+    line: 'M12.8 23.8a4.4 4.4 0 0 1 1.5-8a5.8 5.8 0 0 1 11.4 0a4.4 4.4 0 0 1 1.5 8M15.3 20.9a4.7 1.8 0 1 1 9.4 0a4.7 1.8 0 1 1-9.4 0v6.8a4.7 1.8 0 0 0 9.4 0v-6.8M15.3 24.3a4.7 1.8 0 0 0 9.4 0',
+  },
+  book: { line: 'M20 14.4c-2.3-2-5.5-2.6-9.6-2.4v14.1c4.1-.3 7.3.3 9.6 2.3 2.3-2 5.5-2.6 9.6-2.3V12c-4.1-.2-7.3.4-9.6 2.4zv14' },
 };
 interface Props {
-  name: keyof typeof ICONS;
+  name: IconName;
 }
-const { fill, line } = ICONS[Astro.props.name];
+const { line, solid } = ICONS[Astro.props.name];
 ---
 
-<svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><path class="icon-fill" d={fill}></path><path d={line}></path></svg>
+<svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><path d={line}></path>{solid && <path class="icon-solid" d={solid}></path>}</svg>

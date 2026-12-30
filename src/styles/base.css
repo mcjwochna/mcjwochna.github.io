@@ -79,6 +79,9 @@
   --line: #cbd5e0;
   /* Light blue areas with text on them. */
   --tint: var(--sky);
+  /* The tile behind an icon and its outline. */
+  --icon-tile: #edf3fc;
+  --icon-edge: #bdcfe6;
   /* Lines, outlines and filled controls outside the navy sections. */
   --accent: var(--navy);
   --on-accent: #fff;
@@ -105,6 +108,8 @@
   --surface: #14263a;
   --line: #2f4359;
   --tint: #234b7a;
+  --icon-tile: #1a3553;
+  --icon-edge: #35587f;
   --accent: var(--sky);
   --on-accent: var(--navy);
   color-scheme: dark;
