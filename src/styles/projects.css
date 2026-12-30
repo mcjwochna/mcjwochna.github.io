@@ -35,6 +35,15 @@
   object-fit: cover;
 }
 
+/* The cover of the report is wider than the row. The background has the colour of its edges. */
+.with-report img {
+  @media (min-width: 761px) {
+    height: 100%;
+    object-fit: contain;
+    background: #d0e3f8;
+  }
+}
+
 /* Every second row has the image on the right. On small screens the image is always first. */
 .project:nth-child(even) img {
   @media (min-width: 761px) {
@@ -62,6 +71,38 @@
   font-size: 1.0625rem;
 }
 
+.project .project-name,
+.workspace .project-name {
+  margin: 0 0 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  color: var(--soft);
+}
+
+.highlight b {
+  display: block;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  font-stretch: 115%;
+}
+
+.highlight span {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+
+.project .actions {
+  margin-top: 1.5rem;
+}
+
+.project .report-note {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--soft);
+}
+
 .project .view {
   margin-top: 1.5rem;
   font-weight: 700;
@@ -72,6 +113,31 @@
 
 .project:hover .view {
   text-decoration-thickness: 3px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 6rem;
+  align-items: center;
+  margin-top: 2.5rem;
+  padding: 2.25rem 3rem;
+  background: var(--surface);
+  color: var(--ink);
+
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+.workspace h3 {
+  font-size: 1.625rem;
+  line-height: 1.25;
+}
+
+.workspace > p {
+  font-size: 1.0625rem;
 }
 
 .tags {
@@ -141,10 +207,6 @@
   max-width: 58ch;
   margin-top: 1rem;
   font-size: 1.0625rem;
-}
-
-ol.points {
-  margin-top: 1rem;
 }
 
 .points li {

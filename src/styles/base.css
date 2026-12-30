@@ -184,7 +184,6 @@ h3 {
 /* On a computer, longer texts have two straight edges. Smaller screens and short points stay aligned to the left,
    because the gaps between words would be large. */
 .intro,
-.job li,
 .about-text p,
 .project-head p,
 .columns p,

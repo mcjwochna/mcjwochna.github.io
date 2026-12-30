@@ -1,22 +1,26 @@
 ---
-/** One project on the home page. The whole row is a link. */
+/** One project on the home page. The whole row is a link, unless the project also has a live report. */
+import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import { getProjectTexts } from '../lib/content';
-import { projectPath, PROJECTS, type ProjectName } from '../lib/projects';
+import { LIVE_REPORTS, projectPath, PROJECTS, type ProjectName } from '../lib/projects';
 import type { Lang } from '../lib/site';
 import { withTypography } from '../lib/typography';
 
 interface Props {
   lang: Lang;
   name: ProjectName;
-  view: string;
+  home: CollectionEntry<'home'>['data']['projects'];
 }
-const { lang, name, view } = Astro.props;
+const { lang, name, home } = Astro.props;
 const project = withTypography(await getProjectTexts(lang, name), lang);
+const report = LIVE_REPORTS[name];
+const url = projectPath(lang, name);
+const Row = report ? 'div' : 'a';
 const SHOWN_TOOLS = 3;
 ---
 
-<a class="project" href={projectPath(lang, name)}>
+<Row class:list={['project', { 'with-report': report }]} href={report ? undefined : url}>
   <Image
     src={PROJECTS[name].cover}
     alt={project.cover}
@@ -24,9 +28,23 @@ const SHOWN_TOOLS = 3;
     sizes="(max-width: 760px) calc(100vw - 40px), (min-width: 1600px) 704px, (min-width: 1360px) 640px, calc(50vw - 40px)"
   />
   <div class="project-text">
+    <p class="project-name">{project.name}</p>
     <h3>{project.title}</h3>
-    <p>{project.summary}</p>
+    <p>{project.summary} {project.credit}</p>
+    <p class="highlight"><b>{project.highlight.value}</b> <span>{project.highlight.conditions}</span></p>
     <ul class="tags">{project.stack.slice(0, SHOWN_TOOLS).map((tool) => <li>{tool}</li>)}</ul>
-    <p class="view">{view}</p>
+    {
+      report ? (
+        <>
+          <div class="actions">
+            <a class="button navy" href={report}>{home.page.report}</a>
+            <a class="text-link" href={url}><b>{home.view}</b></a>
+          </div>
+          <p class="report-note">{home.reportNote}</p>
+        </>
+      ) : (
+        <p class="view">{home.view}</p>
+      )
+    }
   </div>
-</a>
+</Row>

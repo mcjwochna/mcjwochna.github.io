@@ -118,8 +118,14 @@ for (const { path, lang } of HOME_PAGES) {
       const rows = page.locator('.project');
       await expect(rows).toHaveCount(PROJECTS.length);
       for (const [i, project] of PROJECTS.entries()) {
-        await expect(rows.nth(i)).toHaveAttribute('href', `${path}projects/${project}/`);
+        // The report has two links, so its row is not a link.
+        const link = i === 0 ? rows.nth(i).locator('.text-link') : rows.nth(i);
+        await expect(link).toHaveAttribute('href', `${path}projects/${project}/`);
+        await expect(rows.nth(i).locator('.highlight b')).not.toBeEmpty();
       }
+      await expect(rows.first().locator('.button')).toHaveAttribute('href', /^https:\/\/app\.powerbi\.com\/view\?r=/);
+      await expect(rows.first().locator('.report-note')).toContainText('2027');
+      await expect(page.locator('.workspace a')).toHaveCount(0);
     });
 
     test('project images alternate sides, and on small screens they are above the text', async ({ page }) => {
@@ -215,12 +221,13 @@ for (const { path, lang, home, project } of PROJECT_PAGES) {
       await expect(slider).toHaveCSS('touch-action', 'pan-y');
     });
 
-    test('the technical part opens and has no accessibility violations', async ({ page }) => {
+    test('the technical part is open, closes and has no accessibility violations', async ({ page }) => {
       await page.goto(path);
       const technical = page.locator('.technical');
+      await expect(technical.locator('ul')).toBeVisible();
+      await technical.locator('summary').click();
       await expect(technical.locator('ul')).toBeHidden();
       await technical.locator('summary').click();
-      await expect(technical.locator('ul')).toBeVisible();
       const { violations } = await new AxeBuilder({ page }).include('.technical').analyze();
       expect(violations.map((v) => v.id)).toEqual([]);
     });
@@ -323,11 +330,22 @@ test('using the settings by keyboard does not move the page', async ({ page }) =
   expect(await top()).toBe(start);
 });
 
-test('the CV downloads as a PDF', async ({ page }) => {
-  await page.goto('/');
-  const download = page.waitForEvent('download');
-  await page.locator('#experience a[download]').click();
-  expect((await download).suggestedFilename()).toBe('maciej_wochna_cv_eng.pdf');
+test('each language downloads its own CV as a PDF', async ({ page }) => {
+  for (const [path, file] of [['/', 'maciej_wochna_cv_eng.pdf'], ['/pl/', 'maciej_wochna_cv_pl.pdf']]) {
+    await page.goto(path);
+    const links = await page.locator('a[href$=".pdf"]').evaluateAll((all) => all.map((a) => a.getAttribute('href')));
+    expect(new Set(links)).toEqual(new Set([`/cv/${file}`]));
+    const download = page.waitForEvent('download');
+    await page.locator('#experience a[download]').click();
+    expect((await download).suggestedFilename()).toBe(file);
+  }
+});
+
+test('the joke is only at the bottom of the home page', async ({ page }) => {
+  for (const { path } of [...HOME_PAGES, ...PROJECT_PAGES]) {
+    await page.goto(path);
+    await expect(page.locator('footer .joke'), path).toHaveCount(path.includes('projects') ? 0 : 1);
+  }
 });
 
 test('the e-mail address can be copied', async ({ page, context, browserName }) => {

@@ -1,7 +1,12 @@
 {
+  "name": "Fabric parallel notebooks",
   "title": "Twelve pipeline steps become one",
   "summary": "One short notebook starts many table loads at the same time and keeps the order where it matters.",
   "cover": "Four table loads run side by side and the sales load waits for all of them",
+  "highlight": {
+    "value": "222 → 100 s",
+    "conditions": "12 tables of 500,000 rows. Microsoft Fabric (trial), median of three runs, 28 December 2026, synthetic data."
+  },
   "stack": [
     "Microsoft Fabric",
     "PySpark",
@@ -48,20 +53,6 @@
     {
       "name": "Delta tables in a Lakehouse",
       "text": "Store the result"
-    }
-  ],
-  "next": [
-    {
-      "name": "Keep a run history.",
-      "text": "Save the result of each load to a table."
-    },
-    {
-      "name": "Move the list to a table.",
-      "text": "Then a new load needs no code change."
-    },
-    {
-      "name": "Send an alert.",
-      "text": "Tell the team which load failed and why."
     }
   ],
   "technical": [

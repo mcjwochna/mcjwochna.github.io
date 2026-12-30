@@ -5,7 +5,7 @@ import type { CollectionEntry } from 'astro:content';
 interface Props {
   request: CollectionEntry<'home'>['data']['request'];
 }
-const { legend, sentence, questions, end, note } = Astro.props.request;
+const { motto, legend, sentence, questions, end, note } = Astro.props.request;
 // Odd parts are the phrases in braces.
 const parts = sentence.split(/\{(.+?)\}/);
 ---
@@ -14,7 +14,7 @@ const parts = sentence.split(/\{(.+?)\}/);
   <div class="wrap">
     {/* Not a fieldset: Safari on iPhone starts its background in the middle of the legend. */}
     <div class="sheet" role="radiogroup" aria-labelledby="request-legend">
-      <p id="request-legend" class="legend">{legend}</p>
+      <p id="request-legend" class="legend"><b class="motto">{motto}</b> {legend}</p>
       <p class="request">
         {
           parts.map((part, i) =>

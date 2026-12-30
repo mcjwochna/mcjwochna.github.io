@@ -26,9 +26,10 @@ const home = defineCollection({
       about: text,
       contact: text,
     }),
-    hero: z.strictObject({ heading: text, intro: text, cta: text }),
+    hero: z.strictObject({ heading: text, promise: text, intro: text, cta: text }),
     request: z
       .strictObject({
+        motto: text,
         legend: text,
         /** Unclear phrases are in {braces}, one question for each, in the same order. */
         sentence: text,
@@ -55,7 +56,11 @@ const home = defineCollection({
       heading: text,
       lead: text,
       view: text,
+      /** Under the link to a live report. */
+      reportNote: text,
       note: text,
+      /** A project without a page, because its code is not public. */
+      workspace: named.extend({ label: text }),
       /** Headings and labels of the project pages. */
       page: z.strictObject({
         report: text,
@@ -70,8 +75,6 @@ const home = defineCollection({
         action: text,
         results: text,
         tools: text,
-        next: text,
-        nextLead: text,
         technical: text,
         zoom: text,
         nextProject: text,
@@ -86,7 +89,11 @@ const home = defineCollection({
     process: z.strictObject({ heading: text, steps: z.array(named) }),
     tools: z.strictObject({ heading: text, lead: text, rows: z.array(named) }),
     about: z.strictObject({ heading: text, paragraphs: z.array(text) }),
-    education: z.strictObject({ heading: text, items: z.array(named.extend({ icon: z.enum(ICON_NAMES), when: text })) }),
+    education: z.strictObject({
+      heading: text,
+      items: z.array(named.extend({ icon: z.enum(ICON_NAMES), when: text })),
+      languages: named,
+    }),
     references: z.strictObject({
       heading: text,
       lead: text,
@@ -102,7 +109,8 @@ const home = defineCollection({
       /** Subject of a new e-mail. */
       subject: text,
     }),
-    footer: z.strictObject({ place: text, up: text }),
+    /** The joke is only on the home page. */
+    footer: z.strictObject({ place: text, up: text, joke: text }),
   }),
 });
 
@@ -112,10 +120,16 @@ const image = z.strictObject({ alt: text, caption: text });
 const projects = defineCollection({
   loader: glob({ pattern: '*/*.json', base: './src/content/projects' }),
   schema: z.strictObject({
+    /** The same name as in the CV. */
+    name: text,
     title: text,
     summary: text,
+    /** The author of the original project, shown on the home page. */
+    credit: text.optional(),
     /** Text alternative of the image on the home page. */
     cover: text,
+    /** The result on the home page, always with the test conditions. */
+    highlight: z.strictObject({ value: text, conditions: text }),
     /** The home page shows the first three. */
     stack: z.array(text).min(3),
     comparison: image,
@@ -126,7 +140,6 @@ const projects = defineCollection({
     details: z.array(image.extend({ heading: text })).default([]),
     results: image,
     tools: z.array(named),
-    next: z.array(point),
     technical: z.array(point),
   }),
 });

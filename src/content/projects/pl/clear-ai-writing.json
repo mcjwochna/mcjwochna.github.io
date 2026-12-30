@@ -1,7 +1,13 @@
 {
+  "name": "clear-ai-writing",
   "title": "Jeden tekst, jedno znaczenie",
   "summary": "Skill do Claude Code, który przepisuje instrukcje dla AI tak, by dało się je zrozumieć tylko w jeden sposób, i pokazuje autorowi, co nadal jest niejasne.",
+  "credit": "Rozwinąłem projekt open source, którego autorem jest D. Y. Teng.",
   "cover": "Polecenie „Usuń stare logi” ma dwa możliwe znaczenia, a skill pokazuje oba",
+  "highlight": {
+    "value": "24 z 24 prób zaliczone",
+    "conditions": "Osiem fikcyjnych przypadków, trzy rundy, Claude Sonnet, 27 grudnia 2026. Testy sprawdzają formę, a nie pełny sens."
+  },
   "stack": [
     "Claude Code",
     "Python",
@@ -64,20 +70,6 @@
     {
       "name": "Automatyczne testy AI (evals)",
       "text": "Uruchamiają skill na tekstach testowych z prawdziwym modelem i oceniają każdą odpowiedź"
-    }
-  ],
-  "next": [
-    {
-      "name": "Test znaczenia.",
-      "text": "Kontrola, która porównuje fakty przed zmianą i po niej."
-    },
-    {
-      "name": "Porównanie bez skilla.",
-      "text": "Te same teksty bez skilla i pomiar różnicy."
-    },
-    {
-      "name": "Kontrola całych folderów.",
-      "text": "Szukanie sprzeczności między instrukcjami w różnych plikach."
     }
   ],
   "technical": [

@@ -122,13 +122,8 @@ const sizes = '(max-width: 760px) 100vw, (min-width: 1600px) 1408px, (min-width:
     </section>
 
     <section>
-      <div class="wrap columns">
-        <div>
-          <h2>{labels.next}</h2>
-          <p>{labels.nextLead}</p>
-          <ol class="points"><Points items={project.next} /></ol>
-        </div>
-        <details class="technical">
+      <div class="wrap">
+        <details class="technical" open>
           <summary>{labels.technical}</summary>
           <ul><Points items={project.technical} /></ul>
         </details>
@@ -146,5 +141,5 @@ const sizes = '(max-width: 760px) 100vw, (min-width: 1600px) 1408px, (min-width:
     </section>
   </main>
 
-  <Footer footer={t.footer} />
+  <Footer lang={lang} footer={t.footer} />
 </Layout>

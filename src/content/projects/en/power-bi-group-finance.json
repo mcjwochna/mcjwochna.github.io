@@ -1,7 +1,12 @@
 {
+  "name": "Group finance report",
   "title": "From a crowded spreadsheet to one clear report",
-  "summary": "A Power BI report that joins four data sources, shows one income statement for a group of companies and compares it with the prior year and the budget.",
+  "summary": "A Power BI report that joins four data sources and three currencies, shows one income statement for a group of companies and compares it with the prior year and the budget.",
   "cover": "Finance report with four key numbers, a short income statement and four charts",
+  "highlight": {
+    "value": "68.7 → 0.08 s",
+    "conditions": "Time of the main query. Power BI Desktop, one laptop, median of three runs, synthetic data."
+  },
   "stack": [
     "Power BI",
     "DAX",
@@ -16,12 +21,12 @@
   "problem": [
     "The company is fictional and the data is synthetic, but the problems are real. I solve problems like these in my work.",
     "Imagine a group of three companies that sells outdoor equipment. Each month somebody copies numbers from four systems into one sheet. The sheet has 47 columns, two currencies and notes such as “ask accounting!”.",
-    "Nobody is sure which version is correct. In this example the sheet adds pounds to euros and counts two invoices twice. The yearly EBITDA is wrong by about 34,000 euros, and nothing in the sheet shows it."
+    "Nobody is sure which version is correct. In this example the sheet adds pounds to euros and counts two invoices twice. EBITDA for January to November 2026 is wrong by about 34,000 euros, and nothing in the sheet shows it."
   ],
   "solution": {
     "paragraphs": [
       "I built one semantic model and one report on top of it. The model reads all four sources, converts each amount with the rate of its month and puts it in the right row of the income statement.",
-      "The reader picks the year, month, company and currency. The first page answers the main question: how are we doing, and what changed since last year?"
+      "The reader picks the year, month, company and one of three currencies: EUR, GBP or USD. The first page answers the main question: how are we doing, and what changed since last year?"
     ],
     "points": [
       {
@@ -109,16 +114,6 @@
     {
       "name": "Python",
       "text": "Creates the synthetic data and adds up the results again, without Power BI"
-    }
-  ],
-  "next": [
-    {
-      "name": "Move the checks closer to the source.",
-      "text": "The owner of an invoice sees the mistake on the same day."
-    },
-    {
-      "name": "Add access rules.",
-      "text": "Each manager sees only their own company."
     }
   ],
   "technical": [

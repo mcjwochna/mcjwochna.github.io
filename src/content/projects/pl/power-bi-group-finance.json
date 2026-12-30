@@ -1,7 +1,12 @@
 {
+  "name": "Raport finansowy grupy spółek",
   "title": "Zamiast chaosu w arkuszu jeden czytelny raport",
-  "summary": "Raport Power BI, który łączy cztery źródła danych, pokazuje jeden rachunek wyników grupy spółek i porównuje go z rokiem poprzednim oraz budżetem.",
-  "cover": "Raport finansowy z czterema wskaźnikami, skróconym rachunkiem wyników i czterema wykresami",
+  "summary": "Raport Power BI, który łączy cztery źródła danych i trzy waluty, pokazuje jeden rachunek zysków i strat grupy spółek i porównuje go z rokiem poprzednim oraz budżetem.",
+  "cover": "Raport finansowy z czterema wskaźnikami, skróconym rachunkiem zysków i strat i czterema wykresami",
+  "highlight": {
+    "value": "68,7 → 0,08 s",
+    "conditions": "Czas głównego zapytania. Power BI Desktop, jeden laptop, mediana z trzech prób, dane syntetyczne."
+  },
   "stack": [
     "Power BI",
     "DAX",
@@ -10,18 +15,18 @@
     "Python"
   ],
   "comparison": {
-    "alt": "Przed: przeładowany arkusz z wieloma kolorami i błędami. Po: raport finansowy z czterema wskaźnikami, skróconym rachunkiem wyników i czterema wykresami.",
+    "alt": "Przed: przeładowany arkusz z wieloma kolorami i błędami. Po: raport finansowy z czterema wskaźnikami, skróconym rachunkiem zysków i strat i czterema wykresami.",
     "caption": "Przed: jeden arkusz wypełniany ręcznie. Po: ta sama firma i ten sam rok w raporcie. Firma fikcyjna, dane syntetyczne."
   },
   "problem": [
     "Firma jest fikcyjna, dane syntetyczne, ale problemy prawdziwe. Takie sprawy rozwiązuję w swojej pracy.",
     "Wyobraź sobie grupę trzech spółek, która sprzedaje sprzęt outdoorowy. Co miesiąc ktoś przepisuje liczby z czterech systemów do jednego arkusza. Arkusz ma 47 kolumn, dwie waluty i dopiski w rodzaju „ask accounting!”.",
-    "Nikt nie wie na pewno, która wersja jest poprawna. W tym przykładzie arkusz dodaje funty do euro i liczy dwie faktury podwójnie. Roczna EBITDA różni się przez to o około 34 tys. euro, a w arkuszu nic na to nie wskazuje."
+    "Nikt nie wie na pewno, która wersja jest poprawna. W tym przykładzie arkusz dodaje funty do euro i liczy dwie faktury podwójnie. EBITDA za okres od stycznia do listopada 2026 różni się przez to o około 34 tys. euro, a w arkuszu nic na to nie wskazuje."
   ],
   "solution": {
     "paragraphs": [
-      "Zbudowałem jeden model semantyczny i raport, który z niego korzysta. Model czyta wszystkie cztery źródła, przelicza każdą kwotę po kursie z jej miesiąca i umieszcza ją we właściwym wierszu rachunku wyników.",
-      "Odbiorca wybiera rok, miesiąc, spółkę i walutę. Pierwsza strona odpowiada na główne pytanie: jak nam idzie i co się zmieniło od zeszłego roku?"
+      "Zbudowałem jeden model semantyczny i raport, który z niego korzysta. Model czyta wszystkie cztery źródła, przelicza każdą kwotę po kursie z jej miesiąca i umieszcza ją we właściwym wierszu rachunku zysków i strat.",
+      "Odbiorca wybiera rok, miesiąc, spółkę i jedną z trzech walut: EUR, GBP lub USD. Pierwsza strona odpowiada na główne pytanie: jak nam idzie i co się zmieniło od zeszłego roku?"
     ],
     "points": [
       {
@@ -51,8 +56,8 @@
     ]
   },
   "action": {
-    "alt": "Rachunek wyników po miesiącach z sekcjami, wierszami i sumami. Różnice względem roku poprzedniego są zielone lub czerwone.",
-    "caption": "Pełny rachunek wyników po miesiącach. Wszystkie wiersze mieszczą się na jednym ekranie. Firma fikcyjna, dane syntetyczne."
+    "alt": "Rachunek zysków i strat po miesiącach z sekcjami, wierszami i sumami. Różnice względem roku poprzedniego są zielone lub czerwone.",
+    "caption": "Pełny rachunek zysków i strat po miesiącach. Wszystkie wiersze mieszczą się na jednym ekranie. Firma fikcyjna, dane syntetyczne."
   },
   "details": [
     {
@@ -67,7 +72,7 @@
     },
     {
       "heading": "Budowa modelu",
-      "alt": "Ilustracja: tabela rachunku wyników w środku, wspólne tabele wokół niej, foldery z boku.",
+      "alt": "Ilustracja: tabela rachunku zysków i strat w środku, wspólne tabele wokół niej, foldery z boku.",
       "caption": "Budowa modelu: wspólne tabele, foldery miar i opis każdej miary. Tabela Currency nazywa się w modelu Reporting Currency. Ilustracja, dane przykładowe."
     },
     {
@@ -82,7 +87,7 @@
     }
   ],
   "results": {
-    "alt": "Wykres słupkowy. Rachunek wyników po miesiącach: 68,7 sekundy w pierwszej wersji, 0,08 sekundy po zmianie.",
+    "alt": "Wykres słupkowy. Rachunek zysków i strat po miesiącach: 68,7 sekundy w pierwszej wersji, 0,08 sekundy po zmianie.",
     "caption": "Ta sama tabela i te same liczby: 68,7 s przed zmianą, 0,08 s po zmianie. Moje testy w Power BI Desktop na jednym laptopie, 28 grudnia 2026. Dane syntetyczne, pusty cache, mediana z trzech przebiegów."
   },
   "tools": [
@@ -96,7 +101,7 @@
     },
     {
       "name": "DAX",
-      "text": "Liczy rachunek wyników, rok poprzedni, budżet i kontrole danych"
+      "text": "Liczy rachunek zysków i strat, rok poprzedni, budżet i kontrole danych"
     },
     {
       "name": "Raport Power BI",
@@ -109,16 +114,6 @@
     {
       "name": "Python",
       "text": "Tworzy dane syntetyczne i liczy wyniki drugi raz, bez Power BI"
-    }
-  ],
-  "next": [
-    {
-      "name": "Kontrola bliżej źródła.",
-      "text": "Właściciel faktury widzi błąd jeszcze tego samego dnia."
-    },
-    {
-      "name": "Reguły dostępu.",
-      "text": "Każdy menedżer widzi tylko swoją spółkę."
     }
   ],
   "technical": [
@@ -148,7 +143,7 @@
     },
     {
       "name": "Warunki testu:",
-      "text": "749 250 pozycji zamówień, jedno zapytanie w układzie strony z rachunkiem wyników. To czas jednego zapytania na moim laptopie, a nie czas ładowania strony w usłudze Power BI."
+      "text": "749 250 pozycji zamówień, jedno zapytanie w układzie strony z rachunkiem zysków i strat. To czas jednego zapytania na moim laptopie, a nie czas ładowania strony w usłudze Power BI."
     },
     {
       "name": "Źródła są symulowane.",

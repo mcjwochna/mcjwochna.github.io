@@ -1,5 +1,5 @@
 {
-  "description": "Data Engineer and BI Consultant from Bydgoszcz, Poland. I ask questions first, then build data platforms in Microsoft Fabric and reports in Power BI.",
+  "description": "I turn messy business data into numbers people trust. Financial reports in Power BI and data platforms in Microsoft Fabric. Data Engineer & BI Consultant, Poland.",
   "skip": "Skip to content",
   "menu": "Menu",
   "settings": {
@@ -18,11 +18,13 @@
     "contact": "Contact"
   },
   "hero": {
-    "heading": "Data talks. I ask the questions.",
-    "intro": "Then I build data platforms in Microsoft Fabric and reports in Power BI. A law degree and ten years in public procurement taught me to ask before I start.",
+    "heading": "I build financial reports that executives use every day.",
+    "promise": "I turn messy business data into numbers people trust.",
+    "intro": "I start with a conversation to understand what you need. Then I bring the data together in Microsoft Fabric and build a Power BI report that answers the right questions.",
     "cta": "See my projects"
   },
   "request": {
+    "motto": "Data talks. I ask the questions.",
     "legend": "What would you ask about this request? Select a highlighted phrase.",
     "sentence": "Show {monthly} {sales} for {active customers}.",
     "questions": [
@@ -49,21 +51,31 @@
   },
   "facts": [
     {
-      "value": "4 companies",
-      "label": "for which I have built data solutions and reports"
+      "value": "Excel → Power BI",
+      "label": "I replaced separate files kept by department managers with reports based on ERP data"
     },
     {
-      "value": "10 years",
-      "label": "of work with documentation, contracts and regulations in public procurement"
+      "value": "140+ tenders",
+      "label": "that I ran independently in ten years of public procurement"
     },
     {
-      "value": "2 languages",
-      "label": "Polish and English (C1)"
+      "value": "0 differences",
+      "label": "in 7,584 values compared after I made my own finance report faster. Synthetic data."
     }
   ],
   "expertise": {
     "heading": "What I do",
     "groups": [
+      {
+        "icon": "chart",
+        "name": "Financial reporting",
+        "text": "I build Power BI models and reports for P&L, profitability, budget vs actual, cash flow and sales commissions."
+      },
+      {
+        "icon": "chat",
+        "name": "Client work",
+        "text": "I gather requirements, test ideas in proofs of concept, estimate the work, present solutions and train users."
+      },
       {
         "icon": "database",
         "name": "Data platforms",
@@ -75,11 +87,6 @@
         "text": "I find out why two numbers do not match, and add checks so the same error does not come back."
       },
       {
-        "icon": "chart",
-        "name": "Reporting",
-        "text": "I build models and reports that finance and business teams use to make decisions."
-      },
-      {
         "icon": "branch",
         "name": "Releases",
         "text": "I keep changes in version control and release them with automated pipelines."
@@ -87,7 +94,7 @@
       {
         "icon": "sparkles",
         "name": "AI in daily work",
-        "text": "I use AI agents for code, tests and reviews, and write reusable instructions for repeated tasks. A person checks the result."
+        "text": "AI agents help me write, test and review code, and I check the results before release. I also write reusable skills for repeated tasks."
       }
     ]
   },
@@ -95,7 +102,13 @@
     "heading": "Projects",
     "lead": "Four open-source projects: a Power BI report, a skill for Claude Code and two tools for Microsoft Fabric. The data is fictional.",
     "view": "View project",
+    "reportNote": "Available until 25 February 2027. No mobile layout.",
     "note": "Example data.",
+    "workspace": {
+      "label": "I use it every day",
+      "name": "Personal AI workspace",
+      "text": "The Claude Code setup I built and use every day. It brings together reusable skills, a knowledge base and automatic checks that keep client names out of Git."
+    },
     "page": {
       "report": "Open the live report",
       "reportNote": "The live report is available until 25 February 2027, because it runs on a trial version of Microsoft Fabric. It has no mobile layout, so it may be harder to read on a phone.",
@@ -109,8 +122,6 @@
       "action": "In action",
       "results": "Test results",
       "tools": "The tools",
-      "next": "What comes next",
-      "nextLead": "These are ideas. They are not built yet.",
       "technical": "For technical readers",
       "zoom": "Enlarge",
       "nextProject": "Next project",
@@ -126,22 +137,12 @@
         "firm": "Astral Forest",
         "role": "Data Engineer / BI Consultant",
         "items": [
-          "Delivered Microsoft Fabric implementation work, including pipelines, PySpark notebooks, new API sources and data quality checks.",
-          "Developed CI/CD for Fabric and Power BI, and became the person colleagues ask about releases.",
-          "Improved API data ingestion in Python and PySpark.",
-          "Used AI agents in daily coding, checked their output, and created reusable skills for coding, testing and reporting, which I shared with the team.",
-          "Clarified requirements with clients and the team, tested ideas in proofs of concept and explained solutions."
-        ]
-      },
-      {
-        "when": "Jan 2024 – present",
-        "firm": "JM Innovative Cosmetics",
-        "role": "BI Consultant",
-        "items": [
-          "Replaced separate Excel files prepared by department managers with ERP-based Power BI reporting used daily by managers and executives.",
-          "Took ownership of the model, DAX measures and report design for P&L, profitability, sales commissions and budget comparisons.",
-          "Gathered requirements, estimated the work, reconciled data between sources and administered the Power BI Service.",
-          "Trained business users and started building a shared semantic model as the base for new reports."
+          "Completed over 60 pull requests in Microsoft Fabric implementation work, including pipelines, PySpark notebooks, new API sources and data quality checks.",
+          "Cut release time by more than 60% by improving CI/CD to publish only what had changed, and became **the person colleagues ask about releases**.",
+          "Cut the run time of a slow API data download by 93%.",
+          "Used AI agents in daily coding, checked their output, and created or adapted more than 30 reusable skills for coding, testing and reporting, which I shared with the team.",
+          "Clarified requirements with clients and the team, tested ideas in proofs of concept and explained solutions.",
+          "Stood in for the project manager at several daily meetings."
         ]
       },
       {
@@ -157,11 +158,22 @@
         ]
       },
       {
+        "when": "Jan 2024 – present",
+        "firm": "JM Innovative Cosmetics",
+        "role": "BI Consultant",
+        "items": [
+          "Replaced separate Excel files prepared by department managers with ERP-based Power BI reporting **used daily by managers and executives**.",
+          "Took ownership of the model, DAX measures and report design for P&L, profitability, sales commissions and budget comparisons.",
+          "Gathered requirements, estimated the work, reconciled data between sources and administered the Power BI Service.",
+          "Trained business users and started building a shared semantic model as the base for new reports."
+        ]
+      },
+      {
         "when": "Nov 2014 – Oct 2024",
         "firm": "University Hospital No. 2, Bydgoszcz",
         "role": "Senior Public Procurement Specialist",
         "items": [
-          "Independently ran over 140 public tenders for medicines, medical equipment and construction works.",
+          "Independently ran **over 140 public tenders** for medicines, medical equipment and construction works.",
           "Analysed requirements, specifications, bids and contracts, and applied public procurement regulations.",
           "Built reusable Excel tools to compare bids, and prepared annual reports on tenders, budget and spending for the procurement department."
         ]
@@ -176,8 +188,8 @@
         "text": "I listen to the problem you want to solve and suggest the best way to do it. Sometimes the real need is different from what it seems."
       },
       {
-        "name": "Check and ask",
-        "text": "I read the documentation and check the data. I am not afraid to ask, and I leave nothing to chance."
+        "name": "Ask before I build",
+        "text": "I read the documentation, check the data and settle what each number means. Then nobody has to build the report twice."
       },
       {
         "name": "Split the work into parts",
@@ -194,16 +206,16 @@
     "lead": "What I use, and what I use it for.",
     "rows": [
       {
-        "name": "Microsoft Fabric",
-        "text": "Lakehouse, data pipelines, notebooks, Delta Lake, Azure Data Factory"
+        "name": "Power BI",
+        "text": "DAX, Power Query (M), semantic models, star schema, financial reports, IBCS report design, Excel"
       },
       {
-        "name": "Power BI",
-        "text": "Semantic models, star schema, financial reports, IBCS report design, DAX, Power Query, Excel"
+        "name": "Microsoft Fabric",
+        "text": "Lakehouse, Medallion architecture, data pipelines, notebooks, Delta Lake, Azure Data Factory"
       },
       {
         "name": "Python and PySpark",
-        "text": "Data transformations, quality checks, tests with pytest"
+        "text": "Data transformations, REST APIs, quality checks, tests with pytest"
       },
       {
         "name": "SQL",
@@ -211,20 +223,20 @@
       },
       {
         "name": "Git and Azure DevOps",
-        "text": "Version control, automated releases, Bitbucket Pipelines, PowerShell"
+        "text": "CI/CD, version control, automated releases, Bitbucket Pipelines, PowerShell"
       },
       {
         "name": "Claude Code",
-        "text": "AI agents, reusable skills, MCP, hooks and evaluations for code, tests and reviews, Azure AI Foundry"
+        "text": "AI agents and sub-agents, custom skills, MCP, hooks, guardrails and evaluations, LLM knowledge bases"
       }
     ]
   },
   "about": {
     "heading": "From law to data",
     "paragraphs": [
-      "I came to data from law and public procurement. For ten years I worked at a University Hospital with documentation, specifications and contracts. One unclear phrase there could affect the whole process.",
+      "After a law degree, I spent ten years in public procurement at a University Hospital and independently ran over 140 public tenders. One unclear phrase in a specification could affect the whole process. That taught me to start by reading the requirements closely.",
       "I work with data the same way: I ask and I check. Only when I have identified the real problem do I build the right solution.",
-      "Outside work, I solve sudoku, follow the development of AI and learn about different fields."
+      "Outside work, I solve sudoku and the Rubik’s Cube, follow the development of AI and learn about different fields."
     ]
   },
   "education": {
@@ -252,15 +264,13 @@
         "icon": "sparkles",
         "when": "Nov 2026",
         "name": "AI Tech Leaders",
-        "text": "Five-week programme in AI-assisted software development"
-      },
-      {
-        "icon": "book",
-        "when": "Now",
-        "name": "Databricks",
-        "text": "Learning"
+        "text": "Five-week practical programme in software development with AI agents"
       }
-    ]
+    ],
+    "languages": {
+      "name": "Languages",
+      "text": "Polish (native), English (C1, advanced)"
+    }
   },
   "references": {
     "heading": "References*",
@@ -282,7 +292,7 @@
   },
   "contact": {
     "availability": "Open to new challenges",
-    "heading": "Let’s read your requirements together",
+    "heading": "Which number in your reports do you not trust?",
     "text": "Tell me about your data or reporting problem, or a role you want to discuss.",
     "cta": "Message me on LinkedIn",
     "copy": "Copy",
@@ -291,6 +301,7 @@
   },
   "footer": {
     "place": "Bydgoszcz, Poland",
-    "up": "Back to top"
+    "up": "Back to top",
+    "joke": "No language models were harmed in the making of this website."
   }
 }

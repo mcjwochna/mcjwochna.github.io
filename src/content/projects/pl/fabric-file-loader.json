@@ -1,7 +1,12 @@
 {
+  "name": "Fabric file loader",
   "title": "Wrzucasz plik, dostajesz tabelę",
   "summary": "Jeden notebook zamienia pliki CSV i Excel z folderu w czyste tabele i zapisuje, co stało się z każdym plikiem.",
   "cover": "Pliki trafiają do jednego folderu i stają się tabelami",
+  "highlight": {
+    "value": "1 milion wierszy w około 5 s",
+    "conditions": "Jeden plik CSV, mój test w Microsoft Fabric (wersja próbna), 28 grudnia 2026, dane syntetyczne."
+  },
   "stack": [
     "Microsoft Fabric",
     "Python",
@@ -68,28 +73,6 @@
     {
       "name": "pytest",
       "text": "Uruchamia 17 automatycznych testów na laptopie"
-    }
-  ],
-  "next": [
-    {
-      "name": "Samodzielny start.",
-      "text": "Notebook uruchamia się, gdy w folderze pojawi się nowy plik."
-    },
-    {
-      "name": "Kontrola układu pliku.",
-      "text": "Właściciel dostaje ostrzeżenie, gdy brakuje kolumny albo doszła nowa."
-    },
-    {
-      "name": "Dopisywanie nowych wierszy.",
-      "text": "Dziś każdy zmieniony plik zastępuje całą tabelę."
-    },
-    {
-      "name": "Więcej źródeł.",
-      "text": "Obsługa wielu arkuszy w jednym pliku i plików w podfolderach."
-    },
-    {
-      "name": "Powiadomienie.",
-      "text": "Właściciel pliku dowiaduje się, co poprawić."
     }
   ],
   "technical": [

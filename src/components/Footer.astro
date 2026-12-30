@@ -1,11 +1,13 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { CV, GITHUB, LINKEDIN, NAME } from '../lib/site';
+import { CV, GITHUB, LINKEDIN, NAME, type Lang } from '../lib/site';
 
 interface Props {
+  lang: Lang;
   footer: CollectionEntry<'home'>['data']['footer'];
+  showJoke?: boolean;
 }
-const { footer } = Astro.props;
+const { lang, footer, showJoke } = Astro.props;
 ---
 
 <footer>
@@ -14,7 +16,8 @@ const { footer } = Astro.props;
     <span>{footer.place}</span>
     <a class="text-link" href={LINKEDIN}>LinkedIn</a>
     <a class="text-link" href={GITHUB}>GitHub</a>
-    <a class="text-link" href={CV}>CV</a>
+    <a class="text-link" href={CV[lang]}>CV</a>
     <a class="text-link" href="#top">{footer.up}</a>
+    {showJoke && <p class="joke">{footer.joke}</p>}
   </div>
 </footer>

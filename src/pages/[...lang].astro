@@ -23,8 +23,6 @@ interface Props {
 const { lang } = Astro.props;
 const texts = await getHomeTexts(lang);
 const t = withTypography(texts, lang);
-// Each sentence of the slogan starts on a new line.
-const sentences = t.hero.heading.split(/(?<=\.) /);
 const title = `${NAME}, ${ROLE}`;
 const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(texts.contact.subject)}`;
 ---
@@ -40,11 +38,11 @@ const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(texts.contact.subje
         <div class="wrap hero">
           <div>
             <p class="role">{ROLE}</p>
-            <h1>{sentences.map((sentence) => <span>{sentence} </span>)}</h1>
-            <p class="intro">{t.hero.intro}</p>
+            <h1>{t.hero.heading}</h1>
+            <p class="intro"><b class="promise">{t.hero.promise}</b> {t.hero.intro}</p>
             <div class="actions">
               <a class="button" href="#projects">{t.hero.cta}</a>
-              <a class="text-link" href={CV} download>{t.experience.cv}</a>
+              <a class="text-link" href={CV[lang]} download>{t.experience.cv}</a>
             </div>
           </div>
           <Portrait placeholder={t.photo} />
@@ -79,9 +77,16 @@ const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(texts.contact.subje
         <h2>{t.projects.heading}</h2>
         <p class="section-note">{t.projects.lead}</p>
         <div class="project-rows">
-          {PROJECT_NAMES.map((name) => <ProjectRow lang={lang} name={name} view={t.projects.view} />)}
+          {PROJECT_NAMES.map((name) => <ProjectRow lang={lang} name={name} home={t.projects} />)}
         </div>
         <p class="section-note">{t.projects.note}</p>
+        <div class="workspace">
+          <div>
+            <p class="project-name">{t.projects.workspace.label}</p>
+            <h3>{t.projects.workspace.name}</h3>
+          </div>
+          <p>{t.projects.workspace.text}</p>
+        </div>
       </div>
     </section>
 
@@ -89,7 +94,7 @@ const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(texts.contact.subje
       <div class="wrap">
         <div class="heading-row">
           <h2>{t.experience.heading}</h2>
-          <a class="button navy" href={CV} download>{t.experience.cv}</a>
+          <a class="button navy" href={CV[lang]} download>{t.experience.cv}</a>
         </div>
         <div class="jobs">
           {
@@ -131,6 +136,7 @@ const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(texts.contact.subje
           <ol>
             {t.education.items.map((item) => <li><Icon name={item.icon} /><span>{item.when}</span><b>{item.name}</b><span>{item.text}</span></li>)}
           </ol>
+          <p class="languages"><strong>{t.education.languages.name}:</strong> {t.education.languages.text}</p>
         </div>
       </div>
     </section>
@@ -161,5 +167,5 @@ const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(texts.contact.subje
     </section>
   </main>
 
-  <Footer footer={t.footer} />
+  <Footer lang={lang} footer={t.footer} showJoke />
 </Layout>

@@ -1,7 +1,12 @@
 {
+  "name": "Fabric file loader",
   "title": "Drop a file, get a table",
   "summary": "One notebook turns the CSV and Excel files in a folder into clean tables and records what happened to each file.",
   "cover": "Files go into one folder and become tables",
+  "highlight": {
+    "value": "1 million rows in about 5 s",
+    "conditions": "One CSV file, my test in Microsoft Fabric (trial), 28 December 2026, synthetic data."
+  },
   "stack": [
     "Microsoft Fabric",
     "Python",
@@ -68,28 +73,6 @@
     {
       "name": "pytest",
       "text": "Runs 17 automatic tests on a laptop"
-    }
-  ],
-  "next": [
-    {
-      "name": "Start by itself.",
-      "text": "Run the notebook when a new file arrives in the folder."
-    },
-    {
-      "name": "Check the shape of a file.",
-      "text": "Warn the owner when a column is missing or new."
-    },
-    {
-      "name": "Add new rows to a table.",
-      "text": "Today each changed file replaces its whole table."
-    },
-    {
-      "name": "Read more.",
-      "text": "Support more sheets in one workbook and files in subfolders."
-    },
-    {
-      "name": "Send an alert.",
-      "text": "Tell the file owner what to correct."
     }
   ],
   "technical": [
