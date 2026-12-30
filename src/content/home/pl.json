@@ -37,7 +37,7 @@
   },
   "result": {
     "value": "30 → <9 min",
-    "text": "Skróciłem czas odświeżania danych, ładując tabele równolegle zamiast po kolei.",
+    "text": "Skróciłem czas odświeżania danych, ładując tabele równolegle zamiast sekwencyjnie.",
     "bars": [
       {
         "label": "Przed",
@@ -60,7 +60,7 @@
     },
     {
       "value": "68,7 → 0,08 s",
-      "label": "główne zapytanie mojego raportu finansowego przed optymalizacją i po niej, z tymi samymi wynikami. Dane syntetyczne."
+      "label": "główne zapytanie mojego raportu finansowego przed optymalizacją i po niej, z tymi samymi wynikami"
     }
   ],
   "expertise": {

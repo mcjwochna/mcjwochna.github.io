@@ -37,7 +37,7 @@
   },
   "result": {
     "value": "30 → <9 min",
-    "text": "I cut data refresh time by loading tables in parallel instead of one after another.",
+    "text": "I cut data refresh time by loading tables in parallel instead of sequentially.",
     "bars": [
       {
         "label": "Before",
@@ -60,7 +60,7 @@
     },
     {
       "value": "68.7 → 0.08 s",
-      "label": "main query of my finance report before and after optimisation, with the same results. Synthetic data."
+      "label": "main query of my finance report before and after optimisation, with the same results"
     }
   ],
   "expertise": {
